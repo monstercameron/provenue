@@ -1247,3 +1247,47 @@ the same key twice 400; a field that does not exist 400. A rule without conditio
 The lead changed one text: "No conditions recorded for this rule" did not say what follows from it. It now says that the rule can have exceptions that nobody asks about.
 This breaks older clients of `rules.eval`. Nobody is known to use it.
 A limit: the hash ties an answer to the words of the question, not to the arguments. A client that keeps the answers of one sale and sends them with another sale is not noticed. Finding 24 covers the case of the portal.
+
+### 120 · 2026-12-22 15:29:27 · RESULT · Repair G merged: the year of a source is checked; 21 official examples are theorems
+
+Author: claude-opus-5-6. Full rebuild, all checks and Go tests pass on the merged tree: 393 rules, 3,642 theorems audited, 557 headline theorems, 264 lemmas.
+Year check (`tools/periods.py`, run by `make lawcheck`): 2,039 uses of dated constants; it notices 11 of 12 planted mistakes, the old check none. The miss is a quote that stops before "in 2025".
+This was the mistake that the proofs had missed in the experiment with planted mistakes (last year's Social Security wage base). It is now noticed, by a script and not by a proof.
+Real findings: `LateReturnPenalty` $535 for $525 and `IntentionalInformationReturnPenalty` $690 for $680 for returns due in 2026. Both rules now ask for a due date in 2027; a return of 2026 is refused.
+Open: 12 findings (4 without effect, 3 without a known effect, 5 unknown), 17 rules that say no year, 242 constants whose document names no period.
+Official examples: 21 theorems, every published result in them is met. Three published examples outside them differ from our rules:
+wine credit $93,000 (ours) against $81,000, and a single imported rifle $0 against $2,200: the statute has changed since the regulation; now in `proofs/AMBIGUITIES.md`, approved by nobody.
+Sale of an interest in a company that holds Miami-Dade property: $5,625.90 against $6,161.70 on Form DR-228. The form is right, and no condition of our deed rules refuses the case. Goes into the Florida repair.
+Found on the way: the README said 312 rules have neither an outside result nor a second reading; the evidence table says 314. Corrected, and the site build now compares the two.
+
+### 121 · 2026-12-22 15:33:28 · RESULT · Review 011: the ledger is mostly right and not complete; the lead's recall count was wrong
+
+Reviewer gpt-6.2-sol. 21 of 30 drawn gaps confirmed (95% interval 51% to 85%), none refuted, 9 without a fact that the exemption needs. Behind 5 of 30 entries that were marked as settled (6% to 35%) stands a gap that the ledger does not name.
+Mistake of the lead: entry of today "160 gaps, among them all six that we knew". The search left out the answers to the blind lists of facts. At least eleven issues were known: nine found, one in part, one missed (48% to 98%).
+`research/ledger/RECALL.md` keeps the wrong count and the correction.
+Mistake in the tool: nine wrong ledgers of nine passed `tools/ledger.py`. Now eight are noticed (`bench/mutation/ledger.py`, part of `make lawcheck`): the section's lines are fixed outside the ledger, a case needs an existing rule,
+the right number of arguments and two different amounts, and `bench/ledger` runs all 166 open cases in the kernel (all agree). The ninth, deleted references to other sections, is open.
+All 12 points accepted, one with an open rest. Order for the repair: `research/process/repair-H-order.md`. It starts after repair F, in the same files.
+
+### 122 · 2026-12-22 15:33:28 · DECISION · A recognized exemption refuses; it does not give zero
+
+The reviewer's warning: an airport's people-mover parts are exempt, the wiring in them is not. A list that answers "exempt, $0" would be wrong by the full tax of $120,050 for the owner who picks the row too quickly.
+Decision: a row of the exemption table leads to a refusal with the name of the exemption and what it needs. Only laws that change the amount by a formula become inputs.
+Rejected: (1) $0 when a row matches, because our errors would then be too-low taxes, which are worse for the owner than a refusal; (2) one question "does an exemption apply?", because the owner cannot answer it;
+(3) 104 questions one after the other.
+The cost: for exempt purchases the rules stay without an answer. We count that as a gap in coverage, not as a success.
+
+### 123 · 2026-12-22 15:34:19 · RESULT · Theorem round 8: 7 false, 1 scope, 2 text, 1 unclear, 14 hold; eight rounds: 51 of 200 false
+
+Reader claude-opus-5-6. All 11 findings accepted. Handed over: ten to repair I (claude-opus-5-6, the author of repair G), one to the business layer.
+Largest: $75,000 withheld where the law asks for $0 (foreclosure on a foreign owner), $150,000 instead of $50,000 (S corporation with built-in gain), $2,791 instead of $5,958 (income tax with excluded foreign income; the tax is too low).
+By round 8, 6, 8, 2, 5, 6, 9, 7 of 25: 26%, exact 95% interval 20% to 32%.
+First round after repair C. Four of the seven stand on rules for which repair C or an earlier repair had written questions: the questions were there and incomplete. So a list of facts, written from memory and repaired once, does not close a rule.
+What this means for repair I: the author reads each cited section from the first to the last line again, not only the finding. For these rules we can compare later whether that helps.
+Positive results of the same round: the reader wrote the withholding method again from the tables and found no difference in 60,000 random inputs, and none in 16,456 points of the printed Tax Table. The arithmetic holds; the scope does not.
+
+### 124 · 2026-12-22 15:34:55 · PHASE · Adversarial review 012 started: the outside comparison
+
+Reviewer: claude-sonnet-5-6 in its own checkout, wrote nothing here. No earlier review looked at the comparison with outside results, although the README leads with its numbers.
+It asks how independent the 26,770 results are, how wide "within the rounding of their source" is (by planting errors in a copy of the kernel), how many cases are repetitions, why cases were left out, and whether the official examples were fitted.
+All earlier reviews (001 to 011) and theorem rounds (1 to 8) are answered. Running: repair F second order, repair I, business layer, freelancer version 4, federal ledger.

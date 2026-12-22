@@ -1,0 +1,1374 @@
+{
+  "section": "IRC 1402",
+  "source": "federal/usc/sections/s1402.txt",
+  "first": 1,
+  "last": 145,
+  "rules": [
+    "SelfEmploymentNetEarnings",
+    "SelfEmploymentSocialSecurity",
+    "SelfEmploymentMedicare",
+    "SelfEmploymentTax",
+    "AdditionalMedicareLiability",
+    "ScheduleSeNetEarnings",
+    "ScheduleSeSocialSecurity"
+  ],
+  "entries": [
+    {
+      "lines": [
+        1,
+        3
+      ],
+      "what": "Combine attributable business profit and undistributed ordinary partnership shares",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "One person’s combined profit must already include losses and shares."
+    },
+    {
+      "lines": [
+        4,
+        4
+      ],
+      "what": "Real estate and related rentals, crop shares, conservation payments, dealer and material participation exceptions",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The profit is the owner's own share"
+    },
+    {
+      "lines": [
+        5,
+        5
+      ],
+      "what": "Specified dividends and interest except dealer receipts",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The profit is the owner's own share"
+    },
+    {
+      "lines": [
+        6,
+        8
+      ],
+      "what": "Exclude capital dispositions",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The profit is the owner's own share"
+    },
+    {
+      "lines": [
+        9,
+        9
+      ],
+      "what": "Timber and minerals covered by 631",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Exclude qualifying 631 gains and losses before entering profit. Selling gains also fail the condition."
+    },
+    {
+      "lines": [
+        10,
+        13
+      ],
+      "what": "Remove dispositions of noninventory property not held for sale to customers",
+      "fate": "gap",
+      "where": "SelfEmploymentTax",
+      "note": "The condition excludes gain but allows an ordinary business loss included in overall profit.",
+      "case": {
+        "facts": "In 2026 a US citizen with no wages, foreign coverage, religious exemption, church pay or optional method has only the stated business results, with no rent, interest, dividends or sale gains. A sole proprietor’s $20,000 operating profit less a $10,000 ordinary disposition loss on business equipment held less than one year results in $10,000 net business profit. Equipment was never inventory or held for sale. Restore the loss under (a)(3)(C).",
+        "rule": "SelfEmploymentTax",
+        "args": [
+          1000000,
+          0
+        ],
+        "gives": "$1,412.96",
+        "law": "$2,825.91",
+        "quote": "other disposition of property"
+      }
+    },
+    {
+      "lines": [
+        14,
+        14
+      ],
+      "what": "Disallow net operating loss deduction",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Use current business profit before personal carryovers."
+    },
+    {
+      "lines": [
+        15,
+        17
+      ],
+      "what": "Community business follows operator or respective joint shares",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Allocate before entering the individual’s profit."
+    },
+    {
+      "lines": [
+        18,
+        18
+      ],
+      "what": "Community partnership share belongs entirely to partner",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Use partner’s whole share even if community law splits income."
+    },
+    {
+      "lines": [
+        19,
+        19
+      ],
+      "what": "Puerto Rico residents disregard 933",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Compute resident profit without the Puerto Rico exclusion."
+    },
+    {
+      "lines": [
+        20,
+        20
+      ],
+      "what": "No personal exemption deduction",
+      "fate": "no effect",
+      "where": "",
+      "note": "Personal exemptions reduce taxable income after business profit is determined."
+    },
+    {
+      "lines": [
+        21,
+        21
+      ],
+      "what": "Minister or order member includes current housing, meals and foreign income but excludes retired housing and church retirement benefits",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Restore current housing, meals and foreign pay for covered ministry. Remove retired housing and qualifying church retirement benefits."
+    },
+    {
+      "lines": [
+        22,
+        22
+      ],
+      "what": "Disregard 931 territorial exclusion",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Ignore the territorial exclusion in preparing business profit."
+    },
+    {
+      "lines": [
+        23,
+        24
+      ],
+      "what": "Lifetime periodic partner retirement plan exclusion",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Exclude qualifying lifetime periodic plan payments when all three annual tests below hold."
+    },
+    {
+      "lines": [
+        25,
+        25
+      ],
+      "what": "Retired partner renders no services in relevant partnership year",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Check absence of services to the partnership and successors for that year."
+    },
+    {
+      "lines": [
+        26,
+        26
+      ],
+      "what": "No remaining obligations outside the plan",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Check even contingent obligations at year end."
+    },
+    {
+      "lines": [
+        27,
+        27
+      ],
+      "what": "Complete capital payoff by year end",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Check full capital settlement before year end."
+    },
+    {
+      "lines": [
+        28,
+        28
+      ],
+      "what": "Disregard foreign earned income exclusion",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Do not deduct foreign earned income excluded for ordinary income tax."
+    },
+    {
+      "lines": [
+        29,
+        32
+      ],
+      "what": "Deduct half the two regular rates from unreduced net earnings",
+      "fate": "formula",
+      "where": "SelfEmploymentTax",
+      "note": "Both net earnings rules also scale by 92.35 percent. Additional Medicare is omitted from the deduction."
+    },
+    {
+      "lines": [
+        33,
+        33
+      ],
+      "what": "Exclude limited partner’s distributive share except guaranteed service remuneration",
+      "fate": "gap",
+      "where": "SelfEmploymentTax",
+      "note": "The partner’s own share passes the profit condition even when wholly passive.",
+      "case": {
+        "facts": "In 2026 a US citizen with no wages, foreign coverage, religious exemption, church pay or optional method has only the stated business results, with no rent, interest, dividends or sale gains. A purely passive limited partner as such has a $10,000 ordinary distributive share from a domestic consulting partnership, no services, management powers, other role or guaranteed payments.",
+        "rule": "SelfEmploymentTax",
+        "args": [
+          1000000,
+          0
+        ],
+        "gives": "$1,412.96",
+        "law": "$0.00",
+        "quote": "there shall be excluded the distributive share"
+      }
+    },
+    {
+      "lines": [
+        34,
+        34
+      ],
+      "what": "Church employee earnings computed separately",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "lines": [
+        35,
+        35
+      ],
+      "what": "Tribal fishing rights income",
+      "fate": "gap",
+      "where": "SelfEmploymentTax",
+      "note": "No condition tests the source of the owner’s service profit.",
+      "case": {
+        "facts": "In 2026 a US citizen with no wages, foreign coverage, religious exemption, church pay or optional method has only the stated business results, with no rent, interest, dividends or sale gains. The owner is a tribal member earning $10,000 net solely for transporting fish harvested entirely by that tribe’s members under its treaty fishing right secured in 1980. The owner contracts directly and receives no sale proceeds.",
+        "rule": "SelfEmploymentTax",
+        "args": [
+          1000000,
+          0
+        ],
+        "gives": "$1,412.96",
+        "law": "$0.00",
+        "quote": "the special rules of section 7873"
+      }
+    },
+    {
+      "lines": [
+        36,
+        37
+      ],
+      "what": "Former production activities deduction disallowed",
+      "fate": "no effect",
+      "where": "",
+      "note": "The archive’s reference note records repeal of section 199, so no current deduction remains to remove."
+    },
+    {
+      "lines": [
+        38,
+        38
+      ],
+      "what": "Qualified joint venture belongs to spouses separately",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "For a qualified joint venture enter the spouse’s separate share by interest."
+    },
+    {
+      "lines": [
+        39,
+        39
+      ],
+      "what": "Partnership year closing within owner year and agricultural labor test for options",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include the closing year’s result. Farm options are screened out below."
+    },
+    {
+      "lines": [
+        40,
+        40
+      ],
+      "what": "Farm owner two-thirds method",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        41,
+        41
+      ],
+      "what": "Farm owner lower limit method",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        42,
+        42
+      ],
+      "what": "Farm partner two-thirds after guaranteed payments",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        43,
+        43
+      ],
+      "what": "Farm partner lower limit method",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        44,
+        45
+      ],
+      "what": "Cash basis option adjusts for purchased goods",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        46,
+        46
+      ],
+      "what": "Accrual basis option adjusts gross income",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        47,
+        47
+      ],
+      "what": "Aggregate farms for option",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        48,
+        48
+      ],
+      "what": "Regular nonfarm option, five years and shared ceiling",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        49,
+        50
+      ],
+      "what": "Exclude nonresident aliens unless covered by agreement",
+      "fate": "gap",
+      "where": "AdditionalMedicareLiability",
+      "note": "Additional Medicare accepts net earnings without checking whether the individual is covered. The ordinary tax rule has a residence condition.",
+      "case": {
+        "facts": "Single nonresident alien outside the named territories with $300,000 net earnings under (a) from US business in 2026, no wages, railroad pay or coverage agreement. Subsection (b) excludes all those earnings from self-employment income.",
+        "rule": "AdditionalMedicareLiability",
+        "args": [
+          0,
+          30000000,
+          0,
+          0
+        ],
+        "gives": "$900.00",
+        "law": "$0.00",
+        "quote": "other than a nonresident alien individual"
+      }
+    },
+    {
+      "lines": [
+        51,
+        51
+      ],
+      "what": "Social Security only, year-of-start wage base less employee wages",
+      "fate": "formula",
+      "where": "SelfEmploymentSocialSecurity",
+      "note": "Combined tax and Schedule SE also limit this component."
+    },
+    {
+      "lines": [
+        52,
+        52
+      ],
+      "what": "Ordinary annual floor of $400",
+      "fate": "formula",
+      "where": "SelfEmploymentNetEarnings",
+      "note": "Compare exact scaled profit before rounding. Direct component rules take net earnings."
+    },
+    {
+      "lines": [
+        53,
+        53
+      ],
+      "what": "Count foreign affiliate and railroad pay, treat territorial residents as resident and apply separate church threshold",
+      "fate": "gap",
+      "where": "ScheduleSeSocialSecurity",
+      "note": "Schedule SE asks only for employee Social Security wages. Other rules mention railroad pay. See outside entries and subsection (j).",
+      "case": {
+        "facts": "A 2026 railroad employee receives $184,500 tier 1 compensation, no employee Social Security wages, and has $10,000 on Schedule SE line 6 from an unrelated business. Line 8a includes the railroad compensation and exhausts the base.",
+        "rule": "ScheduleSeSocialSecurity",
+        "args": [
+          1000000,
+          0
+        ],
+        "gives": "$1,240.00",
+        "law": "$0.00",
+        "quote": "includes compensation which is subject to the tax imposed by section 3201 or 3211"
+      }
+    },
+    {
+      "lines": [
+        54,
+        55
+      ],
+      "what": "Use the section 162 business concept",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Determine business status before combining profits."
+    },
+    {
+      "lines": [
+        56,
+        56
+      ],
+      "what": "Public office excluded except specified uncovered fee positions",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Only qualifying fee business belongs in the total."
+    },
+    {
+      "lines": [
+        57,
+        58
+      ],
+      "what": "Ordinary employee services excluded",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Wages are separate from profit except the listed services."
+    },
+    {
+      "lines": [
+        59,
+        59
+      ],
+      "what": "Adult newspaper or magazine seller",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include qualifying retail margin from age 18."
+    },
+    {
+      "lines": [
+        60,
+        60
+      ],
+      "what": "Crop sharing services",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include production-dependent share."
+    },
+    {
+      "lines": [
+        61,
+        61
+      ],
+      "what": "US citizen domestic services for foreign governments and international organizations except covered transfers",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Check location, employer and transfer before including services."
+    },
+    {
+      "lines": [
+        62,
+        62
+      ],
+      "what": "Ministry and religious order services",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        63,
+        63
+      ],
+      "what": "Uncovered state and local fee-only employment",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include only fees for uncovered periods."
+    },
+    {
+      "lines": [
+        64,
+        64
+      ],
+      "what": "Small fishing crew share",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include qualifying catch-based compensation."
+    },
+    {
+      "lines": [
+        65,
+        65
+      ],
+      "what": "Electing church employee services",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "lines": [
+        66,
+        66
+      ],
+      "what": "Railroad employee and representative services excluded",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "Keep compensation out of profit but include it against the wage base."
+    },
+    {
+      "lines": [
+        67,
+        67
+      ],
+      "what": "Ministry and order duties subject to final proviso",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        68,
+        68
+      ],
+      "what": "Christian Science practice subject to final proviso",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        69,
+        69
+      ],
+      "what": "Effective sect exemption",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        70,
+        70
+      ],
+      "what": "Generally require effective exemption except order members with poverty vows",
+      "fate": "unclear",
+      "where": "",
+      "note": "A vow may exclude service without approval. Need to determine whether the member has personal business profit rather than order receipts."
+    },
+    {
+      "lines": [
+        71,
+        72
+      ],
+      "what": "Chapter 21 employee and wage definitions",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "Use covered wages with the additions in subsection (b)."
+    },
+    {
+      "lines": [
+        73,
+        75
+      ],
+      "what": "Religious objection application, notice and prior waiver bar",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        76,
+        77
+      ],
+      "what": "Verification before approval",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        78,
+        79
+      ],
+      "what": "Application deadline for second qualifying year",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        80,
+        81
+      ],
+      "what": "Irrevocable from first qualifying year",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        82,
+        83
+      ],
+      "what": "Death within partnership year, include through death month",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Prepare decedent’s share through the statutory cutoff."
+    },
+    {
+      "lines": [
+        84,
+        84
+      ],
+      "what": "Allocate ratably",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Prorate partnership result before entering share."
+    },
+    {
+      "lines": [
+        85,
+        85
+      ],
+      "what": "Include successors’ shares in allocation",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Combine successor amounts for that proration."
+    },
+    {
+      "lines": [
+        86,
+        88
+      ],
+      "what": "Sect membership and objection to insurance",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        89,
+        90
+      ],
+      "what": "Membership evidence and benefit waiver",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        91,
+        94
+      ],
+      "what": "Findings on beliefs, member support and continuous existence",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        95,
+        95
+      ],
+      "what": "Prior benefit entitlement bars exemption",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        96,
+        99
+      ],
+      "what": "Exemption years bounded by individual and group eligibility",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner has no approved exemption"
+    },
+    {
+      "lines": [
+        100,
+        101
+      ],
+      "what": "Sect provision applies to specified church employees",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "lines": [
+        102,
+        103
+      ],
+      "what": "Regular basis requires $400 in two of three prior years",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        104,
+        106
+      ],
+      "what": "Dealer contract trading gains and losses included",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include qualifying losses even if capital. Selling gains fail the profit condition."
+    },
+    {
+      "lines": [
+        107,
+        110
+      ],
+      "what": "Options dealer definition",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Determine dealer status from registration or other market rules."
+    },
+    {
+      "lines": [
+        111,
+        112
+      ],
+      "what": "Active registered commodities dealer",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include ordinary course contracts when activity and registration qualify."
+    },
+    {
+      "lines": [
+        113,
+        114
+      ],
+      "what": "Contract definition",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Use the statutory list of contracts subject to its exceptions."
+    },
+    {
+      "lines": [
+        115,
+        118
+      ],
+      "what": "Church income protected from ordinary deductions",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "lines": [
+        119,
+        119
+      ],
+      "what": "Separate church deductions from other earnings",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "lines": [
+        120,
+        124
+      ],
+      "what": "Apply church and ordinary floors independently",
+      "fate": "condition",
+      "where": "ScheduleSeNetEarnings",
+      "note": "There is no church employee income"
+    },
+    {
+      "lines": [
+        125,
+        126
+      ],
+      "what": "Church floor is $100",
+      "fate": "gap",
+      "where": "AdditionalMedicareLiability",
+      "note": "Additional Medicare tests all net earnings against $400, even when the separate church floor is met.",
+      "case": {
+        "facts": "Single US citizen in 2026 with $200,000 outside Medicare wages and $200 gross as a lay church clerk under an effective 3121(w) election, no exemptions or other earnings. Schedule SE lines 5b and 6 give $184.70. Form 8959 lines 13–18 leave zero threshold and tax all $184.70.",
+        "rule": "AdditionalMedicareLiability",
+        "args": [
+          20000000,
+          18470,
+          0,
+          0
+        ],
+        "gives": "$0.00",
+        "law": "$1.66",
+        "quote": "“$100” shall be substituted for “$400”"
+      }
+    },
+    {
+      "lines": [
+        127,
+        128
+      ],
+      "what": "Apply rate deduction after segregation",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "lines": [
+        129,
+        130
+      ],
+      "what": "Only nonministerial services for certain electing churches",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "lines": [
+        131,
+        139
+      ],
+      "what": "Exclude post-termination insurance payments with no further service, year-long covenant and qualifying policy basis independent of tenure or overall earnings",
+      "fate": "gap",
+      "where": "SelfEmploymentTax",
+      "note": "Profit conditions allow this service payment even when all four exclusion tests hold.",
+      "case": {
+        "facts": "In 2026 a US citizen with no wages, foreign coverage, religious exemption, church pay or optional method has only the stated business results, with no rent, interest, dividends or sale gains. A self-employed multi-company insurance broker earns only a $10,000 business termination payment after ending an agreement in January. No later service that year, a binding two-year noncompete from termination and a payment solely based on policies sold in the final contract year, independent of tenure and total earnings.",
+        "rule": "SelfEmploymentTax",
+        "args": [
+          1000000,
+          0
+        ],
+        "gives": "$1,412.96",
+        "law": "$0.00",
+        "quote": "after termination of such individual’s agreement"
+      }
+    },
+    {
+      "lines": [
+        140,
+        143
+      ],
+      "what": "Lower limit is sum of quarter credits",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "lines": [
+        144,
+        145
+      ],
+      "what": "Upper limit is 150 percent of lower",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    }
+  ],
+  "outside": [
+    {
+      "cite": "IRC 162(a)",
+      "source": "federal/usc/sections/s162.txt",
+      "quote": "ordinary and necessary expenses",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Use business income after attributable expenses."
+    },
+    {
+      "cite": "IRC 172(a)",
+      "source": "federal/usc/sections/s172.txt",
+      "quote": "net operating loss carryovers",
+      "fate": "no effect",
+      "where": "",
+      "note": "The express disallowance prevents prior year carryovers reducing this year’s base."
+    },
+    {
+      "cite": "IRC 151(a)",
+      "source": "federal/usc/sections/s151.txt",
+      "quote": "deductions in computing taxable income",
+      "fate": "no effect",
+      "where": "",
+      "note": "The personal exemption cannot reduce self-employment profit under 1402(a)(7)."
+    },
+    {
+      "cite": "IRC 119(a)",
+      "source": "federal/usc/sections/s119.txt",
+      "quote": "for the convenience of the employer",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Restore qualifying meals and lodging for current ministry before computing earnings."
+    },
+    {
+      "cite": "IRC 164(f)",
+      "source": "federal/usc/sections/s164.txt",
+      "quote": "one-half of the taxes imposed by section 1401",
+      "fate": "no effect",
+      "where": "",
+      "note": "The special rate deduction replaces this income tax deduction in computing net earnings."
+    },
+    {
+      "cite": "IRC 1401(a)",
+      "source": "federal/usc/sections/s1401.txt",
+      "quote": "12.4 percent of the amount",
+      "fate": "formula",
+      "where": "SelfEmploymentSocialSecurity",
+      "note": ""
+    },
+    {
+      "cite": "IRC 1401(b)(1)",
+      "source": "federal/usc/sections/s1401.txt",
+      "quote": "2.9 percent of the amount",
+      "fate": "formula",
+      "where": "SelfEmploymentMedicare",
+      "note": ""
+    },
+    {
+      "cite": "IRC 1401(b)(2)(A)",
+      "source": "federal/usc/sections/s1401.txt",
+      "quote": "0.9 percent of the self-employment income",
+      "fate": "formula",
+      "where": "AdditionalMedicareLiability",
+      "note": ""
+    },
+    {
+      "cite": "IRC 1401(b)(2)(B)",
+      "source": "federal/usc/sections/s1401.txt",
+      "quote": "tax imposed under section 3121(b)(2)",
+      "fate": "unclear",
+      "where": "",
+      "note": "The archived cross-reference leads to a student domestic service exclusion, not a tax. Form 8959 resolves the operational wage offset used here."
+    },
+    {
+      "cite": "Form 8959 (2026), lines 13–18",
+      "source": "federal/pubs/f8959-2026.txt",
+      "quote": "Self-employment income from Schedule SE (Form 1040), Part I, line 6",
+      "fate": "input",
+      "where": "AdditionalMedicareLiability.seIncome",
+      "note": "Use line 6 including church earnings and subtract the threshold remaining after Medicare wages."
+    },
+    {
+      "cite": "IRC 1401(c)",
+      "source": "federal/usc/sections/s1401.txt",
+      "quote": "subject under such agreement exclusively",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not pay into the social security"
+    },
+    {
+      "cite": "IRC 6313",
+      "source": "federal/usc/sections/s6313.txt",
+      "quote": "one-half cent or more",
+      "fate": "formula",
+      "where": "SelfEmploymentTax",
+      "note": ""
+    },
+    {
+      "cite": "IRC 7873(a)(1)",
+      "source": "federal/usc/sections/s7873.txt",
+      "quote": "No tax shall be imposed by subtitle A",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "To use the profit input one must first remove the member’s exempt amount. The missing screen is tested at 1402(a)(15)."
+    },
+    {
+      "cite": "IRC 7873(b)(1)–(2)",
+      "source": "federal/usc/sections/s7873.txt",
+      "quote": "transporting fish harvested in the exercise of a recognized fishing right",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Remove qualifying activity after testing tribal harvesting and the March 17, 1988 cutoff. The rule does not make that test."
+    },
+    {
+      "cite": "IRC 7873(b)(3), (c)(1)",
+      "source": "federal/usc/sections/s7873.txt",
+      "quote": "substantially all of the management functions",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "For indirect income check entity activity, ownership, receipts, management and distribution attribution before entry."
+    },
+    {
+      "cite": "IRC 3121(a)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "all remuneration for employment",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "Only covered pay counts against the base, subject to express additions."
+    },
+    {
+      "cite": "IRC 3121(b)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "any service, of whatever nature",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "Use covered employment including territorial rules and apply enumerated exclusions."
+    },
+    {
+      "cite": "IRC 3121(d)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "under the usual common law rules",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Classify common law and statutory employees before applying 1402(c) exceptions."
+    },
+    {
+      "cite": "IRC 3121(e)(2)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "includes the Commonwealth of Puerto Rico",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include the named territories when determining service location."
+    },
+    {
+      "cite": "IRC 3121(b)(14)(B)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "sale of newspapers or magazines to ultimate consumers",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Include the qualifying fixed-price margin."
+    },
+    {
+      "cite": "IRC 3121(b)(16)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "share depends on the amount of the agricultural",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Production share paid under a land arrangement."
+    },
+    {
+      "cite": "IRC 3121(b)(11)–(12)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "instrumentality wholly owned by a foreign government",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Check foreign government employment or qualifying instrumentality and certification."
+    },
+    {
+      "cite": "IRC 3121(b)(15), (y)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "except service which constitutes “employment” under subsection (y)",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Omit transfers with prior federal coverage and reemployment rights."
+    },
+    {
+      "cite": "IRC 3121(b)(20)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "normally made up of fewer than 10 individuals",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Check catch dependence and additional cash limits."
+    },
+    {
+      "cite": "IRC 3121(b)(8)(A)–(B)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "has in effect an election under subsection (w)",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "cite": "IRC 3121(w)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "opposed for religious reasons",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "None of the income is an employee's pay"
+    },
+    {
+      "cite": "IRC 513(a)",
+      "source": "federal/usc/sections/s513.txt",
+      "quote": "not substantially related",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Separate ordinary unrelated business employment from church employee income before entering profit."
+    },
+    {
+      "cite": "IRC 3121(l)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "foreign affiliates",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "Count covered foreign affiliate pay that would qualify domestically."
+    },
+    {
+      "cite": "IRC 3121(g)",
+      "source": "federal/usc/sections/s3121.txt",
+      "quote": "in connection with cultivating the soil",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "cite": "IRC 3201(a)",
+      "source": "federal/usc/sections/s3201.txt",
+      "quote": "income of each employee",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "Include tier 1 compensation."
+    },
+    {
+      "cite": "IRC 3211(a)",
+      "source": "federal/usc/sections/s3211.txt",
+      "quote": "income of each employee representative",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "Include representative tier 1 compensation."
+    },
+    {
+      "cite": "IRC 3231(b)–(c)",
+      "source": "federal/usc/sections/s3231.txt",
+      "quote": "in the service of one or more employers for compensation",
+      "fate": "input",
+      "where": "SelfEmploymentTax.profit",
+      "note": "Remove railroad employee and representative work from the business total."
+    },
+    {
+      "cite": "IRC 3231(e)",
+      "source": "federal/usc/sections/s3231.txt",
+      "quote": "any form of money remuneration",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "Use taxable railroad compensation after exclusions."
+    },
+    {
+      "cite": "Schedule SE (2026), line 8a",
+      "source": "federal/pubs/f1040sse-2026.txt",
+      "quote": "and railroad retirement (tier 1) compensation",
+      "fate": "input",
+      "where": "SelfEmploymentSocialSecurity.ssWages",
+      "note": "The direct component asks for both categories. The Schedule SE omission is tested at 1402(b)."
+    },
+    {
+      "cite": "Schedule SE (2026), line 5b",
+      "source": "federal/pubs/f1040sse-2026.txt",
+      "quote": "If less than $100, enter -0-",
+      "fate": "condition",
+      "where": "ScheduleSeNetEarnings",
+      "note": "There is no church employee income"
+    },
+    {
+      "cite": "Social Security Act 230, 2026 notice",
+      "source": "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+      "quote": "$184,500 for remuneration paid in 2026",
+      "fate": "formula",
+      "where": "SelfEmploymentSocialSecurity",
+      "note": ""
+    },
+    {
+      "cite": "Social Security Act 213(d), 2026 notice",
+      "source": "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+      "quote": "a quarter of coverage will be $1,890",
+      "fate": "condition",
+      "where": "SelfEmploymentTax",
+      "note": "The owner does not use an optional method"
+    },
+    {
+      "cite": "Social Security Act 218",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "pursuant to section 218 of the Social Security Act",
+      "fate": "unclear",
+      "where": "",
+      "note": "Need the missing state coverage agreement to classify a particular fee-only office."
+    },
+    {
+      "cite": "Social Security Act 233",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "an agreement under section 233",
+      "fate": "unclear",
+      "where": "",
+      "note": "The specific international agreements are absent. The ordinary rules ask for the coverage result."
+    },
+    {
+      "cite": "IRC 702(a)(8)",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 702(a)(8)",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Use residual ordinary income or loss.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s702/a/8",
+        "quote": "exclusive of items requiring separate computation"
+      }
+    },
+    {
+      "cite": "IRC 707(c)",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 707(c)",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Separate guaranteed service compensation from a passive limited share.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s707/c",
+        "quote": "without regard to the income of the partnership"
+      }
+    },
+    {
+      "cite": "IRC 761(f)(1)",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 761(f)",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Enter each spouse’s own venture share as sole proprietor.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s761/f/1",
+        "quote": "in accordance with their respective interests"
+      }
+    },
+    {
+      "cite": "IRC 631",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 631",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Remove qualifying timber, coal and domestic iron ore disposition results.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s631",
+        "quote": "Election to consider cutting as sale or exchange"
+      }
+    },
+    {
+      "cite": "IRC 933",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 933",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Restore otherwise excluded Puerto Rico business income.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s933",
+        "quote": "Income from sources within Puerto Rico"
+      }
+    },
+    {
+      "cite": "IRC 107",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 107",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Include active ministry housing notwithstanding income tax exclusion.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s107",
+        "quote": "rental value of a home furnished to him"
+      }
+    },
+    {
+      "cite": "IRC 911(a)(1)",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 911(a)(1)",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Restore excluded foreign earnings before reduction.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s911/a/1",
+        "quote": "foreign earned income of such individual"
+      }
+    },
+    {
+      "cite": "IRC 931",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 931",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Do not subtract the possession exclusion.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s931",
+        "quote": "Guam, American Samoa, or the Northern Mariana Islands"
+      }
+    },
+    {
+      "cite": "IRC 414(e)",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 414(e)",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Test church plan status before removing retired ministry benefits.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s414/e",
+        "quote": "a plan established and maintained"
+      }
+    },
+    {
+      "cite": "IRC 1256(g)(8)",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 1256(g)(8)",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Check registration or the other-market rule.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s1256/g/8",
+        "quote": "market maker or specialist in listed options"
+      }
+    },
+    {
+      "cite": "IRC 1256(b)",
+      "source": "federal/usc/sections/s1402.txt",
+      "quote": "section 1256(b)",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Check listed contracts and exceptions before including dealer trading results.",
+      "target": {
+        "source": "federal/usc/usc26.zip",
+        "member": "usc26.xml",
+        "identifier": "/us/usc/t26/s1256/b",
+        "quote": "any regulated futures contract"
+      }
+    },
+    {
+      "cite": "26 CFR 1.1402(a)-17",
+      "source": "federal/cfr/t26/part1.txt",
+      "quote": "at regularly recurring intervals",
+      "where": "SelfEmploymentTax.profit",
+      "fate": "input",
+      "note": "Check the written plan and intervals no longer than a year. The annual tests exclude all qualifying payments or none."
+    }
+  ]
+}

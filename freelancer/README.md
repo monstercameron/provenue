@@ -14,7 +14,7 @@ This is an engine demo and not tax advice. Do not use it for a real return. No t
 3. **A refusal.** Every reason, with the passage of the law or the form behind it.
 4. **For developers.** The exact JSON request and response of the calculation on the page.
 
-![The result for the first example](screenshots/result-desktop-light.png)
+![The result for the example with health insurance and a SEP](screenshots/result-desktop-light.png)
 
 The pictures show version 4. More pictures: [a refusal on a phone](screenshots/refusal-phone-dark.png), [the questions on a phone](screenshots/questions-phone-light.png).
 
