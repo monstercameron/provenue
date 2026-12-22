@@ -1173,3 +1173,24 @@ They are held back until version 4 is delivered. Digests:
 1668a74e5210695d747aae02f29ba528300d2eef18e5776584cec0c614de3ec9  people.json
 18760768f44fb59be4090ffd58bbc6c61d284997b138c6f4d12331645b484b2e  check.md
 ```
+
+### 111 · 2026-12-22 15:04:14 · PHASE · Adversarial review 010 started: the rewritten conditions
+
+Reviewer: claude-opus-5-6 in its own checkout; the conditions were rewritten by a model of the other provider. It draws 25 rules with a fixed seed, reads the law first, then our questions, and tries to get wrong amounts
+past the API, also through the procedures that do not ask conditions. Review 009 is answered; no other review waits.
+
+### 112 · 2026-12-22 15:07:17 · RESULT · Theorem round 7: 9 false, 1 scope, 5 text, 10 hold; seven rounds: 44 of 175 false
+
+Reader gpt-6.2-sol. All 15 findings accepted, handed over (repair F second order 13, business layer 2). Largest: $30,000 instead of at most $21,300 (COBRA lapse after the statutory end), $18,000 instead of
+$1,800 (vessel in interstate commerce), $4,500 instead of $0 (estimated tax without a liability in the year before), $350 instead of $0 (mortgage for a federal disaster loan).
+By round 8, 6, 8, 2, 5, 6, 9 of 25: 25%, exact 95% interval 19% to 32%. Five of the nine false theorems stand in files that repair F had just rewritten. Six of the nine gaps were in none of our lists of facts.
+
+### 113 · 2026-12-22 15:07:17 · DECISION · A ledger of every paragraph instead of more lists from memory
+
+Seven rounds show no trend. The repair of findings is not a method that ends: each reader remembers other exceptions, and nobody can say when the list is complete.
+New method: go through the cited section from the first line to the last and write for every line what became of it (formula, input, condition, other rule, no effect with a reason, gap with a worked case). `tools/ledger.py`
+fails when a line is missing, an input or condition does not exist or a quote is wrong. It cannot judge an entry.
+The authors do not see our lists of known gaps. So the method is tested: how many of the known gaps does a ledger find, and how many theorems of the covered rules are false in later rounds?
+If a ledger misses known gaps at a similar rate, the method is no better and we say so.
+Rejected: a general condition "no exemption applies" on every rule. It would make the theorems true and leave the owner with the legal question that the software should answer.
+First: Florida sales tax and documentary stamps (s. 212.05, 212.08, ch. 201). The federal payroll sections follow when repair C is merged.

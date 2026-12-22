@@ -8,6 +8,7 @@ generate: proofs   ## print the Go kernel from the proved rules
 lawcheck:          ## compare every constant, and every quote in the blind fact lists, with the archived law
 	python3 tools/lawcheck.py
 	python3 tools/textcheck.py
+	python3 tools/ledger.py
 	python3 tools/factcheck.py
 	python3 tools/choicecheck.py
 audit: proofs      ## fail on sorry, axioms or native_decide
