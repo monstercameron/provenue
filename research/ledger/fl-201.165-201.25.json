@@ -1,0 +1,370 @@
+{
+ "section": "ss. 201.165 to 201.25, Fla. Stat.",
+ "source": "florida/statutes/txt/ch201.txt",
+ "first": 228,
+ "last": 303,
+ "rules": [
+  "FloridaDeedTax",
+  "MiamiDadeDeedTax",
+  "FloridaNoteStampTax",
+  "FloridaMortgageStampTax",
+  "FloridaIntangibleTax",
+  "FloridaStampTaxLatePenalty",
+  "FloridaInterest"
+ ],
+ "entries": [
+  {
+   "lines": [
+    228,
+    229
+   ],
+   "what": "credit for a like tax paid on the same document in another state",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "No rule of this chapter asks for tax paid in another state. FloridaMortgageStampTax has the same gap: its input is debt already taxed, not tax paid.",
+   "case": {
+    "facts": "A note of $100,000 is signed in another state, where a like tax of $200 was lawfully paid on it, and is then delivered in Florida.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     10000000
+    ],
+    "gives": "$350.00",
+    "law": "$150.00",
+    "quote": "a credit against the specific tax imposed by that section is allowed in an amount equal to a like tax lawfully imposed and paid on the same document or instrument in another state"
+   }
+  },
+  {
+   "lines": [
+    230,
+    232
+   ],
+   "what": "the credit also applies to the past; history",
+   "fate": "no effect",
+   "where": "",
+   "note": "It concerns old periods and refund deadlines, not the tax on a document of today."
+  },
+  {
+   "lines": [
+    233,
+    234
+   ],
+   "what": "a crime to make or accept a document without the full tax",
+   "fate": "no effect",
+   "where": "",
+   "note": "A criminal provision; the amounts due are in lines 235 to 238."
+  },
+  {
+   "lines": [
+    235,
+    237
+   ],
+   "what": "unpaid tax, and a penalty of 10 percent for each 30 days up to 50 percent, at least $10 for a late return; 200 percent for fraud",
+   "fate": "other",
+   "where": "FloridaStampTaxLatePenalty",
+   "note": "The $10 minimum and fraud are conditions of the rule."
+  },
+  {
+   "lines": [
+    238,
+    238
+   ],
+   "what": "interest of 1 percent per month",
+   "fate": "other",
+   "where": "FloridaInterest",
+   "note": "Section 213.235(1) replaces this rate, notwithstanding any other law, by the rate the department sets, unless a lower rate is specifically provided for the tax. The rule uses the department's rate; its choice names documentary stamp tax."
+  },
+  {
+   "lines": [
+    239,
+    241
+   ],
+   "what": "the department may settle interest and penalties; history",
+   "fate": "no effect",
+   "where": "",
+   "note": "A power to settle a single case; no amount follows from it."
+  },
+  {
+   "lines": [
+    242,
+    251
+   ],
+   "what": "crimes of using old, false or washed stamps",
+   "fate": "no effect",
+   "where": "",
+   "note": "Criminal provisions about adhesive stamps, which are no longer sold; no amount of tax."
+  },
+  {
+   "lines": [
+    252,
+    254
+   ],
+   "what": "crime of using the renewal exemption to avoid tax",
+   "fate": "no effect",
+   "where": "",
+   "note": "A criminal provision; the renewal exemption itself is in s. 201.09."
+  },
+  {
+   "lines": [
+    255,
+    256
+   ],
+   "what": "notes of a mortgage lender secured by pledged, taxed notes under a wholesale warehouse mortgage agreement",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "No condition asks about pledged notes.",
+   "case": {
+    "facts": "A mortgage lender signs a note of $500,000 in Florida under a wholesale warehouse mortgage agreement and pledges notes of its customers for $500,000, on which the tax was paid.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     50000000
+    ],
+    "gives": "$1,750.00",
+    "law": "$0.00",
+    "quote": "pursuant to any agreement commonly known as a wholesale warehouse mortgage agreement"
+   }
+  },
+  {
+   "lines": [
+    257,
+    257
+   ],
+   "what": "interest-free notes up to $3,500 for an alarm system",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "No condition asks what the note is for. Any small business can have this case.",
+   "case": {
+    "facts": "A shop buys an alarm system from an alarm system contractor and signs an interest-free note of $3,000.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     300000
+    ],
+    "gives": "$10.50",
+    "law": "$0.00",
+    "quote": "of $3,500 or less, when given by a customer to an alarm system contractor"
+   }
+  },
+  {
+   "lines": [
+    258,
+    262
+   ],
+   "what": "history; text that will apply after June 30, 2028 unless the exemption for alarm systems is kept",
+   "fate": "no effect",
+   "where": "",
+   "note": "It announces that line 257 may end on June 30, 2028; until then the text of lines 256 and 257 applies."
+  },
+  {
+   "lines": [
+    263,
+    265
+   ],
+   "what": "financing statements need a notation that the tax was paid; history",
+   "fate": "no effect",
+   "where": "",
+   "note": "The tax falls on the secured notes, which have their own rules; a financing statement itself bears no added tax."
+  },
+  {
+   "lines": [
+    266,
+    268
+   ],
+   "what": "notes of makers outside the United States",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "No condition asks where the maker lives.",
+   "case": {
+    "facts": "A foreign company, owned by persons abroad, signs a note of $1,000,000 in Florida to finance its factory abroad.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     100000000
+    ],
+    "gives": "$2,450.00",
+    "law": "$0.00",
+    "quote": "are individuals residing outside the United States or business organizations or other persons located outside the United States"
+   }
+  },
+  {
+   "lines": [
+    269,
+    269
+   ],
+   "what": "drafts for foreign trade accepted by a Florida bank",
+   "fate": "no effect",
+   "where": "",
+   "note": "The document is a draft or bill of exchange; FloridaNoteStampTax computes only the tax on a promissory note."
+  },
+  {
+   "lines": [
+    270,
+    270
+   ],
+   "what": "notes made elsewhere on land elsewhere and brought to Florida as collateral or for a mortgage pool",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "The first condition includes a note assigned in Florida without a recorded mortgage there. Nothing asks about the land elsewhere.",
+   "case": {
+    "facts": "A note of $300,000, signed and delivered in another state and secured only by land there, is assigned in Florida to a custodian for a pool of mortgages serviced by a licensed lender.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     30000000
+    ],
+    "gives": "$1,050.00",
+    "law": "$0.00",
+    "quote": "is brought into this state for deposit as collateral security under a wholesale warehouse mortgage agreement or for inclusion in a pool of mortgages"
+   }
+  },
+  {
+   "lines": [
+    271,
+    272
+   ],
+   "what": "mortgages for the purchase of land in Florida stay taxed",
+   "fate": "formula",
+   "where": "FloridaMortgageStampTax",
+   "note": ""
+  },
+  {
+   "lines": [
+    273,
+    274
+   ],
+   "what": "foreign makers stay taxed for purchases in Florida or if owned mostly by persons in the United States",
+   "fate": "formula",
+   "where": "FloridaNoteStampTax",
+   "note": "The rule computes this full tax; it does not tell the owner when the exemption of line 268 ends."
+  },
+  {
+   "lines": [
+    275,
+    275
+   ],
+   "what": "contracts made before July 1, 1977",
+   "fate": "no effect",
+   "where": "",
+   "note": "A saving clause for contracts older than July 1, 1977."
+  },
+  {
+   "lines": [
+    276,
+    276
+   ],
+   "what": "documents of banks in international banking transactions",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "No condition asks about export or import. Every exporter or importer with a bank loan can have this case.",
+   "case": {
+    "facts": "An exporter in Florida signs a note of $400,000 to a national bank to finance goods identified as solely for export, without a mortgage on land.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     40000000
+    ],
+    "gives": "$1,400.00",
+    "law": "$0.00",
+    "quote": "sold by or to a banking organization in the conduct of an international banking transaction"
+   }
+  },
+  {
+   "lines": [
+    277,
+    286
+   ],
+   "what": "meaning of banking organization",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines who can grant the exempt loans of line 276, which has its own entry."
+  },
+  {
+   "lines": [
+    287,
+    294
+   ],
+   "what": "meaning of international banking transaction; history",
+   "fate": "no effect",
+   "where": "",
+   "note": "Defines the exempt loans of line 276, which has its own entry."
+  },
+  {
+   "lines": [
+    295,
+    296
+   ],
+   "what": "obligations issued by a city, county or state agency",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "No condition asks who the maker is. FloridaMortgageStampTax has the same gap.",
+   "case": {
+    "facts": "A city signs a note of $500,000 in Florida.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     50000000
+    ],
+    "gives": "$1,750.00",
+    "law": "$0.00",
+    "quote": "Any obligation to pay money issued by a municipality, political subdivision, or agency of the state."
+   }
+  },
+  {
+   "lines": [
+    297,
+    299
+   ],
+   "what": "documents from leases and lease-purchases of land for public schools; history",
+   "fate": "gap",
+   "where": "FloridaDeedTax",
+   "note": "No condition asks about such an agreement. The Miami-Dade deed rules have the same gap.",
+   "case": {
+    "facts": "Under a lease-purchase agreement of a school board under s. 1013.15(2), a building outside Miami-Dade passes to the board for $5,000,000.",
+    "rule": "FloridaDeedTax",
+    "args": [
+     500000000
+    ],
+    "gives": "$35,000.00",
+    "law": "$0.00",
+    "quote": "which arises out of a rental, lease, or lease-purchase for real property agreement entered pursuant to s. 1013.15(2) or (4)"
+   }
+  },
+  {
+   "lines": [
+    300,
+    303
+   ],
+   "what": "state bridge loans, federal loans and farm recovery loans after a declared emergency",
+   "fate": "gap",
+   "where": "FloridaNoteStampTax",
+   "note": "No condition asks about an emergency. In a hurricane year many small businesses have this case.",
+   "case": {
+    "facts": "After a hurricane with a declared state of emergency, a business signs a note of $50,000 in Florida for a federal disaster loan.",
+    "rule": "FloridaNoteStampTax",
+    "args": [
+     5000000
+    ],
+    "gives": "$175.00",
+    "law": "$0.00",
+    "quote": "Any federal loan that is related to a state of emergency declared by executive order or proclamation of the Governor pursuant to s. 252.36."
+   },
+   "more_cases": [
+    {
+     "facts": "The same loan for $150,000, secured by a recorded mortgage on the shop.",
+     "rule": "FloridaMortgageStampTax",
+     "args": [
+      15000000,
+      0
+     ],
+     "gives": "$525.00",
+     "law": "$0.00",
+     "quote": "Any federal loan that is related to a state of emergency declared by executive order or proclamation of the Governor pursuant to s. 252.36."
+    }
+   ]
+  }
+ ],
+ "outside": [
+  {
+   "cite": "s. 213.235(1), Fla. Stat.",
+   "source": "florida/statutes/txt/ch213.txt",
+   "quote": "Notwithstanding any other provision of law, the annual rate of interest applicable to tax payment deficiencies that arise on or after January 1, 2000, shall be the adjusted rate",
+   "fate": "formula",
+   "where": "FloridaInterest",
+   "note": "Replaces the 1 percent of line 238."
+  }
+ ]
+}
