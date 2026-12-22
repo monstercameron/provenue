@@ -19,7 +19,7 @@ def miamiDadeBusinessTax : List (String × List Condition) :=
      receiptExemption,
      ⟨"This receipt covers one business classification at one Miami-Dade location.", "Miami-Dade, Strive305 Business Guide (2024)", "miami-dade/pubs/strive305-business-guide-2024.txt", "each place of business, and each separate local business tax classification"⟩,
      ⟨"This is not temporary work by a state-licensed business holding a paid receipt at its permanent location.", "s. 205.065, Fla. Stat.", "florida/statutes/txt/ch205.txt", "performing work or services on a temporary or transitory basis"⟩,
-     ⟨"I have excluded vehicles delivering goods from a business that already paid the tax.", "s. 205.063, Fla. Stat.", "florida/statutes/txt/ch205.txt", "Vehicles used by any person receipted under this chapter for the sale and delivery of tangible personal property at wholesale or retail from his or her place of business on which a business tax is paid may not be construed to be separate places of business"⟩]),
+     ⟨"This receipt is not for a delivery vehicle or its driver selling and delivering goods from a shop with a paid receipt.", "s. 205.063, Fla. Stat.", "florida/statutes/txt/ch205.txt", "Vehicles used by any person receipted under this chapter for the sale and delivery of tangible personal property at wholesale or retail from his or her place of business on which a business tax is paid may not be construed to be separate places of business"⟩]),
    ("LocalBusinessTaxEatingPlace",
     [receiptSchedule,
      receiptNonprofit,
