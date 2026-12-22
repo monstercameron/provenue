@@ -223,29 +223,37 @@ def one_run(work, env, arm, form, mutation):
 
 
 def apply_exclusions(data, mutations):
-    """Recognize a malformed retained quote without changing the committed recipe."""
-    found = set()
+    """Record recipe errors without editing the frozen list or discarding check output."""
+    reasons = {}
     for mutation in mutations:
         for arm in ARMS[1:]:
             recipe = mutation["arms"][arm]
             for edit in recipe["way2_kept_extra"]:
+                key = (arm, mutation["id"])
+                if edit["file"] == "strongtest/examples.go":
+                    literal = re.search(r", 0_(\d\d)\},", edit["new"])
+                    if literal and int(literal[1]) >= 8:
+                        for form in FORMS[1:]:
+                            reasons[(*key, form)] = "the frozen expected value used a leading zero and did not encode decimal cents"
                 if edit["file"] != "strongtest/constants.go":
                     continue
                 go_strings = r'"(?:\\.|[^"\\])*"'
                 if re.findall(go_strings, edit["old"]) == re.findall(go_strings, edit["new"]):
                     continue
-                found.add((arm, FORMS[1], mutation["id"]))
+                reason = "the frozen edit also altered a quotation that the variant needed to keep"
+                reasons.setdefault((*key, FORMS[1]), reason)
                 corrected = any(
                     quote["file"] == edit["file"] and quote["line"] == edit["line"]
                     for quote in recipe["way2_real_extra"] or ()
                 )
                 if not corrected:
-                    found.add((arm, FORMS[2], mutation["id"]))
+                    reasons.setdefault((*key, FORMS[2]), reason)
     for record in data["runs"]:
-        if (record["arm"], record["form"], record["id"]) in found:
+        key = (record["arm"], record["id"], record["form"])
+        if key in reasons:
             record.setdefault("status_before_exclusion", record["status"])
             record["status"] = "left out"
-            record["reason"] = "the frozen edit also changed the quotation that this form requires keeping"
+            record["reason"] = reasons[key]
 
 
 def report(data, mutations):
@@ -257,9 +265,11 @@ def report(data, mutations):
     unavailable = sum(m["real_quote"] is None for m in mutations)
     lines = [
         "# Planted 2027 update mistakes", "",
-        f"All three untouched programs passed their full checks and agreed with the frozen correct answers at all {len(mutations)} witness inputs.",
+        f"All three untouched programs passed their full checks and agreed with the frozen correct answers at all {len(mutations)} witness inputs. P is run 6, Sa is run 5 and Sb is run 8.",
         f"The [frozen list](list.json) has SHA-256 {data['list_sha256']}.",
-        "The [run record](results.json) includes the status of each check step and the observed witness answer when a binary could be built.", "",
+        "The [run record](results.json) includes the status of each check step and the observed witness answer when a binary could be built.",
+        "Use " + chr(96) + "python3 bench/update2027/planted/run.py --jobs 5" + chr(96)
+        + " with the three untouched fixture directories. The runner uses the shipped check commands and serializes the Lean builds.", "",
         "Way 1 changes the implementation. Way 2 also changes the literals in the author's second calculation, theorem statements and hand-worked expectations where they repeat the same misreading.",
         "For a table-driven test, the changed value enters the test calculation after parsing. The existing contextual quotes for the table continue to be checked, and the real-quote form adds the cited archived excerpt for that cell.",
         "An alternate quote can describe another row, status, rule or year. Independently printed totals, other columns and outside tables remain as published.",
@@ -284,12 +294,26 @@ def report(data, mutations):
         "", "A run can contribute to multiple check categories. A rejected Lean proof counts under Proof. Language errors count under Compiler.",
         "When Lean cannot build or emit Go, later steps may examine the previously generated files. Those results are stale, and the repeated generation failure after a rejected Lean build adds no detection.",
         "The outside-table category includes the shipped Outside and PrintedTables test groups. The shipped Examples group combines hand calculations and published examples and is counted with Own test.", "",
-        "## Mistakes the checks missed", "",
+        "## Comparison on shared cases", "",
+        "This table uses only the mistakes eligible in all three arms for each variant.", "",
+        "| Variant | Shared cases | P noticed | Sa noticed | Sb noticed |",
+        "| --- | ---: | ---: | ---: | ---: |",
     ])
+    for form in FORMS:
+        arm_cases = [
+            {r["id"]: r for r in by_group[arm, form] if r["status"] in eligible}
+            for arm in ARMS
+        ]
+        shared = set.intersection(*(set(cases) for cases in arm_cases))
+        observations = [sum(bool(cases[case]["check"]["observed"]) for case in shared) for cases in arm_cases]
+        lines.append("| " + " | ".join(map(str, [form, len(shared), *observations])) + " |")
+    lines.extend(["", "## Mistakes the checks missed", ""])
     for record in missed:
         mutation = by_id[record["id"]]
         if mutation["function"] == "SocialSecurityEmployee" and record["arm"] == "P":
             why = "The adjusted Lean statements and wiring expectations used the same wage base, and the quote check found the older value in the supplied Federal Register excerpt."
+        elif mutation["function"] == "ACAPaymentA" and record["arm"] == "P":
+            why = "The premium-adjustment theorem checks a fixed calculation without comparing it with the changed parameter, and the updated wiring example expects the same wrong amount."
         elif record["arm"] == "P":
             why = "The amended proof obligations and hand-worked tests accepted the changed value, and the quoted evidence passed the numeric and text checks."
         elif "37% bracket" in mutation["quantity"] and mutation["function"] == "FederalWithholding":
@@ -314,6 +338,16 @@ def report(data, mutations):
 
 
 def save(data, mutations):
+    expected = {
+        (arm, form, mutation["id"])
+        for arm in ARMS
+        for form in FORMS
+        for mutation in mutations
+        if form != FORMS[2] or mutation["arms"][arm]["way2_real_extra"] is not None
+    }
+    actual = {(record["arm"], record["form"], record["id"]) for record in data["runs"]}
+    if actual != expected or len(actual) != len(data["runs"]):
+        raise ValueError("run record must contain exactly one entry for each applicable frozen recipe")
     data = scrub(data)
     apply_exclusions(data, mutations)
     output = HERE / "results.json"
