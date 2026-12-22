@@ -130,17 +130,26 @@ func evalRule(_ context.Context, in api.EvalRequest) (api.EvalResponse, error) {
 		out.Notice = "Formula value only. This does not establish the tax."
 	} else {
 		rule := describe(r)
+		// A known exclusion already decides the case. Report it even if
+		// another question, earlier in the list, has not yet been answered.
+		missing := -1
 		for i, c := range rule.Conditions {
 			if !rule.Applies(c, in.Args) {
 				continue
 			}
 			yes, ok := in.Answers[i]
 			if !ok {
-				return api.EvalResponse{}, rpc.Error(http.StatusUnprocessableEntity, "condition_missing", fmt.Sprintf("Answer question %d: %s", i, c.Text))
+				if missing == -1 {
+					missing = i
+				}
+				continue
 			}
 			if !yes {
 				return api.EvalResponse{}, rpc.Error(http.StatusUnprocessableEntity, "condition_failed", fmt.Sprintf("%s — %s “%s”", c.Text, c.Cite, c.Quote))
 			}
+		}
+		if missing >= 0 {
+			return api.EvalResponse{}, rpc.Error(http.StatusUnprocessableEntity, "condition_missing", fmt.Sprintf("Answer question %d: %s", missing, rule.Conditions[missing].Text))
 		}
 	}
 	out.Value, err = r.Eval(in.Args...)

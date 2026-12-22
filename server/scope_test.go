@@ -65,6 +65,9 @@ func TestScopeCases(t *testing.T) {
 			reject("condition_failed", r.Conditions[no].Quote)
 			delete(req.Answers, no)
 			reject("condition_missing", r.Conditions[no].Text)
+			// A client may stop asking questions at the first exclusion.
+			req.Answers = map[int]bool{no: false}
+			reject("condition_failed", r.Conditions[no].Quote)
 		})
 	}
 	if len(seen) < 60 {
