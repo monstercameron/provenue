@@ -78,8 +78,8 @@ def Own.informationReturnsCounted (notFixed fixedByAugust fixedIn30Days smallBus
   upTo (34000 * notFixed + byAugust + within30) (bif small then 139700000 else 419150000)
 
 /-- IRC 6721(c), 6722(c): returns that were filed on time with an error and corrected by August 1 are treated "as if" they had been right, but not more of them than "the greater of" 10 or
-"one-half of 1 percent of the total number of information returns". 26 CFR 301.6721-1(d) says nothing on which returns are taken first when there are more. Taken here: either first those corrected by August 1
-or first those corrected within 30 days, whichever costs the business less. -/
+"one-half of 1 percent of the total number of information returns". 26 CFR 301.6721-1(d)(2): if there are more, the exception applies to the returns "that will afford the filer the greatest reduction in
+penalty". So the cost is figured twice, once with the returns corrected by August 1 taken first and once with those corrected within 30 days, and the lower one counts. -/
 def Own.informationReturns (notFixed fixedByAugust fixedIn30Days smallBusiness contentByAugust contentIn30Days allReturns : Int) : Int :=
   let free := atLeast (cutOff (5 * allReturns) 1000) 10
   let errorsAugust := upTo contentByAugust fixedByAugust

@@ -386,7 +386,7 @@ def shortLeast : Param := ⟨"depositShortfallLeast", 10000, "cents", "$100", "2
 def semiweekly : Rule :=
   { fn := "IsSemiweeklyDepositor", title := "Must payroll taxes be deposited semiweekly?", jur := "federal", cat := "payroll", unit := "flag", records := ["fed-employment-tax-deposits"], cite := "26 CFR 31.6302-1(b)(2), (3); IRS Pub. 15 (2026), sec. 11"
     doc := "whether an employer deposits payroll taxes semiweekly (1) or monthly (0): semiweekly when more than $50,000 was reported for the lookback period, or once $100,000 has built up on any day this year or last year. New employers have a lookback amount of zero."
-    inputs := [amt "lookbackTax" "Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025)", amt "largestDay" "Largest amount of tax built up within one deposit period on any earlier day of this year or last year"]
+    inputs := [amt "lookbackTax" "Form 941 taxes reported for the lookback period (for 2026: July 1, 2024 to June 30, 2025); 0 for quarters before the business had employees", amt "largestDay" "Largest amount of tax built up within one deposit period on any earlier day of this year or last year"]
     body := .ifLe nextDayFrom (v 1) 1 (.ifLe (v 0) lookback 0 1) }
 def nextDay : Rule :=
   { fn := "IsNextDayDepositDue", title := "Is a next-day payroll tax deposit due?", jur := "federal", cat := "payroll", unit := "flag", records := ["fed-employment-tax-deposits"], cite := "26 CFR 31.6302-1(c)(3); IRS Pub. 15 (2026), sec. 11"

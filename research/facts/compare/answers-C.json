@@ -1,0 +1,2072 @@
+[
+ {
+  "id": "SocialSecurityEmployee",
+  "n": 1,
+  "kind": "M",
+  "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+  "done": "condition"
+ },
+ {
+  "id": "SocialSecurityEmployee",
+  "n": 2,
+  "kind": "M",
+  "what": "Reported tips can exceed the funds available for employee tax.",
+  "done": "condition"
+ },
+ {
+  "id": "SocialSecurityEmployee",
+  "n": 3,
+  "kind": "M",
+  "what": "The employer history omits predecessor and common paymaster rules.",
+  "done": "condition"
+ },
+ {
+  "id": "SocialSecurityEmployer",
+  "n": 1,
+  "kind": "M",
+  "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+  "done": "condition"
+ },
+ {
+  "id": "SocialSecurityEmployer",
+  "n": 2,
+  "kind": "M",
+  "what": "The employer history omits predecessor and common paymaster rules.",
+  "done": "condition"
+ },
+ {
+  "id": "MedicareEmployee",
+  "n": 1,
+  "kind": "M",
+  "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+  "done": "condition"
+ },
+ {
+  "id": "MedicareEmployee",
+  "n": 2,
+  "kind": "M",
+  "what": "Reported tips can exceed the funds available for employee tax.",
+  "done": "condition"
+ },
+ {
+  "id": "MedicareEmployer",
+  "n": 1,
+  "kind": "M",
+  "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+  "done": "condition"
+ },
+ {
+  "id": "AdditionalMedicareWithheld",
+  "n": 1,
+  "kind": "M",
+  "what": "The plans reuse gross pay for workers and benefits with different coverage, including children employed by parents, tips, sick pay and treaty exclusions.",
+  "done": "condition"
+ },
+ {
+  "id": "AdditionalMedicareWithheld",
+  "n": 2,
+  "kind": "M",
+  "what": "Reported tips can exceed the funds available for employee tax.",
+  "done": "condition"
+ },
+ {
+  "id": "AdditionalMedicareWithheld",
+  "n": 3,
+  "kind": "M",
+  "what": "The plan only asks what the current employer paid.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaTax",
+  "n": 1,
+  "kind": "D",
+  "what": "Full credit for timely state payments is assumed in prose.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaTax",
+  "n": 2,
+  "kind": "M",
+  "what": "Payroll charges federal unemployment tax without testing the general or agricultural employer thresholds.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaTax",
+  "n": 3,
+  "kind": "M",
+  "what": "Payroll treats excluded family and exempt organization pay as covered.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaTax",
+  "n": 4,
+  "kind": "M",
+  "what": "The history ignores qualifying predecessor wages.",
+  "done": "condition"
+ },
+ {
+  "id": "SupplementalWageWithheld",
+  "n": 1,
+  "kind": "M",
+  "what": "The annual total can omit related payers or include disregarded agents.",
+  "done": "condition"
+ },
+ {
+  "id": "SupplementalWageWithheld",
+  "n": 2,
+  "kind": "M",
+  "what": "The optional rate requires separately identified pay and regular withholding this year or last.",
+  "done": "condition"
+ },
+ {
+  "id": "SupplementalWageWithheld",
+  "n": 3,
+  "kind": "M",
+  "what": "An exempt certificate can stop withholding below the mandatory threshold.",
+  "done": "input"
+ },
+ {
+  "id": "SupplementalWageWithheld",
+  "n": 4,
+  "kind": "M",
+  "what": "Employers can elect the mandatory rate on the entire crossing payment.",
+  "done": "input"
+ },
+ {
+  "id": "BackupWithholding",
+  "n": 1,
+  "kind": "M",
+  "what": "The applicable reporting floor depends on payment type and prior reporting or withholding.",
+  "done": "condition"
+ },
+ {
+  "id": "BackupWithholding",
+  "n": 2,
+  "kind": "D",
+  "what": "The description mentions an invalid number without checking the statutory trigger.",
+  "done": "condition"
+ },
+ {
+  "id": "BackupWithholding",
+  "n": 3,
+  "kind": "M",
+  "what": "Withholding depends on active notice windows, elections and payment type.",
+  "done": "condition"
+ },
+ {
+  "id": "BackupWithholding",
+  "n": 4,
+  "kind": "M",
+  "what": "The rule does not exclude exempt payees or amounts already subject to required withholding.",
+  "done": "condition"
+ },
+ {
+  "id": "BackupWithholding",
+  "n": 5,
+  "kind": "M",
+  "what": "Network settlements have separate transaction and dollar tests and a prior-year override.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentNetEarnings",
+  "n": 1,
+  "kind": "M",
+  "what": "A single business profit does not establish the individual's combined covered profit after exclusions.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentNetEarnings",
+  "n": 2,
+  "kind": "M",
+  "what": "Foreign residence and coverage agreements can remove liability.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentNetEarnings",
+  "n": 3,
+  "kind": "M",
+  "what": "An eligible business may elect a different earnings method.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentSocialSecurity",
+  "n": 1,
+  "kind": "M",
+  "what": "The wage input does not mention covered railroad compensation.",
+  "done": "input"
+ },
+ {
+  "id": "SelfEmploymentSocialSecurity",
+  "n": 2,
+  "kind": "M",
+  "what": "The standalone rule lacks a coverage test.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentSocialSecurity",
+  "n": 3,
+  "kind": "W",
+  "what": "The standalone Social Security calculation taxes ordinary annual net earnings below the floor.",
+  "done": "formula"
+ },
+ {
+  "id": "SelfEmploymentMedicare",
+  "n": 1,
+  "kind": "M",
+  "what": "The standalone rule lacks a coverage test.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentMedicare",
+  "n": 2,
+  "kind": "W",
+  "what": "The standalone Medicare calculation taxes ordinary annual net earnings below the floor.",
+  "done": "formula"
+ },
+ {
+  "id": "FederalIncomeTaxWithheld",
+  "n": 1,
+  "kind": "D",
+  "what": "The worksheet assumes automated payroll and a matching effective certificate.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheld",
+  "n": 2,
+  "kind": "W",
+  "what": "The paycheck plan withholds even when a valid exemption applies.",
+  "done": "input"
+ },
+ {
+  "id": "FederalIncomeTaxWithheld",
+  "n": 3,
+  "kind": "M",
+  "what": "A lock-in letter can override the submitted elections.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheld",
+  "n": 4,
+  "kind": "M",
+  "what": "The worksheet lacks the nonresident adjustment and the Indian student and apprentice exception.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheld",
+  "n": 5,
+  "kind": "M",
+  "what": "A count of annual periods does not identify irregular payments requiring day counts.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheld",
+  "n": 6,
+  "kind": "M",
+  "what": "Payroll cannot identify the default for a new hire without a valid form.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheld",
+  "n": 7,
+  "kind": "M",
+  "what": "The gross paycheck does not separate tips excluded from income tax wages.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldWholeDollars",
+  "n": 1,
+  "kind": "D",
+  "what": "The worksheet assumes automated payroll and a matching effective certificate.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldWholeDollars",
+  "n": 2,
+  "kind": "M",
+  "what": "An exempt employee can still be charged ordinary withholding.",
+  "done": "input"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldWholeDollars",
+  "n": 3,
+  "kind": "M",
+  "what": "A lock-in letter can override the submitted elections.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldWholeDollars",
+  "n": 4,
+  "kind": "M",
+  "what": "The worksheet lacks the nonresident adjustment and the Indian student and apprentice exception.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldWholeDollars",
+  "n": 5,
+  "kind": "M",
+  "what": "A count of annual periods does not identify irregular payments requiring day counts.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldWholeDollars",
+  "n": 6,
+  "kind": "M",
+  "what": "Payroll cannot identify the default for a new hire without a valid form.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldWholeDollars",
+  "n": 7,
+  "kind": "W",
+  "what": "The whole-dollar option rounds before adding extra cents, so the final Worksheet 1A line 4b amount can still contain cents.",
+  "done": "formula"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldWholeDollars",
+  "n": 8,
+  "kind": "D",
+  "what": "Only the description requires consistent rounding.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldOldForm",
+  "n": 1,
+  "kind": "D",
+  "what": "The worksheet assumes automated payroll and a matching effective certificate.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldOldForm",
+  "n": 2,
+  "kind": "M",
+  "what": "A lock-in letter can override the submitted elections.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldOldForm",
+  "n": 3,
+  "kind": "M",
+  "what": "The worksheet lacks the nonresident adjustment and the Indian student and apprentice exception.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldOldForm",
+  "n": 4,
+  "kind": "M",
+  "what": "A count of annual periods does not identify irregular payments requiring day counts.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalIncomeTaxWithheldOldForm",
+  "n": 5,
+  "kind": "M",
+  "what": "Payroll does not select the continuing single zero-allowance default.",
+  "done": "condition"
+ },
+ {
+  "id": "StockRepurchaseExcise",
+  "n": 1,
+  "kind": "M",
+  "what": "The annual net input does not define market dates, affiliate purchases, equivalent transactions or eligible issuances.",
+  "done": "input"
+ },
+ {
+  "id": "StockRepurchaseExcise",
+  "n": 2,
+  "kind": "D",
+  "what": "Listing appears only in the description.",
+  "done": "condition"
+ },
+ {
+  "id": "StockRepurchaseExcise",
+  "n": 3,
+  "kind": "M",
+  "what": "The netting instruction leaves out reorganizations, retirement contributions, dealer transactions, exempt funds and dividends.",
+  "done": "condition"
+ },
+ {
+  "id": "AccumulatedEarningsTax",
+  "n": 1,
+  "kind": "M",
+  "what": "Reasonable needs alone do not resolve the rebuttable shareholder tax avoidance test.",
+  "done": "condition"
+ },
+ {
+  "id": "AccumulatedEarningsTax",
+  "n": 2,
+  "kind": "M",
+  "what": "Personal holding companies, exempt corporations and passive foreign investment companies are excluded.",
+  "done": "condition"
+ },
+ {
+  "id": "PersonalHoldingCompanyTax",
+  "n": 1,
+  "kind": "D",
+  "what": "Mostly passive and closely held are the only descriptions of the income and ownership tests.",
+  "done": "condition"
+ },
+ {
+  "id": "PersonalHoldingCompanyTax",
+  "n": 2,
+  "kind": "M",
+  "what": "Exempt entities, group rules and qualifying rents and royalties can change holding company status.",
+  "done": "condition"
+ },
+ {
+  "id": "NetOperatingLossDeduction",
+  "n": 1,
+  "kind": "D",
+  "what": "The proof comment excludes older losses without ensuring they have already reduced income.",
+  "done": "condition"
+ },
+ {
+  "id": "NetOperatingLossDeduction",
+  "n": 2,
+  "kind": "M",
+  "what": "Income before loss deduction may still reflect sections 199A and 250.",
+  "done": "input"
+ },
+ {
+  "id": "NetOperatingLossDeduction",
+  "n": 3,
+  "kind": "M",
+  "what": "An ownership change can separately limit the loss used.",
+  "done": "condition"
+ },
+ {
+  "id": "BusinessInterestAllowed",
+  "n": 1,
+  "kind": "M",
+  "what": "The adjustment list omits depletion, nonbusiness items, qualified business deductions and foreign inclusions.",
+  "done": "input"
+ },
+ {
+  "id": "BusinessInterestAllowed",
+  "n": 2,
+  "kind": "M",
+  "what": "The program treats all capacity as currently deductible without the capitalization rules.",
+  "done": "condition"
+ },
+ {
+  "id": "BusinessInterestAllowed",
+  "n": 3,
+  "kind": "D",
+  "what": "The description mentions the small-business exemption without checking it.",
+  "done": "input"
+ },
+ {
+  "id": "BusinessInterestAllowed",
+  "n": 4,
+  "kind": "M",
+  "what": "The exemption needs a group receipts test.",
+  "done": "input"
+ },
+ {
+  "id": "BusinessInterestAllowed",
+  "n": 5,
+  "kind": "M",
+  "what": "Electing real property and farm businesses and qualifying utilities escape the limit.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateCharitableDeduction",
+  "n": 1,
+  "kind": "M",
+  "what": "The income prompt omits statutory addbacks beyond charity.",
+  "done": "input"
+ },
+ {
+  "id": "CorporateCharitableDeduction",
+  "n": 2,
+  "kind": "M",
+  "what": "A pooled gifts figure cannot establish the order or availability of carryovers.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateCharitableDeduction",
+  "n": 3,
+  "kind": "M",
+  "what": "The gifts input lacks qualification and substantiation checks.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateCharitableDeduction",
+  "n": 4,
+  "kind": "M",
+  "what": "An accrual election can move a gift into the authorization year.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateCharitableDeduction",
+  "n": 5,
+  "kind": "M",
+  "what": "Food inventory and certain conservation gifts have special ceilings.",
+  "done": "condition"
+ },
+ {
+  "id": "Section179Allowed",
+  "n": 1,
+  "kind": "W",
+  "what": "The general equipment limit also applies to a covered sport utility vehicle without its lower ceiling.",
+  "done": "input"
+ },
+ {
+  "id": "Section179Allowed",
+  "n": 2,
+  "kind": "M",
+  "what": "Income-limited carryovers cannot use spare capacity.",
+  "done": "input"
+ },
+ {
+  "id": "Section179Allowed",
+  "n": 3,
+  "kind": "M",
+  "what": "The full placed-in-service cost doubles as the elected amount.",
+  "done": "input"
+ },
+ {
+  "id": "Section179Allowed",
+  "n": 4,
+  "kind": "M",
+  "what": "Noncorporate lessors may fail additional eligibility tests.",
+  "done": "condition"
+ },
+ {
+  "id": "Section179Allowed",
+  "n": 5,
+  "kind": "M",
+  "what": "Shared limits and separate entity and owner limits can reduce the deduction.",
+  "done": "condition"
+ },
+ {
+  "id": "IndividualIncomeTax",
+  "n": 1,
+  "kind": "M",
+  "what": "The status selector omits qualifying surviving spouses.",
+  "done": "input"
+ },
+ {
+  "id": "IndividualIncomeTax",
+  "n": 2,
+  "kind": "M",
+  "what": "An exact rate schedule may differ from the required tax table.",
+  "done": "condition"
+ },
+ {
+  "id": "StandardDeduction",
+  "n": 1,
+  "kind": "M",
+  "what": "The status selector omits qualifying surviving spouses.",
+  "done": "input"
+ },
+ {
+  "id": "StandardDeduction",
+  "n": 2,
+  "kind": "D",
+  "what": "Age and blindness additions are excluded only in the description.",
+  "done": "input"
+ },
+ {
+  "id": "StandardDeduction",
+  "n": 3,
+  "kind": "W",
+  "what": "Separate status receives the basic amount even when the other spouse itemizes.",
+  "done": "input"
+ },
+ {
+  "id": "StandardDeduction",
+  "n": 4,
+  "kind": "M",
+  "what": "Residency and accounting-period changes can bar the deduction.",
+  "done": "condition"
+ },
+ {
+  "id": "StandardDeduction",
+  "n": 5,
+  "kind": "M",
+  "what": "Claimable dependents can receive too much.",
+  "done": "input"
+ },
+ {
+  "id": "QbiDeductionBelowThreshold",
+  "n": 1,
+  "kind": "M",
+  "what": "The separate real estate trust and publicly traded partnership component is absent.",
+  "done": "input"
+ },
+ {
+  "id": "QbiDeductionBelowThreshold",
+  "n": 2,
+  "kind": "D",
+  "what": "The description assumes a qualifying owner below the threshold.",
+  "done": "formula",
+  "note": "The rule is no longer exported. QbiDeduction tests the threshold itself."
+ },
+ {
+  "id": "QbiDeductionBelowThreshold",
+  "n": 3,
+  "kind": "M",
+  "what": "The income prompt only mentions the business deduction.",
+  "done": "input"
+ },
+ {
+  "id": "QbiDeductionBelowThreshold",
+  "n": 4,
+  "kind": "M",
+  "what": "Taking part does not establish material participation for the minimum.",
+  "done": "input"
+ },
+ {
+  "id": "QbiDeductionBelowThreshold",
+  "n": 5,
+  "kind": "M",
+  "what": "Cooperative patrons can require a reduction.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaAverageEmployees",
+  "n": 1,
+  "kind": "M",
+  "what": "Hours worked can omit credited leave or include foreign service and the monthly equivalent is unspecified.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaAverageEmployees",
+  "n": 2,
+  "kind": "D",
+  "what": "Related employers appear only in the proof limits.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaAverageEmployees",
+  "n": 3,
+  "kind": "M",
+  "what": "Counting everyone can include owners, excluded workers and military or veterans coverage months.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaIsLargeEmployer",
+  "n": 1,
+  "kind": "M",
+  "what": "Hours worked can omit credited leave or include foreign service and the monthly equivalent is unspecified.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaIsLargeEmployer",
+  "n": 2,
+  "kind": "D",
+  "what": "Related employers appear only in the proof limits.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaIsLargeEmployer",
+  "n": 3,
+  "kind": "M",
+  "what": "Counting everyone can include owners, excluded workers and military or veterans coverage months.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaIsLargeEmployer",
+  "n": 4,
+  "kind": "M",
+  "what": "A new employer can lack a prior-year workforce.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaIsLargeEmployer",
+  "n": 5,
+  "kind": "W",
+  "what": "The annual average alone classifies an employer with a qualifying seasonal spike as large.",
+  "done": "input"
+ },
+ {
+  "id": "AcaPaymentNoCoverage",
+  "n": 1,
+  "kind": "M",
+  "what": "A group member receives all 30 disregarded employees and shared workers can be double-counted.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaPaymentNoCoverage",
+  "n": 2,
+  "kind": "D",
+  "what": "The description assumes large-employer status and a subsidized worker for the month.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaPaymentNoCoverage",
+  "n": 3,
+  "kind": "M",
+  "what": "The plan confuses affordability with an offer and omits dependent, duration, enrollment and five-worker tests.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaPaymentNoCoverage",
+  "n": 4,
+  "kind": "M",
+  "what": "Protected periods and first-year relief can reduce the count.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaPaymentInadequateCoverage",
+  "n": 1,
+  "kind": "M",
+  "what": "The cap assumes one employer with the full 30-worker reduction.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaPaymentInadequateCoverage",
+  "n": 2,
+  "kind": "D",
+  "what": "The description assumes a large employer offering coverage.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaPaymentInadequateCoverage",
+  "n": 3,
+  "kind": "M",
+  "what": "A credit alone does not determine liability after minimum value and affordability safe harbors.",
+  "done": "condition"
+ },
+ {
+  "id": "AcaPaymentInadequateCoverage",
+  "n": 4,
+  "kind": "M",
+  "what": "The count lacks protection periods, partial-month and dependent offer rules.",
+  "done": "condition"
+ },
+ {
+  "id": "LateDepositPenalty",
+  "n": 1,
+  "kind": "D",
+  "what": "The description excludes the higher rate after notice or demand.",
+  "done": "input"
+ },
+ {
+  "id": "LateDepositPenalty",
+  "n": 2,
+  "kind": "M",
+  "what": "Multiple debts can change which deposit is late.",
+  "done": "condition"
+ },
+ {
+  "id": "LateDepositPenalty",
+  "n": 3,
+  "kind": "M",
+  "what": "Reasonable cause, timely cure, return payment and relief can remove the penalty.",
+  "done": "condition"
+ },
+ {
+  "id": "LateDepositPenalty",
+  "n": 4,
+  "kind": "M",
+  "what": "An improper direct payment may incur a penalty even without delay.",
+  "done": "input"
+ },
+ {
+  "id": "AdditionalMedicareLiability",
+  "n": 1,
+  "kind": "M",
+  "what": "Railroad compensation requires a second threshold independent of wages and self-employment income.",
+  "done": "input"
+ },
+ {
+  "id": "NetInvestmentIncomeTax",
+  "n": 1,
+  "kind": "M",
+  "what": "Nonresident aliens are generally excluded.",
+  "done": "condition"
+ },
+ {
+  "id": "NetInvestmentIncomeTax",
+  "n": 2,
+  "kind": "M",
+  "what": "The active-business exclusion in the description overlooks trading businesses.",
+  "done": "condition"
+ },
+ {
+  "id": "IndividualIncomeTaxWithGains",
+  "n": 1,
+  "kind": "M",
+  "what": "The status menu lacks the survivor schedule.",
+  "done": "input"
+ },
+ {
+  "id": "IndividualIncomeTaxWithGains",
+  "n": 2,
+  "kind": "M",
+  "what": "The gain explanation omits investment income elections.",
+  "done": "condition"
+ },
+ {
+  "id": "IndividualAlternativeMinimumTax",
+  "n": 1,
+  "kind": "M",
+  "what": "The status menu lacks the survivor exemption and phaseout.",
+  "done": "input"
+ },
+ {
+  "id": "IndividualAlternativeMinimumTax",
+  "n": 2,
+  "kind": "D",
+  "what": "The gain restriction appears only in prose.",
+  "done": "condition"
+ },
+ {
+  "id": "QbiDeduction",
+  "n": 1,
+  "kind": "D",
+  "what": "The single-business description leaves out other businesses, prior losses, investment components and cooperatives.",
+  "done": "condition"
+ },
+ {
+  "id": "QbiDeduction",
+  "n": 2,
+  "kind": "M",
+  "what": "Taxable income may still include the section 68 adjustment.",
+  "done": "input"
+ },
+ {
+  "id": "QbiDeduction",
+  "n": 3,
+  "kind": "M",
+  "what": "The plan passes profit without removing deductible tips.",
+  "done": "input",
+  "note": "The rule has the input. The business plan does not ask the owner for this fact; the plans belong to another agent. Open."
+ },
+ {
+  "id": "QbiDeduction",
+  "n": 4,
+  "kind": "D",
+  "what": "The plan assumes participation and always sets the active flag.",
+  "done": "input",
+  "note": "The rule has the input. The business plan does not ask the owner for this fact; the plans belong to another agent. Open."
+ },
+ {
+  "id": "QbiDeduction",
+  "n": 5,
+  "kind": "M",
+  "what": "The plan passes payroll totals without testing allocability and timely reporting.",
+  "done": "condition",
+  "note": "The rule has the input. The business plan does not ask the owner for this fact; the plans belong to another agent. Open."
+ },
+ {
+  "id": "QbiDeduction",
+  "n": 6,
+  "kind": "D",
+  "what": "The plan sets property to zero and explains the omission only in prose.",
+  "done": "input",
+  "note": "The rule has the input. The business plan does not ask the owner for this fact; the plans belong to another agent. Open."
+ },
+ {
+  "id": "BuiltInGainTaxed",
+  "n": 1,
+  "kind": "M",
+  "what": "The taxable income prompt omits special deduction adjustments.",
+  "done": "condition"
+ },
+ {
+  "id": "BuiltInGainTaxed",
+  "n": 2,
+  "kind": "D",
+  "what": "The recognition window appears only in the description.",
+  "done": "condition"
+ },
+ {
+  "id": "BuiltInGainTaxed",
+  "n": 3,
+  "kind": "M",
+  "what": "Predecessors, carryover-basis acquisitions and installment sales can change the applicable period.",
+  "done": "condition"
+ },
+ {
+  "id": "BuiltInGainCarriedForward",
+  "n": 1,
+  "kind": "W",
+  "what": "The rule follows the two amounts in section 1374(d)(2)(B) even when a lower remaining gain makes the regulation's income-limit condition fail.",
+  "done": "input"
+ },
+ {
+  "id": "BuiltInGainCarriedForward",
+  "n": 2,
+  "kind": "M",
+  "what": "A scalar carryover loses individual item character.",
+  "done": "none",
+  "why": "The rule carries one total. Keeping the character of each item (ordinary, capital, credit) needs a list of items and a new rule."
+ },
+ {
+  "id": "BuiltInGainCarriedForward",
+  "n": 3,
+  "kind": "M",
+  "what": "The taxable income prompt omits special deduction adjustments.",
+  "done": "condition"
+ },
+ {
+  "id": "BuiltInGainCarriedForward",
+  "n": 4,
+  "kind": "M",
+  "what": "The rule does not check the recognition period for the applicable conversion, acquisition or sale.",
+  "done": "condition"
+ },
+ {
+  "id": "BuiltInGainsTax",
+  "n": 1,
+  "kind": "M",
+  "what": "The taxable income prompt omits special deduction adjustments.",
+  "done": "condition"
+ },
+ {
+  "id": "BuiltInGainsTax",
+  "n": 2,
+  "kind": "D",
+  "what": "The recognition period is left to the caller.",
+  "done": "condition"
+ },
+ {
+  "id": "BuiltInGainsTax",
+  "n": 3,
+  "kind": "M",
+  "what": "Predecessors, carryover-basis acquisitions and installments can change the applicable period.",
+  "done": "condition"
+ },
+ {
+  "id": "BuiltInGainsTax",
+  "n": 4,
+  "kind": "M",
+  "what": "The loss field names only operating losses and does not ask for the allowable amount after corporate restrictions.",
+  "done": "condition"
+ },
+ {
+  "id": "ExcessNetPassiveIncome",
+  "n": 1,
+  "kind": "M",
+  "what": "The prompts omit statutory exclusions from connected deductions and taxable income.",
+  "done": "condition"
+ },
+ {
+  "id": "ExcessNetPassiveIncome",
+  "n": 2,
+  "kind": "M",
+  "what": "Gross proceeds and excluded passive items can distort the fraction.",
+  "done": "condition"
+ },
+ {
+  "id": "ExcessPassiveIncomeTax",
+  "n": 1,
+  "kind": "M",
+  "what": "The prompts omit statutory exclusions from connected deductions and taxable income.",
+  "done": "condition"
+ },
+ {
+  "id": "ExcessPassiveIncomeTax",
+  "n": 2,
+  "kind": "M",
+  "what": "Gross proceeds and excluded passive items can distort the fraction.",
+  "done": "condition"
+ },
+ {
+  "id": "ExcessPassiveIncomeTax",
+  "n": 3,
+  "kind": "M",
+  "what": "A corrective distribution can support an IRS waiver.",
+  "done": "condition"
+ },
+ {
+  "id": "MeetsCorporateAmtIncomeTest",
+  "n": 1,
+  "kind": "M",
+  "what": "The income test needs group adjustments without the loss deduction and the domestic subgroup can differ from the corporation alone.",
+  "done": "condition"
+ },
+ {
+  "id": "MeetsCorporateAmtIncomeTest",
+  "n": 2,
+  "kind": "D",
+  "what": "Short years are excluded only in a proof comment.",
+  "done": "condition"
+ },
+ {
+  "id": "MeetsCorporateAmtIncomeTest",
+  "n": 3,
+  "kind": "M",
+  "what": "Younger corporations and predecessors can require a shorter averaging period.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateAlternativeMinimumTax",
+  "n": 1,
+  "kind": "D",
+  "what": "The description presumes an applicable corporation.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateAlternativeMinimumTax",
+  "n": 2,
+  "kind": "M",
+  "what": "The rule lacks entity exclusions and prior qualification or release history.",
+  "done": "condition"
+ },
+ {
+  "id": "OwesBaseErosionTax",
+  "n": 1,
+  "kind": "D",
+  "what": "The excluded corporation types appear only in prose.",
+  "done": "condition"
+ },
+ {
+  "id": "OwesBaseErosionTax",
+  "n": 2,
+  "kind": "M",
+  "what": "The group receipts total lacks foreign, predecessor and short-history rules.",
+  "done": "condition"
+ },
+ {
+  "id": "OwesBaseErosionTax",
+  "n": 3,
+  "kind": "M",
+  "what": "The ratio prompts omit special benefits and the service, withholding and deduction adjustments.",
+  "done": "condition"
+ },
+ {
+  "id": "BaseErosionTax",
+  "n": 1,
+  "kind": "M",
+  "what": "Adding back related payments alone misses the loss share, interest allocation and derivative exclusions.",
+  "done": "condition"
+ },
+ {
+  "id": "BaseErosionTax",
+  "n": 2,
+  "kind": "M",
+  "what": "The amount rule is independent of the taxpayer test.",
+  "done": "condition"
+ },
+ {
+  "id": "ExcessBusinessLoss",
+  "n": 1,
+  "kind": "D",
+  "what": "The plan describes loss carryforward without carrying the disallowed amount into a later year.",
+  "done": "none",
+  "why": "The part not usable this year becomes a net operating loss of the next year. Following it into that year needs a new rule and a change of the plans, which belong to another agent. Open."
+ },
+ {
+  "id": "ExcessBusinessLoss",
+  "n": 2,
+  "kind": "M",
+  "what": "Deductions and income are unrestricted despite passive loss ordering, employee exclusions and capital limits.",
+  "done": "condition"
+ },
+ {
+  "id": "UnrelatedBusinessIncomeTax",
+  "n": 1,
+  "kind": "D",
+  "what": "The description presumes an eligible nonprofit corporation.",
+  "done": "condition"
+ },
+ {
+  "id": "UnrelatedBusinessIncomeTax",
+  "n": 2,
+  "kind": "M",
+  "what": "Regular operation and exceptions for volunteers, convenience activities and donated goods are unchecked.",
+  "done": "condition"
+ },
+ {
+  "id": "HealthPlanResearchFee",
+  "n": 1,
+  "kind": "D",
+  "what": "The counting method is left to the caller.",
+  "done": "condition"
+ },
+ {
+  "id": "HealthPlanResearchFee",
+  "n": 2,
+  "kind": "D",
+  "what": "The plan sponsor and self-insurance requirements are only described.",
+  "done": "condition"
+ },
+ {
+  "id": "HealthPlanResearchFee",
+  "n": 3,
+  "kind": "M",
+  "what": "Residence, excepted benefits and exempt government programs can remove coverage.",
+  "done": "condition"
+ },
+ {
+  "id": "HealthPlanResearchFee",
+  "n": 4,
+  "kind": "M",
+  "what": "Mixed plans and spending or reimbursement arrangements can change the count.",
+  "done": "condition"
+ },
+ {
+  "id": "MisclassifiedWorkerTax",
+  "n": 1,
+  "kind": "W",
+  "what": "The higher rates apply even when reasonable cause excuses the reporting failure.",
+  "done": "input"
+ },
+ {
+  "id": "MisclassifiedWorkerTax",
+  "n": 2,
+  "kind": "D",
+  "what": "Only the description requires mistaken classification without intentional disregard.",
+  "done": "condition"
+ },
+ {
+  "id": "MisclassifiedWorkerTax",
+  "n": 3,
+  "kind": "M",
+  "what": "Prior income withholding and statutory employee status can bar reduced liability.",
+  "done": "condition"
+ },
+ {
+  "id": "NonresidentAlienAddOn",
+  "n": 1,
+  "kind": "M",
+  "what": "The add-on requires taxable domestic service and excludes flat supplemental pay.",
+  "done": "condition"
+ },
+ {
+  "id": "NonresidentAlienAddOn",
+  "n": 2,
+  "kind": "M",
+  "what": "Form vintage alone does not distinguish first payment date and converted certificates.",
+  "done": "condition"
+ },
+ {
+  "id": "NonresidentAlienAddOn",
+  "n": 3,
+  "kind": "D",
+  "what": "The Indian student and apprentice exception is only described.",
+  "done": "condition"
+ },
+ {
+  "id": "NonresidentAlienAddOn",
+  "n": 4,
+  "kind": "D",
+  "what": "The use restriction appears only in prose.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaCreditAdjustment",
+  "n": 1,
+  "kind": "D",
+  "what": "The description limits this calculation to excluded wages or late contributions.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaCreditAdjustment",
+  "n": 2,
+  "kind": "M",
+  "what": "The worksheet does not apply when all wages are excluded.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaCreditAdjustment",
+  "n": 3,
+  "kind": "M",
+  "what": "Payment inputs lack deemed dates and excluded charges.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaCreditAdjustment",
+  "n": 4,
+  "kind": "M",
+  "what": "The highest applicable state rate can limit additional credit.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaTaxForYear",
+  "n": 1,
+  "kind": "D",
+  "what": "The annual formula omits line 11 and leaves the single-state, no-reduction restriction in the description.",
+  "done": "condition"
+ },
+ {
+  "id": "FutaTaxForYear",
+  "n": 2,
+  "kind": "M",
+  "what": "The amount rule lacks employer coverage tests.",
+  "done": "condition"
+ },
+ {
+  "id": "FarmWagesTaxable",
+  "n": 1,
+  "kind": "M",
+  "what": "The harvest flag does not test regional custom or commuting from a permanent residence.",
+  "done": "condition"
+ },
+ {
+  "id": "FarmWagesTaxable",
+  "n": 2,
+  "kind": "M",
+  "what": "Certain temporary foreign agricultural workers are excluded.",
+  "done": "condition"
+ },
+ {
+  "id": "FarmWagesTaxable",
+  "n": 3,
+  "kind": "W",
+  "what": "A minor child employed on a parent's own farm passes the cash test despite the family exclusion.",
+  "done": "input"
+ },
+ {
+  "id": "IsSemiweeklyDepositor",
+  "n": 1,
+  "kind": "M",
+  "what": "The lookback prompt does not distinguish original liabilities from later amendments.",
+  "done": "condition"
+ },
+ {
+  "id": "IsSemiweeklyDepositor",
+  "n": 2,
+  "kind": "D",
+  "what": "A new employer's zero history is only described.",
+  "done": "input"
+ },
+ {
+  "id": "IsSemiweeklyDepositor",
+  "n": 3,
+  "kind": "M",
+  "what": "A recent annual filer may use a different lookback even on Form 941.",
+  "done": "condition"
+ },
+ {
+  "id": "IsNextDayDepositDue",
+  "n": 1,
+  "kind": "M",
+  "what": "After a trigger the accumulation must restart even within a normal deposit period.",
+  "done": "input"
+ },
+ {
+  "id": "MayPayWithForm941",
+  "n": 1,
+  "kind": "D",
+  "what": "Timely remittance appears only in the description.",
+  "done": "condition"
+ },
+ {
+  "id": "DepositShortfallAllowed",
+  "n": 1,
+  "kind": "D",
+  "what": "The description assumes a timely cure.",
+  "done": "condition"
+ },
+ {
+  "id": "DepositShortfallAllowed",
+  "n": 2,
+  "kind": "M",
+  "what": "The cure deadline depends on the deposit schedule.",
+  "done": "condition"
+ },
+ {
+  "id": "ForeignSellerWithholding",
+  "n": 1,
+  "kind": "M",
+  "what": "The closing plan price can omit noncash consideration and assumed liabilities.",
+  "done": "condition"
+ },
+ {
+  "id": "ForeignSellerWithholding",
+  "n": 2,
+  "kind": "M",
+  "what": "Intended residence alone does not establish the required occupancy in both years.",
+  "done": "input"
+ },
+ {
+  "id": "ForeignSellerWithholding",
+  "n": 3,
+  "kind": "D",
+  "what": "A nonforeign certificate is mentioned without testing validity.",
+  "done": "condition"
+ },
+ {
+  "id": "ForeignSellerWithholding",
+  "n": 4,
+  "kind": "M",
+  "what": "IRS determinations and qualifying nonrecognition notices can reduce or remove withholding.",
+  "done": "condition"
+ },
+ {
+  "id": "LateReturnPenalty",
+  "n": 1,
+  "kind": "M",
+  "what": "The late filing base omits allowable credits in its explanation.",
+  "done": "input"
+ },
+ {
+  "id": "LateReturnPenalty",
+  "n": 2,
+  "kind": "D",
+  "what": "The proof assumes the ordinary overlapping payment penalty rate.",
+  "done": "condition"
+ },
+ {
+  "id": "LateReturnPenalty",
+  "n": 3,
+  "kind": "D",
+  "what": "The proof excludes reasonable cause and fraud.",
+  "done": "condition"
+ },
+ {
+  "id": "LatePaymentPenalty",
+  "n": 1,
+  "kind": "M",
+  "what": "The base can change with payments, credits and a lower required tax.",
+  "done": "input"
+ },
+ {
+  "id": "LatePaymentPenalty",
+  "n": 2,
+  "kind": "M",
+  "what": "The higher rate can start upon immediate demand.",
+  "done": "condition"
+ },
+ {
+  "id": "LatePaymentPenalty",
+  "n": 3,
+  "kind": "M",
+  "what": "The rule does not check reasonable cause.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateEstimatedInstallment",
+  "n": 1,
+  "kind": "D",
+  "what": "Group aggregation is left to the caller and predecessor and carryover adjustments are unspecified.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateEstimatedInstallment",
+  "n": 2,
+  "kind": "M",
+  "what": "Expected tax does not specify covered taxes and credit reductions.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateEstimatedInstallment",
+  "n": 3,
+  "kind": "D",
+  "what": "Annualized or seasonal methods are excluded only in proof notes.",
+  "done": "condition"
+ },
+ {
+  "id": "OwnerEstimatedTaxRequired",
+  "n": 1,
+  "kind": "W",
+  "what": "A zero-liability prior year without a filed return does not trigger the exception.",
+  "done": "input"
+ },
+ {
+  "id": "OwnerEstimatedTaxRequired",
+  "n": 2,
+  "kind": "D",
+  "what": "The special agricultural and fishing rule appears only in prose.",
+  "done": "condition"
+ },
+ {
+  "id": "OwnerEstimatedInstallment",
+  "n": 1,
+  "kind": "D",
+  "what": "Proof comments exclude annualization and qualifying farm or fishing cases.",
+  "done": "condition"
+ },
+ {
+  "id": "OwnerEstimatedInstallment",
+  "n": 2,
+  "kind": "M",
+  "what": "Some nonresident individuals have a different payment schedule.",
+  "done": "condition"
+ },
+ {
+  "id": "IrsInterestRate",
+  "n": 1,
+  "kind": "M",
+  "what": "The large underpayment choice omits the C corporation, trigger date and disregarded notice tests.",
+  "done": "condition"
+ },
+ {
+  "id": "LatePassThroughReturn",
+  "n": 1,
+  "kind": "D",
+  "what": "Only the description specifies a late or incomplete required return.",
+  "done": "condition"
+ },
+ {
+  "id": "LatePassThroughReturn",
+  "n": 2,
+  "kind": "M",
+  "what": "Reasonable cause removes liability.",
+  "done": "condition"
+ },
+ {
+  "id": "InformationReturnPenalty",
+  "n": 1,
+  "kind": "D",
+  "what": "Separate payee statement liability appears only in prose.",
+  "done": "condition"
+ },
+ {
+  "id": "InformationReturnPenalty",
+  "n": 2,
+  "kind": "W",
+  "what": "The rule charges an eligible timely original corrected within the annual small-error allowance.",
+  "done": "input"
+ },
+ {
+  "id": "InformationReturnPenalty",
+  "n": 3,
+  "kind": "M",
+  "what": "Dollar-error safe harbors can remove failures from the count.",
+  "done": "condition"
+ },
+ {
+  "id": "InformationReturnPenalty",
+  "n": 4,
+  "kind": "M",
+  "what": "Excused failures remain in the counts.",
+  "done": "condition"
+ },
+ {
+  "id": "IntentionalInformationReturnPenalty",
+  "n": 1,
+  "kind": "D",
+  "what": "Intentional disregard is assumed in the description.",
+  "done": "condition"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 1,
+  "kind": "M",
+  "what": "The Social Security calculation always uses the 2026 wage ceiling.",
+  "done": "condition"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 2,
+  "kind": "M",
+  "what": "The paycheck assumes covered employment.",
+  "done": "condition"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 3,
+  "kind": "M",
+  "what": "One wage amount cannot represent all withholding bases.",
+  "done": "input"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 4,
+  "kind": "W",
+  "what": "A valid exemption certificate does not stop ordinary income tax withholding.",
+  "done": "input"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 5,
+  "kind": "M",
+  "what": "Tip withholding can exceed available funds.",
+  "done": "condition"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 6,
+  "kind": "M",
+  "what": "Acquisitions can require predecessor wages.",
+  "done": "input"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 7,
+  "kind": "M",
+  "what": "The composite accepts only modern W-4 fields.",
+  "done": "condition"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 8,
+  "kind": "M",
+  "what": "Supplemental payments always use the ordinary worksheet.",
+  "done": "condition"
+ },
+ {
+  "id": "PaycheckTaxesWithheld",
+  "n": 9,
+  "kind": "M",
+  "what": "Nonresident withholding adjustments are absent.",
+  "done": "condition"
+ },
+ {
+  "id": "NetPay",
+  "n": 1,
+  "kind": "M",
+  "what": "The Social Security calculation always uses the 2026 wage ceiling.",
+  "done": "condition"
+ },
+ {
+  "id": "NetPay",
+  "n": 2,
+  "kind": "M",
+  "what": "The paycheck assumes covered employment.",
+  "done": "condition"
+ },
+ {
+  "id": "NetPay",
+  "n": 3,
+  "kind": "M",
+  "what": "One wage amount cannot represent all withholding bases.",
+  "done": "input"
+ },
+ {
+  "id": "NetPay",
+  "n": 4,
+  "kind": "W",
+  "what": "A valid exemption certificate does not stop ordinary income tax withholding.",
+  "done": "input"
+ },
+ {
+  "id": "NetPay",
+  "n": 5,
+  "kind": "M",
+  "what": "Tip withholding can exceed available funds.",
+  "done": "condition"
+ },
+ {
+  "id": "NetPay",
+  "n": 6,
+  "kind": "M",
+  "what": "Acquisitions can require predecessor wages.",
+  "done": "input"
+ },
+ {
+  "id": "NetPay",
+  "n": 7,
+  "kind": "M",
+  "what": "Taxable noncash benefits can be counted as cash pay.",
+  "done": "input"
+ },
+ {
+  "id": "EmployerPayrollTaxes",
+  "n": 1,
+  "kind": "M",
+  "what": "Social Security always uses the 2026 ceiling.",
+  "done": "condition"
+ },
+ {
+  "id": "EmployerPayrollTaxes",
+  "n": 2,
+  "kind": "M",
+  "what": "The same pay is assumed subject to every employer levy.",
+  "done": "condition"
+ },
+ {
+  "id": "EmployerPayrollTaxes",
+  "n": 3,
+  "kind": "M",
+  "what": "Federal and Florida unemployment taxes apply without separate liability tests.",
+  "done": "condition"
+ },
+ {
+  "id": "EmployerPayrollTaxes",
+  "n": 4,
+  "kind": "D",
+  "what": "The full state credit assumption is only described by the component and plan.",
+  "done": "condition"
+ },
+ {
+  "id": "EmployerPayrollTaxes",
+  "n": 5,
+  "kind": "M",
+  "what": "Late contribution reductions differ from state credit reductions.",
+  "done": "condition"
+ },
+ {
+  "id": "EmployerPayrollTaxes",
+  "n": 6,
+  "kind": "M",
+  "what": "Acquisition wages can be omitted from annual ceilings.",
+  "done": "input"
+ },
+ {
+  "id": "EmployerPayrollTaxes",
+  "n": 7,
+  "kind": "M",
+  "what": "The state wage ceiling can change in federal repayment years.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalCorporateTaxAfterFlorida",
+  "n": 1,
+  "kind": "W",
+  "what": "Current Florida liability is deducted even when no Florida tax is deductible this year.",
+  "done": "input"
+ },
+ {
+  "id": "FederalCorporateTaxAfterFlorida",
+  "n": 2,
+  "kind": "M",
+  "what": "The calculation does not check the deduction year or taxpayer.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalCorporateTaxAfterFlorida",
+  "n": 3,
+  "kind": "M",
+  "what": "Florida adjustments can incorrectly enter federal income.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalCorporateTaxAfterFlorida",
+  "n": 4,
+  "kind": "M",
+  "what": "A single fraction cannot allocate nonbusiness income separately.",
+  "done": "input"
+ },
+ {
+  "id": "FederalCorporateTaxAfterFlorida",
+  "n": 5,
+  "kind": "M",
+  "what": "Florida taxable status is assumed.",
+  "done": "condition"
+ },
+ {
+  "id": "FederalCorporateTaxAfterFlorida",
+  "n": 6,
+  "kind": "M",
+  "what": "Every corporation gets a full annual exemption.",
+  "done": "input"
+ },
+ {
+  "id": "FederalCorporateTaxAfterFlorida",
+  "n": 7,
+  "kind": "M",
+  "what": "The calculation covers regular tax only.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "n": 1,
+  "kind": "W",
+  "what": "Current Florida liability is deducted even when no Florida tax is deductible this year.",
+  "done": "input"
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "n": 2,
+  "kind": "M",
+  "what": "The calculation does not check the deduction year or taxpayer.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "n": 3,
+  "kind": "M",
+  "what": "Florida adjustments can incorrectly enter federal income.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "n": 4,
+  "kind": "M",
+  "what": "A single fraction cannot allocate nonbusiness income separately.",
+  "done": "input"
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "n": 5,
+  "kind": "M",
+  "what": "Florida taxable status is assumed.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "n": 6,
+  "kind": "M",
+  "what": "Every corporation gets a full annual exemption.",
+  "done": "input"
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "n": 7,
+  "kind": "M",
+  "what": "The calculation covers regular tax only.",
+  "done": "condition"
+ },
+ {
+  "id": "CorporateIncomeTaxesCombined",
+  "n": 8,
+  "kind": "D",
+  "what": "Only the annual plan explains that credits are omitted.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentTax",
+  "n": 1,
+  "kind": "M",
+  "what": "Single-business profit may differ from combined covered earnings.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentTax",
+  "n": 2,
+  "kind": "M",
+  "what": "The wage history omits covered railroad compensation.",
+  "done": "input"
+ },
+ {
+  "id": "SelfEmploymentTax",
+  "n": 3,
+  "kind": "M",
+  "what": "The owner may be outside domestic coverage.",
+  "done": "condition"
+ },
+ {
+  "id": "SelfEmploymentTax",
+  "n": 4,
+  "kind": "M",
+  "what": "An eligible owner may elect an alternative earnings method.",
+  "done": "condition"
+ },
+ {
+  "id": "OwnerTaxableIncome",
+  "n": 1,
+  "kind": "M",
+  "what": "The status selector omits qualifying survivors.",
+  "done": "input"
+ },
+ {
+  "id": "OwnerTaxableIncome",
+  "n": 2,
+  "kind": "M",
+  "what": "The starting income does not identify other above-the-line adjustments.",
+  "done": "input"
+ },
+ {
+  "id": "OwnerTaxableIncome",
+  "n": 3,
+  "kind": "M",
+  "what": "Permitted nonitemizer deductions beyond business income are absent.",
+  "done": "input"
+ },
+ {
+  "id": "OwnerTaxableIncome",
+  "n": 4,
+  "kind": "M",
+  "what": "The temporary senior deduction and its income reduction are absent.",
+  "done": "input"
+ },
+ {
+  "id": "OwnerTaxableIncome",
+  "n": 5,
+  "kind": "D",
+  "what": "The description assumes the standard deduction.",
+  "done": "condition"
+ },
+ {
+  "id": "OwnerTaxableIncome",
+  "n": 6,
+  "kind": "W",
+  "what": "The owner calculation deducts a standard amount even if the other spouse itemizes.",
+  "done": "input"
+ },
+ {
+  "id": "OwnerTaxableIncome",
+  "n": 7,
+  "kind": "M",
+  "what": "The owner always receives the ordinary basic amount.",
+  "done": "input"
+ },
+ {
+  "id": "QualifiedBusinessIncome",
+  "n": 1,
+  "kind": "W",
+  "what": "The zero floor loses a fully allowable qualified loss needed for next year's income calculation.",
+  "done": "formula"
+ },
+ {
+  "id": "QualifiedBusinessIncome",
+  "n": 2,
+  "kind": "D",
+  "what": "The description omits attributable health and retirement deductions and assigns the full half-tax.",
+  "done": "input"
+ },
+ {
+  "id": "QualifiedBusinessIncome",
+  "n": 3,
+  "kind": "M",
+  "what": "Business profit need not be recognized qualifying domestic income.",
+  "done": "condition"
+ },
+ {
+  "id": "QualifiedBusinessIncome",
+  "n": 4,
+  "kind": "M",
+  "what": "Tips eligible for deduction and nonbusiness investment items can remain in profit.",
+  "done": "input"
+ },
+ {
+  "id": "QualifiedBusinessIncome",
+  "n": 5,
+  "kind": "D",
+  "what": "The year plan excludes prior losses in prose.",
+  "done": "input"
+ },
+ {
+  "id": "FloridaTangibleTaxableValue",
+  "n": 1,
+  "kind": "D",
+  "what": "The exemption is subtracted even for a late filer; the requirement is only in the description.",
+  "done": "condition"
+ },
+ {
+  "id": "FloridaTangibleTaxableValue",
+  "n": 2,
+  "kind": "M",
+  "what": "Mobile homes and one-per-county rules are missing.",
+  "done": "condition"
+ },
+ {
+  "id": "FloridaTangibleTaxableValue",
+  "n": 3,
+  "kind": "D",
+  "what": "Scope is only in the description.",
+  "done": "condition"
+ },
+ {
+  "id": "round-01 latePayment_correct",
+  "kind": "check",
+  "what": "The tax due can be lower than the tax shown.",
+  "done": "input"
+ },
+ {
+  "id": "round-01 misclassified_correct",
+  "kind": "check",
+  "what": "Reasonable cause for missing Forms 1099 keeps the low rates.",
+  "done": "input"
+ },
+ {
+  "id": "round-01 withholding_equals_tax",
+  "kind": "check",
+  "what": "The statement held only for some employees.",
+  "done": "condition"
+ },
+ {
+  "id": "round-01 Flat.correct",
+  "kind": "check",
+  "what": "The general theorem on flat rates read as a statement about each tax.",
+  "done": "formula"
+ },
+ {
+  "id": "round-02 healthFailure",
+  "kind": "check",
+  "what": "See the round.",
+  "done": "none",
+  "why": "Repaired by agent D."
+ },
+ {
+  "id": "round-02 gifts",
+  "kind": "check",
+  "what": "The statement gave bounds and no amount.",
+  "done": "formula"
+ },
+ {
+  "id": "round-02 seSs",
+  "kind": "check",
+  "what": "No floor of $400; the year was missing.",
+  "done": "formula"
+ },
+ {
+  "id": "round-02 ownerInstallment",
+  "kind": "check",
+  "what": "Farmers, nonresident aliens and uneven income.",
+  "done": "condition"
+ },
+ {
+  "id": "round-02 ss_shares_equal",
+  "kind": "check",
+  "what": "The text claimed too much for a payment without money to withhold from.",
+  "done": "condition"
+ },
+ {
+  "id": "review QbiDeductionBelowThreshold",
+  "kind": "check",
+  "what": "The rule accepted income far above the threshold of its own description.",
+  "done": "formula"
+ },
+ {
+  "id": "own StockRepurchaseExcise",
+  "kind": "check",
+  "what": "The $1,000,000 limit stood only in the description.",
+  "done": "formula"
+ },
+ {
+  "id": "own FederalCorporateTaxAfterFlorida, CorporateIncomeTaxesCombined",
+  "kind": "check",
+  "what": "A full year, a whole exemption and no nonbusiness income stood only in the description.",
+  "done": "input"
+ },
+ {
+  "id": "round-03 deposit_edges",
+  "kind": "check",
+  "what": "The example skipped the restart after a day of $100,000.",
+  "done": "input"
+ },
+ {
+  "id": "round-03 passiveTax",
+  "kind": "check",
+  "what": "Limits of the statement.",
+  "done": "condition"
+ },
+ {
+  "id": "round-03 passThrough",
+  "kind": "check",
+  "what": "The year of the amount and what is a late return.",
+  "done": "condition"
+ },
+ {
+  "id": "round-03 backup",
+  "kind": "check",
+  "what": "A payee who waits for a taxpayer number.",
+  "done": "condition"
+ },
+ {
+  "id": "round-03 camt",
+  "kind": "check",
+  "what": "Status of the corporation.",
+  "done": "condition"
+ },
+ {
+  "id": "round-03 corpInstallment_edges",
+  "kind": "check",
+  "what": "Annualized income.",
+  "done": "condition"
+ },
+ {
+  "id": "round-03 qbi_phase_in, qbi_service",
+  "kind": "check",
+  "what": "Amounts of 2027.",
+  "done": "input"
+ },
+ {
+  "id": "round-04 additionalMedicareLiability",
+  "kind": "check",
+  "what": "Net earnings under $400.",
+  "done": "formula"
+ },
+ {
+  "id": "round-04 infoIntentional",
+  "kind": "check",
+  "what": "Kind of return and year.",
+  "done": "condition"
+ },
+ {
+  "id": "round-04 aca_amounts",
+  "kind": "check",
+  "what": "The theorem repeated the constants; it is now about results of the rules.",
+  "done": "formula"
+ },
+ {
+  "id": "round-04 employer_bounds",
+  "kind": "check",
+  "what": "Words of the statement.",
+  "done": "condition"
+ },
+ {
+  "id": "round-05 ownerTaxable",
+  "kind": "check",
+  "what": "Separate return and itemizing spouse.",
+  "done": "input"
+ },
+ {
+  "id": "round-05 tangibleTaxable",
+  "kind": "check",
+  "what": "A return filed late.",
+  "done": "condition"
+ },
+ {
+  "id": "round-05 irsRate_published",
+  "kind": "check",
+  "what": "30 days since the first letter.",
+  "done": "condition"
+ },
+ {
+  "id": "round-05 farmTest_iff",
+  "kind": "check",
+  "what": "Piece pay must be customary in the region.",
+  "done": "condition"
+ },
+ {
+  "id": "round-05 additionalMedicare_year",
+  "kind": "check",
+  "what": "Tips without money to withhold from.",
+  "done": "condition"
+ },
+ {
+  "id": "round-05 individualAmt",
+  "kind": "check",
+  "what": "Capital gains.",
+  "done": "condition"
+ },
+ {
+  "id": "round-05 fdap_correct",
+  "kind": "check",
+  "what": "Scholarships of a person who does not study for a degree.",
+  "done": "condition"
+ },
+ {
+  "id": "round-05 camt_zero_when",
+  "kind": "check",
+  "what": "The text said that general business credits lower the regular tax used here. Section 38(c) limits them by both taxes.",
+  "done": "none",
+  "why": "Text only; no result was wrong."
+ },
+ {
+  "id": "round-06 seTax_correct",
+  "kind": "check",
+  "what": "Year, and railroad pay among the wages.",
+  "done": "condition"
+ },
+ {
+  "id": "round-06 withheld_bounds",
+  "kind": "check",
+  "what": "A nonresident alien with the Step 2 box.",
+  "done": "condition"
+ },
+ {
+  "id": "round-06 additionalMedicare_correct",
+  "kind": "check",
+  "what": "Tips without money to withhold from.",
+  "done": "condition"
+ },
+ {
+  "id": "round-06 futaAdjust_correct",
+  "kind": "check",
+  "what": "A bankruptcy trustee who is late without fault.",
+  "done": "condition"
+ },
+ {
+  "id": "round-06 futa_creditReduction",
+  "kind": "check",
+  "what": "Wages that are not subject to state unemployment tax.",
+  "done": "condition"
+ },
+ {
+  "id": "review-008 finding 1",
+  "kind": "check",
+  "what": "18 rules whose amounts change on January 1, 2027.",
+  "done": "condition"
+ },
+ {
+  "id": "review-008 finding 2",
+  "kind": "check",
+  "what": "Automatic relief from penalties since July 2026.",
+  "done": "condition"
+ },
+ {
+  "id": "review-008 finding 4",
+  "kind": "check",
+  "what": "The quote of the $535 minimum began after the words that name the year.",
+  "done": "condition"
+ }
+]
