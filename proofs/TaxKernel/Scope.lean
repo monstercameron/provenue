@@ -1,5 +1,8 @@
 import TaxKernel.Library
 import TaxKernel.Scope.FederalPayroll
+import TaxKernel.Scope.FederalSpecial
+import TaxKernel.Scope.FederalExcise
+import TaxKernel.Scope.FederalAlcohol
 /-!
 # When a rule applies: conditions added after the proofs
 
@@ -11,7 +14,7 @@ A condition is not proved and changes no amount. The portal asks it before it sh
 namespace TaxKernel
 open Scope
 
-def scopes : List (String × List Condition) := federalPayroll
+def scopes : List (String × List Condition) := federalPayroll ++ federalSpecial ++ federalExcise ++ federalAlcohol
 
 /-- All conditions of a rule: its own, then those listed here. -/
 def Rule.allConditions (r : Rule) : List Condition := r.conditions ++ (scopes.filter (·.1 = r.fn)).flatMap (·.2)
