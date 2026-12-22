@@ -128,9 +128,12 @@ No rule changed; the theorems and their texts did.
 
 ## 4. After the last merge of main
 
-The numbers in section 1 are from before this merge. What the merged repairs changed:
+The numbers in section 1 are from before the merges of repairs E and F. Repair C is not merged yet. **Now: 14 open findings, 41 rules that say no year, 0 problems.** What changed:
 
-- `SuperfundPetroleumTax` now asks for the year and uses the rate of each year. Its line in `law/PERIOD_FINDINGS.tsv` is gone; 16 open findings remain.
-- `ScheduleSeSocialSecurity`, `Form8995Allowed` and `EarnedIncomeCreditPossible` now say their year. Their lines in `law/RULES_WITHOUT_YEAR.tsv` are gone; 44 rules remain. Of the 18 rules of review 008 the check still reports 16, and two have a year.
-- The check asked for periods of two files that were new to the constants: `i720.txt` (none stated beyond "Rev. June 2026") and the draft of Publication 560 (2026).
+- `SuperfundPetroleumTax` asks for the year and uses the rate of each year. The two rules for Bal Harbour's rooms and food say that they hold for the village's fiscal year 2027. Their three findings are closed.
+- `ScheduleSeSocialSecurity`, `Form8995Allowed`, `EarnedIncomeCreditPossible`, `FloridaLeaseholdIntangibleTax` and the same two Bal Harbour rules say their year and left the list. Of the 18 rules of review 008 the check still reports 16; two have a year. It reports 25 more.
+- The two findings with an effect are still open: `LateReturnPenalty` ($10.00) and `IntentionalInformationReturnPenalty` ($10.00 for each return).
+- The rewritten conditions contain the words "checked through December 22, 2026". The first run took this for the year of the rule. The day on which we looked into the archive is no period of a rule, so the check now leaves such words out. Without this change `BalHarbourResortTaxLatePenalty` would have left the list by mistake.
+- The check asked for the periods of two files that were new to the constants: `i720.txt` (it says only "Rev. June 2026") and the draft of Publication 560 (2026).
 - `receipt_steps` was changed on both sides. The merged theorem keeps the comparison with the print and the new inputs: rooms or spaces, and additional employees of dealers in intangible property, which now count from the first.
+- `substantial_official` now also uses the reduction for substantial authority in the regulation's first example, because the rule has this input since the merge.

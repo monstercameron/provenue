@@ -11283,8 +11283,8 @@
    {
     "name": "substantial_official",
     "title": "Official example: understatements of $8,163 and $5,775 are substantial",
-    "says": "the rule answers yes for both individuals.",
-    "why": "the inputs and answers are copied from the regulation. In both cases the $5,000 floor decides and not the 10 percent.",
+    "says": "in the first example the understatement before the reduction is $9,605 ($12,339 less $2,734), the reduction for substantial authority is $1,442 ($4,176 less $2,734), and $8,163 remain. The rule answers yes for both individuals.",
+    "why": "the inputs and answers are copied from the regulation, and the two differences are taken from its figures. In both cases the $5,000 floor decides and not the 10 percent.",
     "limits": "the regulation prints no example with the answer no, so the examples alone would accept a rule that always says yes. The theorems above fix the limit from both sides.",
     "file": "proofs/TaxKernel/Federal/Special.lean"
    }
