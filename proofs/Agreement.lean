@@ -8,6 +8,10 @@ import Agreement.Florida.Employment
 import Agreement.Florida.Documents
 import Agreement.Florida.Filing
 import Agreement.Florida.Industry
+import Agreement.MiamiDade.Local
+import Agreement.MiamiDade.Combined
+import Agreement.MiamiDade.BusinessTax
+import Agreement.MiamiDade.Property
 import Agreement.Federal.Withholding
 import Agreement.Federal.Payroll
 import Agreement.Federal.Income
