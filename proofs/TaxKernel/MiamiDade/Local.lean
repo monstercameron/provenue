@@ -748,11 +748,11 @@ theorem homelessStart_correct (g : Int) :
   have e : homelessStart.run [g] = if g * 365 ≤ 40000000 * 45 then 0 else 1 := rfl
   rw [e]; split <;> omega
 
-/-- **No sale of food or drink is taxed by both the county and a resort-tax city.**
+/-- **The county’s 2% hotel and motel food and beverage tax and 1% food and beverage tax both exclude the three resort-tax cities in 2026.**
 Law: s. 212.0306(2)(d): "Sales in cities or towns presently imposing a municipal resort tax ... are exempt from the taxes authorized by subsection (1)".
 Says: in the three cities both county food taxes are zero, whatever the sales and revenue. Elsewhere the hotel tax is the nearest cent to 2%.
 Why: charging both is an overcharge of up to 2% on every meal in those cities.
-Limits: a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026. -/
+Limits: a city may opt in to the 1% tax by ordinance and referendum. None was found for 2026. The separate county discretionary sales surtax under s. 212.054(2)(a) can still apply. -/
 theorem food_tax_exclusive (x r p period : Int) :
     (p ≠ 0 → homelessTax.run [x, r, p, period] = 0 ∧ hotelFoodTax.run [x, p] = 0) ∧ Nearest (hotelFoodTax.run [x, 0]) (x * 2000) 100000 := by
   refine ⟨fun h => ⟨by rw [homeless_period, ite_eq_right h], ?_⟩, halfUp_nearest (x * 2000) 100000 (by decide)⟩
