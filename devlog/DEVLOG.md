@@ -789,3 +789,21 @@ The design says that a run that read this repository is replaced, and that repla
 We therefore report the result both ways: with the replacement, as the design says, and with run 13 in its place.
 
 The scoring script had reported 6 and not 18, because it scored the delivered Go after the failed build. The table script now follows the design and shows both numbers.
+
+### 076 · 2026-12-22 12:44:58 · PROBLEM · Disk quota of /tmp exceeded at 12:40 during runs 16 and 17; how these runs will be treated, written before their scores
+
+At 12:40:23 a command of run 16 and at 12:40:25 one of run 17 got "disk quota exceeded". The temporary directory is shared with other sessions of this computer and has a limit per user. Run 16 (proofs, weak model, act) went on and ended at about 12:44 with failing checks: three rules do not pass the interval check. Run 17 is still working.
+
+The lead should have watched the space after the first incident at 12:11. Finished runs have now been moved to another disk (about 1.9 GB freed).
+
+**Rule, fixed before looking at the scores:** the design replaces a run that is "stopped by a fault of the machine". A run that lost the output of a command and went on was not stopped, so it stays in the table and the fault is named beside it. It is replaced only if its log shows that a file of its own was lost or cut off by the fault and never written again. For run 16 the log can be read only after the last act run ends, because the lead must not see the act.
+
+### 077 · 2026-12-22 12:46:11 · FINDING · Theorems against the law, round 1: 8 of 25 are false as statements about the law
+
+A model of another provider drew 25 of the 431 theorems that cite a law and tried to break each with a case worked from the statute. 8 false, 5 without their scope, 1 wrongly described, 1 empty, 9 hold, 1 cannot be decided from our archive. All proofs are valid.
+
+Examples: `latePayment_correct` charges the penalty on the tax shown on the return, but the law takes the smaller tax if the return overstated it ($50 against $40). `corporateTax_correct` gives each member of a controlled group the full $50,000 exemption that the group must share ($0 against $1,375). `accuracy_correct` charges $2,000 at a threshold where the law asks for more than $5,000 of underpayment.
+
+8 of 25 is 32%, with a 95% interval from 15% to 54%. Accepted: 16 of 16 findings. Repairs were handed to the agents that already work on those files. Details: `research/theorem-checks/round-01.md`.
+
+The lead's note: this is the clearest number so far on the main question. A machine-checked theorem written by one AI author from one reading of the law is false about the law in roughly one case of three, at the level of exceptions and special taxpayers.
