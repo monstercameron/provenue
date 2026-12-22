@@ -485,7 +485,7 @@ def boatRepairCap : Param := ⟨"flBoatRepairCap", 6000000, "cents", "$60,000", 
 def boatTax : Rule :=
   { fn := "FloridaBoatTax", title := "Sales tax on a boat or a boat repair", jur := "florida", cat := "sales"
     records := ["fl-sales-boats"], cite := "ss. 212.05(5), 212.05(1)(a), 212.054(2)(b)1., Fla. Stat. (2026)"
-    doc := "sales or use tax on one boat, or on one boat repair, with the county surtax on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair."
+    doc := "sales or use tax on one boat with no credit for prior sales or use tax paid elsewhere, or on one boat repair, with the county surtax on the first $5,000. The total is limited to $18,000 for a sale or use and to $60,000 for a repair."
     inputs := [amt "price" "Price of the boat (with a trailer on the same invoice) or of the repair", surtaxInput, choice "kind" "Sale or use of a boat, or repair" ["Sale or use", "Repair"]]
     body := .letE "limit" (.ifEq (v 2) 0 boatSaleCap boatRepairCap) <| .min (salesTax.app [v 0, v 1, 1]) (v 3) }
 
@@ -495,7 +495,7 @@ theorem boatTax_eval (p r k : Int) : boatTax.run [p, r, k] = min (salesTax.run [
 Law: s. 212.05(5): "the maximum amount of tax imposed under this chapter and collected on each sale or use of a boat in this state may not exceed $18,000 and on each repair ... $60,000".
 Says: the tax is the smaller of the ordinary tax on one item and the limit, and it never falls when the price rises.
 Why: the limit covers "tax imposed under this chapter", which includes the county surtax, so the surtax is not added on top of $18,000.
-Limits: for a repair the surtax is taken on the first $5,000, as the research record reads the law; no official example was found. The two readings differ only below the limit. -/
+Limits: the sale or use amount assumes no like tax was paid elsewhere under s. 212.06(7). For a repair the surtax is taken on the first $5,000, as the research record reads the law; no official example was found. The two readings differ only below the limit. -/
 theorem boatTax_correct (p q r k : Int) (hr : 0 ≤ r) (h : p ≤ q) :
     (∃ t, Nearest t (p * 6000 + min p 500000 * r) 100000 ∧ boatTax.run [p, r, k] = min t (if k = 0 then 1800000 else 6000000)) ∧ boatTax.run [p, r, k] ≤ boatTax.run [q, r, k] := by
   have hm := salesTax_mono p q r 1 hr h
