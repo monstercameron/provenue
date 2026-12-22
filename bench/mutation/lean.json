@@ -4620,5 +4620,6657 @@
   "theorems": [
    "firpta_correct"
   ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 51,
+  "rule": "highwayFuel",
+  "op": "wrong constant",
+  "from": "gasolineRate",
+  "to": "airIntl",
+  "a": 3661,
+  "b": 3673,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 51,
+  "rule": "highwayFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "tireRate",
+  "a": 3676,
+  "b": 3680,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 52,
+  "rule": "highwayFuel",
+  "op": "wrong constant",
+  "from": "dieselRate",
+  "to": "airIntl",
+  "a": 3719,
+  "b": 3729,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 52,
+  "rule": "highwayFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "nfaBig",
+  "a": 3732,
+  "b": 3736,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 52,
+  "rule": "highwayFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "fractionalRate",
+  "a": 3781,
+  "b": 3785,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 52,
+  "rule": "highwayFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "lpgRate",
+  "a": 3845,
+  "b": 3849,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 53,
+  "rule": "highwayFuel",
+  "op": "wrong constant",
+  "from": "busRate",
+  "to": "nfaMake",
+  "a": 3933,
+  "b": 3940,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 67,
+  "rule": "aviationFuel",
+  "op": "wrong constant",
+  "from": "avgasRate",
+  "to": "nfaSmall",
+  "a": 5349,
+  "b": 5358,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 68,
+  "rule": "aviationFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "jetPrivateRate",
+  "a": 5438,
+  "b": 5442,
+  "changed": [
+   "AviationFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 68,
+  "rule": "aviationFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "busRate",
+  "a": 5524,
+  "b": 5528,
+  "changed": [
+   "AviationFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 84,
+  "rule": "alternativeFuel",
+  "op": "wrong constant",
+  "from": "lpgRate",
+  "to": "lust",
+  "a": 7186,
+  "b": 7193,
+  "changed": [
+   "AlternativeFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 86,
+  "rule": "alternativeFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "petroleumRate",
+  "a": 7410,
+  "b": 7414,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 86,
+  "rule": "alternativeFuel",
+  "op": "wrong constant",
+  "from": "coalLiquidRate",
+  "to": "avgasRate",
+  "a": 7455,
+  "b": 7469,
+  "changed": [
+   "AlternativeFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 86,
+  "rule": "alternativeFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "lngRate",
+  "a": 7472,
+  "b": 7476,
+  "changed": [
+   "AlternativeFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 103,
+  "rule": "equivalents",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 9371,
+  "b": 9381,
+  "changed": [
+   "AlternativeFuelEquivalents"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "equivalents_nearest"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 103,
+  "rule": "equivalents",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 9385,
+  "b": 9386,
+  "changed": [
+   "AlternativeFuelEquivalents"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "equivalents_nearest",
+   "lng_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 103,
+  "rule": "equivalents",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 9402,
+  "b": 9403,
+  "changed": [
+   "AlternativeFuelEquivalents"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "equivalents_nearest",
+   "lng_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 113,
+  "rule": "waterway",
+  "op": "wrong constant",
+  "from": "waterwayRate",
+  "to": "petroleumRate",
+  "a": 10497,
+  "b": 10509,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 113,
+  "rule": "waterway",
+  "op": "wrong constant",
+  "from": "waterwayLust",
+  "to": "airIntl",
+  "a": 10512,
+  "b": 10524,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "wrong constant",
+  "from": "hvFrom",
+  "to": "barrelGallons",
+  "a": 17091,
+  "b": 17097,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "branches swapped",
+  "from": "(hvBase + ceilDiv.app [.max 0 (v 0 - hvFrom), hvPounds] * hvStep) hvFlat",
+  "to": "hvFlat (hvBase + ceilDiv.app [.max 0 (v 0 - hvFrom), hvPounds] * hvStep)",
+  "a": 17123,
+  "b": 17195,
+  "changed": [
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyAnnual_edges",
+   "heavyAnnual_eval",
+   "heavy_examples",
+   "logging_rounding_evidence"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "wrong rounding",
+  "from": "ceilDiv.app",
+  "to": "halfUp.app",
+  "a": 17133,
+  "b": 17144,
+  "changed": [
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "heavyAnnual_edges",
+   "heavyAnnual_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 17151,
+  "b": 17152,
+  "changed": [
+   "HeavyVehicleAnnualTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyAnnual_edges",
+   "heavyAnnual_eval",
+   "logging_rounding_evidence"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 17158,
+  "b": 17159,
+  "changed": [
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyAnnual_edges",
+   "heavyAnnual_eval",
+   "heavy_examples",
+   "logging_rounding_evidence"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "wrong constant",
+  "from": "hvFrom",
+  "to": "tirePounds",
+  "a": 17160,
+  "b": 17166,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 17197,
+  "b": 17198,
+  "changed": [
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "heavyAnnual_edges",
+   "heavyAnnual_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "3",
+  "a": 18060,
+  "b": 18061,
+  "changed": [
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "form2290_tables",
+   "heavyUse_eval",
+   "heavy_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 18067,
+  "b": 18068,
+  "changed": [
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyUse_eval",
+   "heavy_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "number off by one",
+  "from": "12",
+  "to": "13",
+  "a": 18070,
+  "b": 18072,
+  "changed": [
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyUse_eval",
+   "heavy_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "boundary by one",
+  "from": "(v 2)",
+  "to": "((v 2) + 1)",
+  "a": 18084,
+  "b": 18089,
+  "changed": [
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyUse_eval",
+   "heavy_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 18087,
+  "b": 18088,
+  "changed": [
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyUse_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 18090,
+  "b": 18091,
+  "changed": [
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyUse_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "branches swapped",
+  "from": "(v 3 * (rateScale - loggingCut) / rateScale) (v 3)",
+  "to": "(v 3) (v 3 * (rateScale - loggingCut) / rateScale)",
+  "a": 18092,
+  "b": 18142,
+  "changed": [
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyUse_eval",
+   "heavy_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "wrong constant",
+  "from": "loggingCut",
+  "to": "harborRate",
+  "a": 18112,
+  "b": 18122,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 194,
+  "rule": "heavyUse",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "1",
+  "a": 18140,
+  "b": 18141,
+  "changed": [
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyUse_eval",
+   "heavy_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 348,
+  "rule": "truckSale",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 31262,
+  "b": 31265,
+  "changed": [
+   "HeavyTruckRetailTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckSale_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 348,
+  "rule": "truckSale",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 31266,
+  "b": 31267,
+  "changed": [
+   "HeavyTruckRetailTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckSale_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 348,
+  "rule": "truckSale",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) truckRate",
+  "to": "ceilDiv.app [(v 0) * truckRate, rateScale]",
+  "a": 31269,
+  "b": 31291,
+  "changed": [
+   "HeavyTruckRetailTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckSale_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 348,
+  "rule": "truckSale",
+  "op": "wrong constant",
+  "from": "truckRate",
+  "to": "tackleRate",
+  "a": 31282,
+  "b": 31291,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 348,
+  "rule": "truckSale",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 31296,
+  "b": 31297,
+  "changed": [
+   "HeavyTruckRetailTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckSale_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 354,
+  "rule": "truckParts",
+  "op": "boundary by one",
+  "from": "(v 0)",
+  "to": "((v 0) + 1)",
+  "a": 31872,
+  "b": 31877,
+  "changed": [
+   "HeavyTruckPartsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckParts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 354,
+  "rule": "truckParts",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 31893,
+  "b": 31894,
+  "changed": [
+   "HeavyTruckPartsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckParts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 354,
+  "rule": "truckParts",
+  "op": "branches swapped",
+  "from": "0 (atRate (v 0) truckPartsRate)",
+  "to": "(atRate (v 0) truckPartsRate) 0",
+  "a": 31893,
+  "b": 31924,
+  "changed": [
+   "HeavyTruckPartsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckParts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 354,
+  "rule": "truckParts",
+  "op": "wrong constant",
+  "from": "truckPartsRate",
+  "to": "wagerLegal",
+  "a": 31909,
+  "b": 31923,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 35313,
+  "b": 35314,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 35316,
+  "b": 35317,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "branches swapped",
+  "from": "tireRate tireHalfRate",
+  "to": "tireHalfRate tireRate",
+  "a": 35318,
+  "b": 35339,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong constant",
+  "from": "tireRate",
+  "to": "lpgRate",
+  "a": 35318,
+  "b": 35326,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong constant",
+  "from": "tireHalfRate",
+  "to": "lust",
+  "a": 35327,
+  "b": 35339,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 35344,
+  "b": 35354,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 35358,
+  "b": 35359,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 35363,
+  "b": 35366,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 35372,
+  "b": 35373,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 35374,
+  "b": 35375,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong constant",
+  "from": "tireFloor",
+  "to": "barrelGallons",
+  "a": 35376,
+  "b": 35385,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 505,
+  "rule": "airTicket",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) airTicketRate",
+  "to": "ceilDiv.app [(v 0) * airTicketRate, rateScale]",
+  "a": 45534,
+  "b": 45560,
+  "changed": [
+   "AirTicketTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "airTicket_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 505,
+  "rule": "airTicket",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 45544,
+  "b": 45545,
+  "changed": [
+   "AirTicketTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "airTicket_correct",
+   "airTicket_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 505,
+  "rule": "airTicket",
+  "op": "wrong constant",
+  "from": "airTicketRate",
+  "to": "wagerOther",
+  "a": 45547,
+  "b": 45560,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 505,
+  "rule": "airTicket",
+  "op": "wrong constant",
+  "from": "airSegment",
+  "to": "rodCap",
+  "a": 45569,
+  "b": 45579,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 512,
+  "rule": "airInternational",
+  "op": "wrong constant",
+  "from": "airIntl",
+  "to": "lngRate",
+  "a": 46155,
+  "b": 46162,
+  "changed": [
+   "InternationalAirTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 512,
+  "rule": "airInternational",
+  "op": "wrong constant",
+  "from": "airAlaska",
+  "to": "gasolineRate",
+  "a": 46220,
+  "b": 46229,
+  "changed": [
+   "InternationalAirTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 515,
+  "rule": "phone",
+  "op": "wrong constant",
+  "from": "phoneRate",
+  "to": "wagerOther",
+  "a": 46991,
+  "b": 47000,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 522,
+  "rule": "tanningIncluded",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 47804,
+  "b": 47805,
+  "changed": [
+   "IndoorTanningTaxIncluded"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tanningIncluded_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 522,
+  "rule": "tanningIncluded",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 47807,
+  "b": 47810,
+  "changed": [
+   "IndoorTanningTaxIncluded"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tanningIncluded_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 522,
+  "rule": "tanningIncluded",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 47818,
+  "b": 47828,
+  "changed": [
+   "IndoorTanningTaxIncluded"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tanningIncluded_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 522,
+  "rule": "tanningIncluded",
+  "op": "wrong constant",
+  "from": "tanningRate",
+  "to": "archeryRate",
+  "a": 47861,
+  "b": 47872,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "boundary by one",
+  "from": "(v 2)",
+  "to": "((v 2) + 1)",
+  "a": 51388,
+  "b": 51393,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval",
+   "coal_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 51394,
+  "b": 51395,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval",
+   "coal_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 51427,
+  "b": 51437,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 51441,
+  "b": 51442,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval",
+   "coal_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong rounding",
+  "from": "atRate (v 1) coalCap",
+  "to": "ceilDiv.app [(v 1) * coalCap, rateScale]",
+  "a": 51477,
+  "b": 51497,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 51487,
+  "b": 51488,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong constant",
+  "from": "coalCap",
+  "to": "bowRate",
+  "a": 51490,
+  "b": 51497,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 588,
+  "rule": "vaccine",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 53965,
+  "b": 53966,
+  "changed": [
+   "VaccineTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "vaccine_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 588,
+  "rule": "vaccine",
+  "op": "wrong constant",
+  "from": "vaccineRate",
+  "to": "hvFlat",
+  "a": 53975,
+  "b": 53986,
+  "changed": [
+   "VaccineTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "vaccine_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 608,
+  "rule": "petroleum",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 55874,
+  "b": 55884,
+  "changed": [
+   "SuperfundPetroleumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "petroleum_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 608,
+  "rule": "petroleum",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 55889,
+  "b": 55890,
+  "changed": [
+   "SuperfundPetroleumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "petroleum_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 608,
+  "rule": "petroleum",
+  "op": "wrong constant",
+  "from": "barrelGallons",
+  "to": "tirePounds",
+  "a": 55893,
+  "b": 55906,
+  "changed": [
+   "SuperfundPetroleumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "petroleum_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 608,
+  "rule": "petroleum",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 55907,
+  "b": 55908,
+  "changed": [
+   "SuperfundPetroleumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "petroleum_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 608,
+  "rule": "petroleum",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 55911,
+  "b": 55912,
+  "changed": [
+   "SuperfundPetroleumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "petroleum_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 608,
+  "rule": "petroleum",
+  "op": "wrong constant",
+  "from": "barrelGallons",
+  "to": "ozoneYear",
+  "a": 55931,
+  "b": 55944,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong constant",
+  "from": "ozoneBase",
+  "to": "vaccineRate",
+  "a": 64823,
+  "b": 64832,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 64833,
+  "b": 64834,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong constant",
+  "from": "ozoneStep",
+  "to": "guzzlerWorst",
+  "a": 64835,
+  "b": 64844,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 64852,
+  "b": 64853,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong constant",
+  "from": "ozoneYear",
+  "to": "hvTop",
+  "a": 64854,
+  "b": 64863,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 64897,
+  "b": 64898,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 711,
+  "rule": "ozoneProduct",
+  "op": "wrong constant",
+  "from": "ozoneProductRate",
+  "to": "phoneRate",
+  "a": 65684,
+  "b": 65700,
+  "changed": [
+   "OzoneImportedProductTax"
+  ],
+  "outcome": "survived"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 767,
+  "rule": "sport",
+  "op": "wrong constant",
+  "from": "fishingRate",
+  "to": "phoneRate",
+  "a": 72293,
+  "b": 72304,
+  "changed": [
+   "SportFishingArcheryTax"
+  ],
+  "outcome": "survived"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 768,
+  "rule": "sport",
+  "op": "wrong constant",
+  "from": "outboardRate",
+  "to": "remittanceRate",
+  "a": 72351,
+  "b": 72363,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 768,
+  "rule": "sport",
+  "op": "wrong constant",
+  "from": "tackleRate",
+  "to": "wagerOther",
+  "a": 72393,
+  "b": 72403,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 769,
+  "rule": "sport",
+  "op": "wrong constant",
+  "from": "archeryRate",
+  "to": "wagerLegal",
+  "a": 72541,
+  "b": 72552,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 776,
+  "rule": "rod",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) fishingRate",
+  "to": "ceilDiv.app [(v 0) * fishingRate, rateScale]",
+  "a": 73031,
+  "b": 73055,
+  "changed": [
+   "FishingRodTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "rod_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 776,
+  "rule": "rod",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 73041,
+  "b": 73042,
+  "changed": [
+   "FishingRodTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "rod_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 776,
+  "rule": "rod",
+  "op": "wrong constant",
+  "from": "fishingRate",
+  "to": "loggingCut",
+  "a": 73044,
+  "b": 73055,
+  "changed": [
+   "FishingRodTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "rod_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 776,
+  "rule": "rod",
+  "op": "wrong constant",
+  "from": "rodCap",
+  "to": "ozoneBase",
+  "a": 73057,
+  "b": 73063,
+  "changed": [
+   "FishingRodTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "rod_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 777,
+  "rule": "arrowShaft",
+  "op": "wrong constant",
+  "from": "shaftRate",
+  "to": "lngRate",
+  "a": 73414,
+  "b": 73423,
+  "changed": [
+   "ArrowShaftTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 797,
+  "rule": "guns",
+  "op": "wrong constant",
+  "from": "gunRate",
+  "to": "tackleRate",
+  "a": 75159,
+  "b": 75166,
+  "changed": [
+   "FirearmsAmmunitionTax"
+  ],
+  "outcome": "survived"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 810,
+  "rule": "nfa",
+  "op": "wrong constant",
+  "from": "nfaTransfer",
+  "to": "avgasRate",
+  "a": 76570,
+  "b": 76581,
+  "changed": [
+   "NfaTransferMakingTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 811,
+  "rule": "nfa",
+  "op": "wrong constant",
+  "from": "nfaTransferOther",
+  "to": "airAlaska",
+  "a": 76641,
+  "b": 76657,
+  "changed": [
+   "NfaTransferMakingTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 811,
+  "rule": "nfa",
+  "op": "wrong constant",
+  "from": "nfaMakeOther",
+  "to": "busRate",
+  "a": 76755,
+  "b": 76767,
+  "changed": [
+   "NfaTransferMakingTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 850,
+  "rule": "ship",
+  "op": "wrong constant",
+  "from": "shipRate",
+  "to": "emulsionRate",
+  "a": 80386,
+  "b": 80394,
+  "changed": [
+   "ShipPassengerTax"
+  ],
+  "outcome": "survived"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 856,
+  "rule": "insFirst",
+  "op": "wrong constant",
+  "from": "insCasualty",
+  "to": "bettingOther",
+  "a": 81596,
+  "b": 81607,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 857,
+  "rule": "insRest",
+  "op": "wrong constant",
+  "from": "insLife",
+  "to": "bettingLegal",
+  "a": 81695,
+  "b": 81702,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 857,
+  "rule": "insRest",
+  "op": "wrong constant",
+  "from": "insRe",
+  "to": "truckPartsFrom",
+  "a": 81725,
+  "b": 81730,
+  "changed": [
+   "ForeignInsuranceTax"
+  ],
+  "outcome": "survived"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 863,
+  "rule": "foreignInsurance",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 82366,
+  "b": 82367,
+  "changed": [
+   "ForeignInsuranceTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "foreignInsurance_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 863,
+  "rule": "foreignInsurance",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 82404,
+  "b": 82405,
+  "changed": [
+   "ForeignInsuranceTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "foreignInsurance_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 863,
+  "rule": "foreignInsurance",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 82407,
+  "b": 82410,
+  "changed": [
+   "ForeignInsuranceTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "foreignInsurance_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 863,
+  "rule": "foreignInsurance",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 82416,
+  "b": 82417,
+  "changed": [
+   "ForeignInsuranceTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "foreignInsurance_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 884,
+  "rule": "bearer",
+  "op": "wrong rounding",
+  "from": "atRate (v 0 * v 1) bearerRate",
+  "to": "ceilDiv.app [(v 0 * v 1) * bearerRate, rateScale]",
+  "a": 84421,
+  "b": 84450,
+  "changed": [
+   "UnregisteredObligationTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "bearer_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 884,
+  "rule": "bearer",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 84437,
+  "b": 84438,
+  "changed": [
+   "UnregisteredObligationTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "bearer_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 884,
+  "rule": "bearer",
+  "op": "wrong constant",
+  "from": "bearerRate",
+  "to": "loggingCut",
+  "a": 84440,
+  "b": 84450,
+  "changed": [
+   "UnregisteredObligationTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "bearer_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 911,
+  "rule": "wager",
+  "op": "wrong constant",
+  "from": "wagerOther",
+  "to": "airTicketRate",
+  "a": 87220,
+  "b": 87230,
+  "changed": [
+   "WageringTax"
+  ],
+  "outcome": "survived"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "boundary by one",
+  "from": "(v 2)",
+  "to": "((v 2) + 1)",
+  "a": 88525,
+  "b": 88530,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 88531,
+  "b": 88532,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "wrong constant",
+  "from": "bettingLegal",
+  "to": "insLife",
+  "a": 88533,
+  "b": 88545,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "1",
+  "a": 88565,
+  "b": 88566,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 88571,
+  "b": 88572,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "number off by one",
+  "from": "12",
+  "to": "13",
+  "a": 88575,
+  "b": 88577,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 88582,
+  "b": 88583,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 26,
+  "rule": "buyback",
+  "op": "wrong constant",
+  "from": "buybackRate",
+  "to": "phcRate",
+  "a": 1860,
+  "b": 1871,
+  "changed": [
+   "StockRepurchaseExcise"
+  ],
+  "outcome": "survived"
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 27,
+  "rule": "accumulated",
+  "op": "wrong constant",
+  "from": "accumRate",
+  "to": "interestPercent",
+  "a": 2254,
+  "b": 2263,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer",
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage",
+   "AccumulatedEarningsTax",
+   "BusinessInterestAllowed",
+   "CorporateCharitableDeduction",
+   "FederalCorporateIncomeTax",
+   "IncomeTaxHoh",
+   "IncomeTaxMfj",
+   "IncomeTaxMfs",
+   "IncomeTaxSingle",
+   "IndividualIncomeTax",
+   "LateDepositPenalty",
+   "NetOperatingLossDeduction",
+   "PersonalHoldingCompanyTax",
+   "QbiDeductionBelowThreshold",
+   "QbiThreshold",
+   "Section179Allowed",
+   "StandardDeduction",
+   "StockRepurchaseExcise"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 28,
+  "rule": "holding",
+  "op": "wrong constant",
+  "from": "phcRate",
+  "to": "corpRate",
+  "a": 2674,
+  "b": 2681,
+  "changed": [
+   "PersonalHoldingCompanyTax"
+  ],
+  "outcome": "survived"
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 38,
+  "rule": "corporate",
+  "op": "wrong rounding",
+  "from": "atRate (.max 0 (v 0)) corpRate",
+  "to": "ceilDiv.app [(.max 0 (v 0)) * corpRate, rateScale]",
+  "a": 3217,
+  "b": 3247,
+  "changed": [
+   "FederalCorporateIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corporate_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 38,
+  "rule": "corporate",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 3230,
+  "b": 3231,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "corporate_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 38,
+  "rule": "corporate",
+  "op": "wrong constant",
+  "from": "corpRate",
+  "to": "giftCap",
+  "a": 3239,
+  "b": 3247,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer",
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage",
+   "AccumulatedEarningsTax",
+   "BusinessInterestAllowed",
+   "CorporateCharitableDeduction",
+   "FederalCorporateIncomeTax",
+   "IncomeTaxHoh",
+   "IncomeTaxMfj",
+   "IncomeTaxMfs",
+   "IncomeTaxSingle",
+   "IndividualIncomeTax",
+   "LateDepositPenalty",
+   "NetOperatingLossDeduction",
+   "PersonalHoldingCompanyTax",
+   "QbiDeductionBelowThreshold",
+   "QbiThreshold",
+   "Section179Allowed",
+   "StandardDeduction",
+   "StockRepurchaseExcise"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 53,
+  "rule": "nol",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 4965,
+  "b": 4968,
+  "changed": [
+   "NetOperatingLossDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 53,
+  "rule": "nol",
+  "op": "wrong rounding",
+  "from": "atRate (.max 0 (v 0)) nolPercent",
+  "to": "ceilDiv.app [(.max 0 (v 0)) * nolPercent, rateScale]",
+  "a": 4976,
+  "b": 5008,
+  "changed": [
+   "NetOperatingLossDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 53,
+  "rule": "nol",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 4985,
+  "b": 4988,
+  "changed": [
+   "NetOperatingLossDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 53,
+  "rule": "nol",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 4989,
+  "b": 4990,
+  "changed": [
+   "NetOperatingLossDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 53,
+  "rule": "nol",
+  "op": "wrong constant",
+  "from": "nolPercent",
+  "to": "corpRate",
+  "a": 4998,
+  "b": 5008,
+  "changed": [
+   "NetOperatingLossDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 5800,
+  "b": 5803,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "interest_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 5807,
+  "b": 5808,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "interest_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 5813,
+  "b": 5814,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "interest_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 5815,
+  "b": 5816,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "interest_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "wrong rounding",
+  "from": "atRate (.max 0 (v 2)) interestPercent",
+  "to": "ceilDiv.app [(.max 0 (v 2)) * interestPercent, rateScale]",
+  "a": 5817,
+  "b": 5854,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 5826,
+  "b": 5829,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 5830,
+  "b": 5831,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 5835,
+  "b": 5836,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "wrong constant",
+  "from": "interestPercent",
+  "to": "giftCap",
+  "a": 5839,
+  "b": 5854,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 5855,
+  "b": 5856,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "interest_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 6364,
+  "b": 6367,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 6368,
+  "b": 6369,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 6372,
+  "b": 6375,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 6379,
+  "b": 6380,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "wrong rounding",
+  "from": "atRate (.max 0 (v 1)) giftCap",
+  "to": "ceilDiv.app [(.max 0 (v 1)) * giftCap, rateScale]",
+  "a": 6383,
+  "b": 6412,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 6392,
+  "b": 6395,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 6396,
+  "b": 6397,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 6401,
+  "b": 6402,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "wrong constant",
+  "from": "giftCap",
+  "to": "interestPercent",
+  "a": 6405,
+  "b": 6412,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 6414,
+  "b": 6415,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "wrong rounding",
+  "from": "atRate (.max 0 (v 1)) giftFloor",
+  "to": "ceilDiv.app [(.max 0 (v 1)) * giftFloor, rateScale]",
+  "a": 6416,
+  "b": 6447,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 6425,
+  "b": 6428,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 6434,
+  "b": 6435,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 64,
+  "rule": "gifts",
+  "op": "wrong constant",
+  "from": "giftFloor",
+  "to": "accumRate",
+  "a": 6438,
+  "b": 6447,
+  "changed": [
+   "CorporateCharitableDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gifts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 7057,
+  "b": 7060,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 7061,
+  "b": 7062,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 7065,
+  "b": 7068,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 7071,
+  "b": 7074,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 7078,
+  "b": 7079,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 7084,
+  "b": 7085,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 7090,
+  "b": 7093,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 7094,
+  "b": 7095,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "wrong constant",
+  "from": "s179Max",
+  "to": "qbiMinFrom",
+  "a": 7097,
+  "b": 7104,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer",
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage",
+   "AccumulatedEarningsTax",
+   "BusinessInterestAllowed",
+   "CorporateCharitableDeduction",
+   "FederalCorporateIncomeTax",
+   "IncomeTaxHoh",
+   "IncomeTaxMfj",
+   "IncomeTaxMfs",
+   "IncomeTaxSingle",
+   "IndividualIncomeTax",
+   "LateDepositPenalty",
+   "NetOperatingLossDeduction",
+   "PersonalHoldingCompanyTax",
+   "QbiDeductionBelowThreshold",
+   "QbiThreshold",
+   "Section179Allowed",
+   "StandardDeduction",
+   "StockRepurchaseExcise"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 7105,
+  "b": 7106,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 7108,
+  "b": 7111,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 7112,
+  "b": 7113,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 7117,
+  "b": 7118,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 7119,
+  "b": 7120,
+  "changed": [
+   "Section179Allowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "s179_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 69,
+  "rule": "s179",
+  "op": "wrong constant",
+  "from": "s179From",
+  "to": "qbiMin",
+  "a": 7121,
+  "b": 7129,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer",
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage",
+   "AccumulatedEarningsTax",
+   "BusinessInterestAllowed",
+   "CorporateCharitableDeduction",
+   "FederalCorporateIncomeTax",
+   "IncomeTaxHoh",
+   "IncomeTaxMfj",
+   "IncomeTaxMfs",
+   "IncomeTaxSingle",
+   "IndividualIncomeTax",
+   "LateDepositPenalty",
+   "NetOperatingLossDeduction",
+   "PersonalHoldingCompanyTax",
+   "QbiDeductionBelowThreshold",
+   "QbiThreshold",
+   "Section179Allowed",
+   "StandardDeduction",
+   "StockRepurchaseExcise"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "boundary by one",
+  "from": "s",
+  "to": "(s + 1)",
+  "a": 12371,
+  "b": 12372,
+  "changed": [
+   "IndividualIncomeTax",
+   "QbiThreshold",
+   "StandardDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct",
+   "qbiThreshold_values"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 12373,
+  "b": 12374,
+  "changed": [
+   "IndividualIncomeTax",
+   "QbiThreshold",
+   "StandardDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct",
+   "qbiThreshold_values"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "branches swapped",
+  "from": "mfj (.ifEq s 2 hoh (.ifEq s 3 mfs single))",
+  "to": "(.ifEq s 2 hoh (.ifEq s 3 mfs single)) mfj",
+  "a": 12375,
+  "b": 12417,
+  "changed": [
+   "IndividualIncomeTax",
+   "QbiThreshold",
+   "StandardDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct",
+   "qbiThreshold_values"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "boundary by one",
+  "from": "s",
+  "to": "(s + 1)",
+  "a": 12386,
+  "b": 12387,
+  "changed": [
+   "IndividualIncomeTax",
+   "StandardDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 12388,
+  "b": 12389,
+  "changed": [
+   "IndividualIncomeTax",
+   "QbiThreshold",
+   "StandardDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct",
+   "qbiThreshold_values"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "branches swapped",
+  "from": "hoh (.ifEq s 3 mfs single)",
+  "to": "(.ifEq s 3 mfs single) hoh",
+  "a": 12390,
+  "b": 12416,
+  "changed": [
+   "IndividualIncomeTax",
+   "QbiThreshold",
+   "StandardDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct",
+   "qbiThreshold_values"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "boundary by one",
+  "from": "s",
+  "to": "(s + 1)",
+  "a": 12401,
+  "b": 12402,
+  "changed": [
+   "IndividualIncomeTax",
+   "QbiThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct",
+   "qbiThreshold_values"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "number off by one",
+  "from": "3",
+  "to": "4",
+  "a": 12403,
+  "b": 12404,
+  "changed": [
+   "IndividualIncomeTax",
+   "QbiThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct",
+   "qbiThreshold_values"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 136,
+  "rule": "byStatus",
+  "op": "branches swapped",
+  "from": "mfs single",
+  "to": "single mfs",
+  "a": 12405,
+  "b": 12415,
+  "changed": [
+   "IndividualIncomeTax",
+   "QbiThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct",
+   "qbiThreshold_values"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 142,
+  "rule": "individual",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 12978,
+  "b": 12979,
+  "changed": [
+   "IndividualIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 142,
+  "rule": "individual",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 13002,
+  "b": 13003,
+  "changed": [
+   "IndividualIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 142,
+  "rule": "individual",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 13046,
+  "b": 13047,
+  "changed": [
+   "IndividualIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 142,
+  "rule": "individual",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 13068,
+  "b": 13069,
+  "changed": [
+   "IndividualIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 143,
+  "rule": "individual",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 13082,
+  "b": 13092,
+  "changed": [
+   "IndividualIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 143,
+  "rule": "individual",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 13095,
+  "b": 13098,
+  "changed": [
+   "IndividualIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 143,
+  "rule": "individual",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 13099,
+  "b": 13100,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 143,
+  "rule": "individual",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 13104,
+  "b": 13105,
+  "changed": [
+   "IndividualIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individual_bounds",
+   "individual_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 15655,
+  "b": 15658,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) qbiRate",
+  "to": "ceilDiv.app [(v 0) * qbiRate, rateScale]",
+  "a": 15660,
+  "b": 15680,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 15670,
+  "b": 15671,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "wrong constant",
+  "from": "qbiRate",
+  "to": "buybackRate",
+  "a": 15673,
+  "b": 15680,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "wrong rounding",
+  "from": "atRate (.max 0 (v 1 - v 2)) qbiRate",
+  "to": "ceilDiv.app [(.max 0 (v 1 - v 2)) * qbiRate, rateScale]",
+  "a": 15683,
+  "b": 15718,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 15692,
+  "b": 15695,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 15701,
+  "b": 15702,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 15703,
+  "b": 15704,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 15707,
+  "b": 15708,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "wrong constant",
+  "from": "qbiRate",
+  "to": "giftFloor",
+  "a": 15711,
+  "b": 15718,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 163,
+  "rule": "qbi",
+  "op": "wrong constant",
+  "from": "qbiMinFrom",
+  "to": "qbiMin",
+  "a": 15736,
+  "b": 15746,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 163,
+  "rule": "qbi",
+  "op": "boundary by one",
+  "from": "qbiMinFrom",
+  "to": "(qbiMinFrom + 1)",
+  "a": 15736,
+  "b": 15746,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 163,
+  "rule": "qbi",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "3",
+  "a": 15750,
+  "b": 15751,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 163,
+  "rule": "qbi",
+  "op": "branches swapped",
+  "from": "(.max (v 3) qbiMin) (v 3)",
+  "to": "(v 3) (.max (v 3) qbiMin)",
+  "a": 15753,
+  "b": 15778,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 163,
+  "rule": "qbi",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 15755,
+  "b": 15758,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 163,
+  "rule": "qbi",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "1",
+  "a": 15762,
+  "b": 15763,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 163,
+  "rule": "qbi",
+  "op": "wrong constant",
+  "from": "qbiMin",
+  "to": "s179From",
+  "a": 15765,
+  "b": 15771,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 163,
+  "rule": "qbi",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 15776,
+  "b": 15777,
+  "changed": [
+   "QbiDeductionBelowThreshold"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 188,
+  "rule": "aleSize",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 18617,
+  "b": 18618,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff",
+   "ale_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 188,
+  "rule": "aleSize",
+  "op": "wrong constant",
+  "from": "acaHours",
+  "to": "acaFree",
+  "a": 18621,
+  "b": 18629,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff",
+   "ale_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 188,
+  "rule": "aleSize",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 18634,
+  "b": 18635,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff",
+   "ale_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 188,
+  "rule": "aleSize",
+  "op": "wrong constant",
+  "from": "acaHours",
+  "to": "acaFree",
+  "a": 18640,
+  "b": 18648,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff",
+   "ale_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 188,
+  "rule": "aleSize",
+  "op": "number off by one",
+  "from": "12",
+  "to": "13",
+  "a": 18651,
+  "b": 18653,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff",
+   "ale_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 193,
+  "rule": "aleTest",
+  "op": "wrong constant",
+  "from": "acaSize",
+  "to": "acaFree",
+  "a": 19093,
+  "b": 19100,
+  "changed": [
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 193,
+  "rule": "aleTest",
+  "op": "boundary by one",
+  "from": "acaSize",
+  "to": "(acaSize + 1)",
+  "a": 19093,
+  "b": 19100,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 193,
+  "rule": "aleTest",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 19117,
+  "b": 19118,
+  "changed": [
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 193,
+  "rule": "aleTest",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 19122,
+  "b": 19123,
+  "changed": [
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 193,
+  "rule": "aleTest",
+  "op": "branches swapped",
+  "from": "1 0",
+  "to": "0 1",
+  "a": 19126,
+  "b": 19129,
+  "changed": [
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 198,
+  "rule": "acaNoOffer",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 19716,
+  "b": 19719,
+  "changed": [
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 198,
+  "rule": "acaNoOffer",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 19720,
+  "b": 19721,
+  "changed": [
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 198,
+  "rule": "acaNoOffer",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 19727,
+  "b": 19728,
+  "changed": [
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 198,
+  "rule": "acaNoOffer",
+  "op": "wrong constant",
+  "from": "acaFree",
+  "to": "acaHours",
+  "a": 19729,
+  "b": 19736,
+  "changed": [
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 198,
+  "rule": "acaNoOffer",
+  "op": "wrong constant",
+  "from": "acaA",
+  "to": "s179Max",
+  "a": 19740,
+  "b": 19744,
+  "changed": [
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 198,
+  "rule": "acaNoOffer",
+  "op": "number off by one",
+  "from": "12",
+  "to": "13",
+  "a": 19746,
+  "b": 19748,
+  "changed": [
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 203,
+  "rule": "acaOffer",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 20412,
+  "b": 20415,
+  "changed": [
+   "AcaPaymentInadequateCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 203,
+  "rule": "acaOffer",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 20417,
+  "b": 20427,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 203,
+  "rule": "acaOffer",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 20431,
+  "b": 20432,
+  "changed": [
+   "AcaPaymentInadequateCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 203,
+  "rule": "acaOffer",
+  "op": "wrong constant",
+  "from": "acaB",
+  "to": "qbiMin",
+  "a": 20435,
+  "b": 20439,
+  "changed": [
+   "AcaPaymentInadequateCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 203,
+  "rule": "acaOffer",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 20465,
+  "b": 20466,
+  "changed": [
+   "AcaPaymentInadequateCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 21492,
+  "b": 21497,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 21495,
+  "b": 21496,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 21498,
+  "b": 21499,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "branches swapped",
+  "from": "0 (.ifLe (v 1) 5 late1 (.ifLe (v 1) 15 late2 late3))",
+  "to": "(.ifLe (v 1) 5 late1 (.ifLe (v 1) 15 late2 late3)) 0",
+  "a": 21500,
+  "b": 21552,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 21509,
+  "b": 21514,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 21512,
+  "b": 21513,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "number off by one",
+  "from": "5",
+  "to": "6",
+  "a": 21515,
+  "b": 21516,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "branches swapped",
+  "from": "late1 (.ifLe (v 1) 15 late2 late3)",
+  "to": "(.ifLe (v 1) 15 late2 late3) late1",
+  "a": 21517,
+  "b": 21551,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 21530,
+  "b": 21535,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 21533,
+  "b": 21534,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "number off by one",
+  "from": "15",
+  "to": "16",
+  "a": 21536,
+  "b": 21538,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "branches swapped",
+  "from": "late2 late3",
+  "to": "late3 late2",
+  "a": 21539,
+  "b": 21550,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) (v 2)",
+  "to": "ceilDiv.app [(v 0) * (v 2), rateScale]",
+  "a": 21555,
+  "b": 21573,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateDeposit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 21571,
+  "b": 21572,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 57,
+  "rule": "cappedBody",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 4806,
+  "b": 4807,
+  "changed": [
+   "SelfEmploymentSocialSecurity",
+   "SocialSecurityEmployee",
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "seSs_correct",
+   "ssEmployee_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 57,
+  "rule": "cappedBody",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 4827,
+  "b": 4828,
+  "changed": [
+   "SelfEmploymentSocialSecurity",
+   "SocialSecurityEmployee",
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "seSs_correct",
+   "ssEmployee_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 57,
+  "rule": "cappedBody",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 4843,
+  "b": 4844,
+  "changed": [
+   "SelfEmploymentSocialSecurity",
+   "SocialSecurityEmployee",
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "seSs_correct",
+   "ssEmployee_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 57,
+  "rule": "cappedBody",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 4823,
+  "b": 4824,
+  "changed": [
+   "SelfEmploymentSocialSecurity",
+   "SocialSecurityEmployee",
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "seSs_correct",
+   "ssEmployee_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 57,
+  "rule": "cappedBody",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 4799,
+  "b": 4802,
+  "changed": [
+   "SelfEmploymentSocialSecurity",
+   "SocialSecurityEmployee",
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "seSs_correct",
+   "ssEmployee_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 57,
+  "rule": "cappedBody",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 4811,
+  "b": 4814,
+  "changed": [
+   "SelfEmploymentSocialSecurity",
+   "SocialSecurityEmployee",
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "seSs_correct",
+   "ssEmployee_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 57,
+  "rule": "cappedBody",
+  "op": "wrong rounding",
+  "from": "atRate (v 2) rate",
+  "to": "ceilDiv.app [(v 2) * rate, rateScale]",
+  "a": 4833,
+  "b": 4850,
+  "changed": [
+   "SelfEmploymentSocialSecurity",
+   "SocialSecurityEmployee",
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "seSs_correct",
+   "ssEmployee_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 57,
+  "rule": "cappedBody",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 4815,
+  "b": 4816,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "seSs_correct",
+   "ssEmployee_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 4997,
+  "b": 4998,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 5011,
+  "b": 5012,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 5017,
+  "b": 5018,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 5041,
+  "b": 5042,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 5013,
+  "b": 5014,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 5019,
+  "b": 5020,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 4990,
+  "b": 4993,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 5002,
+  "b": 5005,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "wrong rounding",
+  "from": "atRate (v 2) rate",
+  "to": "ceilDiv.app [(v 2) * rate, rateScale]",
+  "a": 5031,
+  "b": 5048,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 60,
+  "rule": "excessBody",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 5006,
+  "b": 5007,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 68,
+  "rule": "ssEmployee",
+  "op": "wrong constant",
+  "from": "ssWageBase",
+  "to": "futaWageBase",
+  "a": 5626,
+  "b": 5636,
+  "changed": [
+   "SocialSecurityEmployee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "ssEmployee_correct",
+   "ss_shares_equal"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 68,
+  "rule": "ssEmployee",
+  "op": "wrong constant",
+  "from": "ssRateEmployee",
+  "to": "futaCreditRate",
+  "a": 5637,
+  "b": 5651,
+  "changed": [
+   "SocialSecurityEmployee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "ssEmployee_correct",
+   "ss_shares_equal"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 73,
+  "rule": "ssEmployer",
+  "op": "wrong constant",
+  "from": "ssWageBase",
+  "to": "addMedWithholdFrom",
+  "a": 5947,
+  "b": 5957,
+  "changed": [
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ssEmployee_correct",
+   "ss_shares_equal"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 73,
+  "rule": "ssEmployer",
+  "op": "wrong constant",
+  "from": "ssRateEmployer",
+  "to": "suppRate",
+  "a": 5958,
+  "b": 5972,
+  "changed": [
+   "SocialSecurityEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ssEmployee_correct",
+   "ss_shares_equal"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 78,
+  "rule": "medicareEmployee",
+  "op": "wrong constant",
+  "from": "medRateEmployee",
+  "to": "suppRate",
+  "a": 6405,
+  "b": 6420,
+  "changed": [
+   "MedicareEmployee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "medicare_correct",
+   "medicare_shares_equal",
+   "se_equals_both_halves",
+   "ss_shares_equal"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 78,
+  "rule": "medicareEmployee",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) medRateEmployee",
+  "to": "ceilDiv.app [(v 0) * medRateEmployee, rateScale]",
+  "a": 6392,
+  "b": 6420,
+  "changed": [
+   "MedicareEmployee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fica_bounds",
+   "medicare_correct",
+   "medicare_shares_equal",
+   "se_equals_both_halves",
+   "ss_shares_equal"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 82,
+  "rule": "medicareEmployer",
+  "op": "wrong constant",
+  "from": "medRateEmployer",
+  "to": "futaCreditRate",
+  "a": 6683,
+  "b": 6698,
+  "changed": [
+   "MedicareEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "medicare_shares_equal",
+   "se_equals_both_halves",
+   "ss_shares_equal"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 82,
+  "rule": "medicareEmployer",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) medRateEmployer",
+  "to": "ceilDiv.app [(v 0) * medRateEmployer, rateScale]",
+  "a": 6670,
+  "b": 6698,
+  "changed": [
+   "MedicareEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "medicare_shares_equal",
+   "se_equals_both_halves",
+   "ss_shares_equal"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 88,
+  "rule": "additionalMedicare",
+  "op": "wrong constant",
+  "from": "addMedWithholdFrom",
+  "to": "futaWageBase",
+  "a": 7270,
+  "b": 7288,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 88,
+  "rule": "additionalMedicare",
+  "op": "wrong constant",
+  "from": "addMedRate",
+  "to": "ssRateEmployee",
+  "a": 7289,
+  "b": 7299,
+  "changed": [
+   "AdditionalMedicareWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicare_correct",
+   "fica_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "wrong constant",
+  "from": "futaWageBase",
+  "to": "ssWageBase",
+  "a": 8043,
+  "b": 8055,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "wrong constant",
+  "from": "futaRate",
+  "to": "suppHighRate",
+  "a": 8080,
+  "b": 8088,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "wrong constant",
+  "from": "futaCreditRate",
+  "to": "seMedRate",
+  "a": 8092,
+  "b": 8106,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 8031,
+  "b": 8032,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 8060,
+  "b": 8061,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 8076,
+  "b": 8077,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 8111,
+  "b": 8112,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 8056,
+  "b": 8057,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 8089,
+  "b": 8090,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 8107,
+  "b": 8108,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 8024,
+  "b": 8027,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 8036,
+  "b": 8039,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "wrong rounding",
+  "from": "atRate (v 3) (futaRate - (futaCreditRate - v 2))",
+  "to": "ceilDiv.app [(v 3) * (futaRate - (futaCreditRate - v 2)), rateScale]",
+  "a": 8066,
+  "b": 8114,
+  "changed": [
+   "FutaTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 95,
+  "rule": "futa",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 8040,
+  "b": 8041,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "futa_correct",
+   "futa_max"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 102,
+  "rule": "supplemental",
+  "op": "wrong constant",
+  "from": "suppHighFrom",
+  "to": "seFloor",
+  "a": 8765,
+  "b": 8777,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "wrong constant",
+  "from": "suppHighFrom",
+  "to": "addMedWithholdFrom",
+  "a": 8842,
+  "b": 8854,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 104,
+  "rule": "supplemental",
+  "op": "wrong constant",
+  "from": "suppRate",
+  "to": "seSsRate",
+  "a": 8885,
+  "b": 8893,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 104,
+  "rule": "supplemental",
+  "op": "wrong constant",
+  "from": "suppHighRate",
+  "to": "medRateEmployer",
+  "a": 8902,
+  "b": 8914,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 102,
+  "rule": "supplemental",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 8753,
+  "b": 8754,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 102,
+  "rule": "supplemental",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 8782,
+  "b": 8783,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 8818,
+  "b": 8819,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 8832,
+  "b": 8833,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 8838,
+  "b": 8839,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 104,
+  "rule": "supplemental",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 8881,
+  "b": 8882,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 104,
+  "rule": "supplemental",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 8898,
+  "b": 8899,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 102,
+  "rule": "supplemental",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 8778,
+  "b": 8779,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 8834,
+  "b": 8835,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 8840,
+  "b": 8841,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 104,
+  "rule": "supplemental",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 8894,
+  "b": 8895,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 102,
+  "rule": "supplemental",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 8746,
+  "b": 8749,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 102,
+  "rule": "supplemental",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 8758,
+  "b": 8761,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 8811,
+  "b": 8814,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 8823,
+  "b": 8826,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 104,
+  "rule": "supplemental",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 8867,
+  "b": 8877,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 102,
+  "rule": "supplemental",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 8762,
+  "b": 8763,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 103,
+  "rule": "supplemental",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 8827,
+  "b": 8828,
+  "changed": [
+   "SupplementalWageWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "supplemental_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 109,
+  "rule": "backup",
+  "op": "wrong constant",
+  "from": "backupRate",
+  "to": "medRateEmployee",
+  "a": 9294,
+  "b": 9304,
+  "changed": [
+   "BackupWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "backup_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 109,
+  "rule": "backup",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) backupRate",
+  "to": "ceilDiv.app [(v 0) * backupRate, rateScale]",
+  "a": 9281,
+  "b": 9304,
+  "changed": [
+   "BackupWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "backup_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 118,
+  "rule": "seNet",
+  "op": "wrong constant",
+  "from": "seSsRate",
+  "to": "backupRate",
+  "a": 9876,
+  "b": 9884,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 118,
+  "rule": "seNet",
+  "op": "wrong constant",
+  "from": "seMedRate",
+  "to": "suppHighRate",
+  "a": 9887,
+  "b": 9896,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "wrong constant",
+  "from": "seFloor",
+  "to": "suppHighFrom",
+  "a": 9916,
+  "b": 9923,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 118,
+  "rule": "seNet",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 9854,
+  "b": 9855,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 9946,
+  "b": 9947,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 9964,
+  "b": 9965,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 118,
+  "rule": "seNet",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 9873,
+  "b": 9874,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 118,
+  "rule": "seNet",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 9885,
+  "b": 9886,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "boundary by one",
+  "from": "(seFloor * (rateScale * 2))",
+  "to": "((seFloor * (rateScale * 2)) + 1)",
+  "a": 9915,
+  "b": 9942,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "branches swapped",
+  "from": "(halfUp.app [v 1, rateScale * 2]) 0",
+  "to": "0 (halfUp.app [v 1, rateScale * 2])",
+  "a": 9949,
+  "b": 9984,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 9950,
+  "b": 9960,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 118,
+  "rule": "seNet",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 9871,
+  "b": 9872,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 9939,
+  "b": 9940,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 9979,
+  "b": 9980,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 119,
+  "rule": "seNet",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 9983,
+  "b": 9984,
+  "changed": [
+   "SelfEmploymentNetEarnings"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seNet_eval",
+   "se_floor_edge"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 125,
+  "rule": "seSs",
+  "op": "wrong constant",
+  "from": "ssWageBase",
+  "to": "suppHighFrom",
+  "a": 10518,
+  "b": 10528,
+  "changed": [
+   "SelfEmploymentSocialSecurity"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seSs_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 125,
+  "rule": "seSs",
+  "op": "wrong constant",
+  "from": "seSsRate",
+  "to": "backupRate",
+  "a": 10529,
+  "b": 10537,
+  "changed": [
+   "SelfEmploymentSocialSecurity"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seSs_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 130,
+  "rule": "seMed",
+  "op": "wrong constant",
+  "from": "seMedRate",
+  "to": "seSsRate",
+  "a": 10910,
+  "b": 10919,
+  "changed": [
+   "SelfEmploymentMedicare"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seMed_correct",
+   "se_equals_both_halves"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Payroll.lean",
+  "line": 130,
+  "rule": "seMed",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) seMedRate",
+  "to": "ceilDiv.app [(v 0) * seMedRate, rateScale]",
+  "a": 10897,
+  "b": 10919,
+  "changed": [
+   "SelfEmploymentMedicare"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "seMed_correct",
+   "se_equals_both_halves"
+  ]
  }
 ]

@@ -69,7 +69,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-319 headline theorems with notes, 116 supporting lemmas, 266 shipped rules.
+403 headline theorems with notes, 136 supporting lemmas, 312 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -394,7 +394,8 @@ theorem wineCredit_edges :
 theorem wineAfter_bounds (g j : Int) (n : Nat) (h : n < wineItems.length) (h0 : 0 ≤ g) (hj : g ≤ j) :
     0 ≤ wineAfter.run [g, n] ∧ wineAfter.run [g, n] ≤ wineAfter.run [j, n] + 1 ∧
     ∃ a b c : Int, (n < 5 → (a, b, c) = (1000000, 900000, 535000)) ∧ (n = 5 → (a, b, c) = (62000, 56000, 33000)) ∧
-      let exact
+      let exact := halfUp.run [g, 10] * (wineItems[n]).value - creditSum (halfUp.run [g, 10]) a b c
+      exact - 100000 ≤ 100000 * wineAfter.run [g, n] ∧ 100000 * wineAfter.run [g, n] ≤ exact + 100000
 ```
 
 ### What a small winery really pays: 7 cents a gallon on ordinary table wine
@@ -1397,7 +1398,7 @@ theorem rod_correct (p n : Int) :
     (∃ t, Nearest t (p * 10000) 100000 ∧ rod.run [p, n] = min t 1000 * n) ∧ (rod.run [p, 1] = 1000 ↔ 9995 ≤ p)
 ```
 
-### Taxes per piece in whole cents are exact: air trips, arrow shafts, ship passengers, firearms
+### Taxes per piece in whole cents are exact: air trips, arrow shafts, firearms
 
 - **Law:** IRC 4261(c), 4161(b)(2), 4471, 5801, 5811, 5821.
 - **Says:** for n pieces the tax is n times the printed amount, with no rounding: $23.40 and $11.70 a trip, $0.65 a shaft, $200 or $0 a firearm, $1,000 or $500 a place of business.
@@ -1446,6 +1447,21 @@ theorem betting_correct (n m : Int) :
     (∃ t, Floor t (5000 * m) 12 ∧ betting.run [n, m, 0] = t * n) ∧ (∃ t, Floor t (50000 * m) 12 ∧ betting.run [n, m, 1] = t * n) ∧
     (List.range 12).map (fun (j : Nat) => betting.run [1, 12 - (j : Int), 1]) = [50000, 45833, 41666, 37500, 33333, 29166, 25000, 20833, 16666, 12500, 8333, 4166] ∧
     (List.range 12).map (fun (j : Nat) => betting.run [1, 12 - (j : Int), 0]) = [5000, 4583, 4166, 3750, 3333, 2916, 2500, 2083, 1666, 1250, 833, 416]
+```
+
+### Each single-rate excise uses the rate of its own law
+
+- **Law:** IRC 4161(a), (b)(1), 4181, 4251(b)(2), 4261(c), 4271(a), 4371, 4401(a), 4461(b), 4471(a), 4475(a), 4681(b)(2), 5000B(a), quoted at the constants.
+- **Says:** worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.
+- **Why:** these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).
+
+```lean
+theorem excise_rates :
+    airCargo.rule.run [100000] = 6250 ∧ phone.rule.run [100000] = 3000 ∧ tanning.rule.run [100000] = 10000 ∧ ozoneProduct.rule.run [100000] = 1000 ∧
+    remittance.rule.run [100000] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.rule.run [100] = 30000 ∧
+    ([0, 1, 2, 3, 4].map fun k => sport.rule.run [100000, k]) = [10000, 3000, 3000, 11000, 11000] ∧
+    ([0, 1].map fun k => guns.rule.run [100000, k]) = [10000, 11000] ∧ ([0, 1].map fun k => wager.rule.run [100000, k]) = [250, 2000] ∧
+    ([0, 1, 2].map fun k => foreignInsurance.run [100000, k]) = [4000, 1000, 1000]
 ```
 
 Supporting lemmas: `pick_line`, `heavyAnnual_eval`, `heavyUse_eval`, `tires_eval`, `coal_eval`, `ozone_eval`, `betting_eval`.
@@ -1833,7 +1849,10 @@ theorem seMed_correct (n : Int) : Nearest (seMed.run [n]) (n * 2900) 100000
 
 ```lean
 theorem se_equals_both_halves (n y : Int) (hn : 0 ≤ n) :
-    let both
+    let both := ssEmployee.run [n, y] + ssEmployer.run [n, y]
+    seSs.run [n, y] - 1 ≤ both ∧ both ≤ seSs.run [n, y] + 1 ∧
+    seMed.run [n] - 1 ≤ medicareEmployee.run [n] + medicareEmployer.run [n] ∧
+    medicareEmployee.run [n] + medicareEmployer.run [n] ≤ seMed.run [n] + 1
 ```
 
 Supporting lemmas: `overYear_drift`, `seNet_eval`.
@@ -2067,6 +2086,594 @@ theorem infoIntentional_correct (x : Int) : (∃ t, Nearest t (x * 10000) 100000
 ```
 
 Supporting lemmas: `lateReturn_eval`, `corpInstallment_eval`, `ownerAnnual_eval`.
+
+
+## Federal taxes, penalties and credits that only special cases meet, 2026
+
+Source: [`proofs/TaxKernel/Federal/Special.lean`](TaxKernel/Federal/Special.lean)
+
+Law: IRC 6662, 6663, 6657, 6672, 6676 (penalties); 4971, 4972, 4975, 4979, 4980 (retirement plans); 280G, 4999 (golden parachutes); 4911, 4912, 4940 to 4945, 4955, 4958, 4960, 4966 to 4968 (exempt organizations);
+4985, 5891, 4980B, 4980D, 5000 (stock of expatriated companies, structured settlements, health plans); 3405 (pension withholding); 3201, 3221, 3241 (railroads); 3121(a)(7), 3306(c)(2) as stated in IRS Pub. 15
+(household workers); 831(b), 6225, 7519, 884, 887, 4981, 4982, 4671, 5000C (businesses of special kinds); 19 CFR 24.23 (customs processing fees); 41, 45E, 45F, 45P, 45R, 45S (credits); 170(b)(1)(I).
+
+Facts that need judgement (was it fraud, who was responsible, does a treaty apply, is an entry formal) are inputs. A rule answers only: given that fact, how much?
+
+What is left out, and why: customs duties themselves (the tariff schedule is a set of tables by product and origin that is not archived); railroad taxes for years after 2026; periodic pension payments, which use the wage
+tables in `Withholding.lean`; the overall limit on business credits (IRC 38(c)); the indexed pay limits of 45E and 45S. `research/notes-federal-special.md` has the details.
+
+### Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share
+
+- **Law:** IRC 6672(a): "a penalty equal to the total amount of the tax evaded, or not collected, or not accounted for and paid over."
+- **Says:** for a responsible person the penalty is withheld income tax plus the employees' share less what was paid over, never below zero; for anyone else it is zero. For one paycheck on which nothing was paid over, the penalty and the employer's own 6.2% and 1.45% together are exactly the whole payroll tax.
+- **Why:** owners who pay suppliers first often do not know that this debt follows them personally, even when the company is gone. The second part shows which half of Form 941 is at stake.
+- **Limits:** who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.
+
+```lean
+theorem trustFund_correct (a b p w y t : Int) (h : 0 ≤ t ∧ 0 ≤ ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y]) :
+    trustFund.run [a, b, p, 1] = max 0 (a + b - p) ∧ trustFund.run [a, b, p, 0] = 0 ∧
+    trustFund.run [t, ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y], 0, 1] + (ssEmployer.run [w, y] + medicareEmployer.run [w]) =
+      t + ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y] + ssEmployer.run [w, y] + medicareEmployer.run [w]
+```
+
+### Accuracy and fraud penalties: six causes, one rate each, fraud always the highest
+
+- **Law:** IRC 6662(a), (h), (i), (j), (l); 6663(a); 6662(b): the accuracy penalty "shall not apply to any portion of an underpayment on which a penalty is imposed under section 6663."
+- **Says:** the penalty is the nearest cent to the underpayment times 20, 40, 40, 40, 50 or 75% in the order of the table, and no cause costs more than fraud.
+- **Why:** the cause is chosen once for each part of the underpayment, so rates cannot be added up by mistake.
+- **Limits:** the 1% test for disallowed energy credits, transfer pricing and the section 6676 overlap are for the caller.
+
+```lean
+theorem accuracy_correct (x : Int) (n : Nat) (h : n < 6) :
+    Nearest (accuracy.rule.run [x, n]) (x * (accuracy.items[n]).value) 100000 ∧ accuracy.items.map Item.value = [20000, 40000, 40000, 40000, 50000, 75000] ∧
+    (0 ≤ x → accuracy.rule.run [x, n] ≤ accuracy.rule.run [x, 5])
+```
+
+### When an understatement is "substantial": both limits must be passed, and passed strictly
+
+- **Law:** IRC 6662(d)(1)(A), (B), (C): "exceeds the greater of ... 10 percent of the tax required to be shown ... or $5,000"; for corporations "exceeds the lesser of" 10 percent (or, if greater, $10,000) and $10,000,000.
+- **Says:** the flag is 1 exactly when the understatement is above the larger of 10% (5% with a QBI deduction) of the correct tax and $5,000. For a corporation it is 1 exactly when the understatement is above the smaller of $10,000,000 and the larger of 10% and $10,000. The comparison is exact, without rounding.
+- **Why:** the QBI line matters most here: nearly every profitable small business owner claims that deduction and so has half the margin of an employee.
+- **Limits:** amounts with substantial authority or disclosed on the return must be left out of the understatement first.
+
+```lean
+theorem substantial_correct (u t : Int) :
+    (substantial.run [u, t, 0] = 1 ↔ max (t * 10000) (500000 * 100000) < u * 100000) ∧ (substantial.run [u, t, 1] = 1 ↔ max (t * 5000) (500000 * 100000) < u * 100000) ∧
+    (substantial.run [u, t, 2] = 1 ↔ min (max (t * 10000) (1000000 * 100000)) (1000000000 * 100000) < u * 100000)
+```
+
+### The QBI deduction halves the room for error
+
+- **Law:** IRC 6662(d)(1)(A), (C).
+- **Says:** on a correct tax of $100,000, an understatement of $6,000 is not substantial for most people, is substantial for someone who claims the QBI deduction, and is not for a corporation. Exactly $5,000 is not substantial for anybody.
+- **Why:** a concrete case for the difference between the three tests.
+
+```lean
+theorem substantial_examples : [0, 1, 2].map (fun k => substantial.run [600000, 10000000, k]) = [0, 1, 0] ∧ [0, 1, 2].map (fun k => substantial.run [500000, 10000000, k]) = [0, 0, 0]
+```
+
+### Bounced payment: never more than the payment, and no jump at $1,250
+
+- **Law:** IRC 6657: 2 percent, "except that if the amount of such instrument is less than $1,250, the penalty under this section shall be $25 or the amount of such instrument, whichever is the lesser."
+- **Says:** from $1,250 the penalty is the nearest cent to 2%; below, it is the smaller of $25 and the payment. It is never negative, never above the payment, never falls as the payment grows, and is $25 on both sides of $1,250.
+- **Why:** 2% of $1,250 is $25, so Congress chose the two numbers to meet; a wrong pair would show up here.
+- **Limits:** the regulation in the archive (26 CFR 301.6657-1) still has the older figures of 1%, $500 and $5. The statute controls.
+
+```lean
+theorem badCheck_correct (x y : Int) (hx : 0 ≤ x) (h : x ≤ y) :
+    (125000 ≤ x → Nearest (badCheck.run [x]) (x * 2000) 100000) ∧ (x < 125000 → badCheck.run [x] = min 2500 x) ∧ 0 ≤ badCheck.run [x] ∧ badCheck.run [x] ≤ x ∧ badCheck.run [x] ≤ badCheck.run [y] ∧
+    badCheck.run [124999] = 2500 ∧ badCheck.run [125000] = 2500
+```
+
+### Eight more percentage taxes: rate times amount, to the nearest cent
+
+- **Law:** IRC 6676(a), 4940(a), 4985(a) with 1(h)(1)(D), 5000(a), 887(a), 4671(b)(2), 5000C(a).
+- **Says:** the penalty for an excessive refund claim is 20%; a foundation's tax on investment income 1.39%; the tax on insider stock pay in an expatriation 20%; the tax on a health plan that shifts costs to Medicare 25%; the tax on foreign carriers 4%; the fallback tax on imported substances 10%; the tax on foreign federal contractors 2%. Each is the nearest cent, halves up.
+- **Why:** these taxes have no brackets, caps or thresholds, so the family theorem `Flat.correct` says all there is to say. `Flat.nonneg_mono` and `Flat.split` hold for them too.
+- **Limits:** whether the tax applies at all (reasonable cause, a treaty or reciprocal exemption, a qualified order, a country with a procurement agreement) is for the caller.
+
+```lean
+theorem special_flat_correct (x : Int) :
+    Nearest (excessRefund.rule.run [x]) (x * 20000) 100000 ∧ Nearest (foundation.rule.run [x]) (x * 1390) 100000 ∧ Nearest (insider.rule.run [x]) (x * 20000) 100000 ∧
+    Nearest (nonconform.rule.run [x]) (x * 25000) 100000 ∧ Nearest (shipping.rule.run [x]) (x * 4000) 100000 ∧ Nearest (importedSubstance.rule.run [x]) (x * 10000) 100000 ∧
+    Nearest (procurement.rule.run [x]) (x * 2000) 100000
+```
+
+### Prohibited transactions: 15% for each started year, plus the whole amount if it is not undone
+
+- **Law:** IRC 4975(a) "15 percent of the amount involved ... for each year (or part thereof) in the taxable period"; (b) "100 percent of the amount involved" if not corrected.
+- **Says:** the tax is the nearest cent to amount x (15% x years, plus 100% if uncorrected). $10,000 left for three started years and not corrected costs $14,500.
+- **Why:** the two levels add up, and the first keeps growing with time, so after seven years even a corrected act has cost more than the amount involved.
+- **Limits:** a loan or a lease counts as a new transaction each year, so its tax is the sum of several runs of this rule.
+
+```lean
+theorem prohibited_correct (x n : Int) :
+    Nearest (prohibited.run [x, n, 0]) (x * (n * 15000)) 100000 ∧ Nearest (prohibited.run [x, n, 1]) (x * (n * 15000 + 100000)) 100000 ∧ prohibited.run [1000000, 3, 1] = 1450000 ∧ prohibited.run [1000000, 7, 0] = 1050000
+```
+
+### Retirement plan excise taxes: eight failures, eight rates
+
+- **Law:** IRC 4972(a), 4979(a), 4971(a)(1) to (3), 4971(b), 4980(a), (d)(1).
+- **Says:** the tax is the nearest cent to the amount times 10, 10, 10, 5, 10, 100, 20 or 50% in the order of the table.
+- **Why:** a multiemployer plan pays half the rate of a single-employer plan for the same shortfall, and taking surplus back without a replacement plan costs two and a half times as much as with one. A single "10 percent" would be wrong in four of the eight cases.
+- **Limits:** excess 401(k) contributions returned within 2 1/2 months (6 for plans with automatic enrollment) bear no tax.
+
+```lean
+theorem planExcise_correct (x : Int) (n : Nat) (h : n < 8) :
+    Nearest (planExcise.rule.run [x, n]) (x * (planExcise.items[n]).value) 100000 ∧ planExcise.items.map Item.value = [10000, 10000, 10000, 5000, 10000, 100000, 20000, 50000]
+```
+
+### Golden parachute: nothing below three times base pay, everything above one times base pay from there
+
+- **Law:** IRC 280G(b)(2)(A)(ii): payments whose present value "equals or exceeds an amount equal to 3 times the base amount"; (b)(1): the excess is measured from the base amount; (b)(4)(B): reduced by reasonable compensation; 4999(a) 20 percent.
+- **Says:** if the value is below three times the base, or the company is exempt, there is no excess and no tax. Otherwise the excess is the payments less the larger of the base amount and the reasonable pay for past work, and the tax is the nearest cent to 20% of it.
+- **Why:** the test uses 3, the tax uses 1. Mixing them up (taxing only what is above three times) understates the tax most when it matters.
+- **Limits:** all payments together. The regulation spreads the base over the payments by value, which gives the same total as long as each payment is at least its share of the base. The company also loses its deduction for the excess.
+
+```lean
+theorem golden_correct (p q b r : Int) :
+    (q < b * 3 → parachute.run [p, q, b, r, 0] = 0 ∧ golden.run [p, q, b, r, 0] = 0) ∧
+    (b * 3 ≤ q → parachute.run [p, q, b, r, 0] = max 0 (p - max b r) ∧ Nearest (golden.run [p, q, b, r, 0]) (max 0 (p - max b r) * 20000) 100000) ∧
+    parachute.run [p, q, b, r, 1] = 0 ∧ golden.run [p, q, b, r, 1] = 0
+```
+
+### The regulation's parachute examples come out to the dollar
+
+- **Law:** 26 CFR 1.280G-1, Q&A 30 (examples 1 and 2), Q&A 38 (example) and Q&A 39 (examples 1 and 2).
+- **Says:** with a base of $100,000, payments of $400,000 are parachute payments (excess $300,000) and $290,000 are not. Payments of $200,000 now and $400,000 later, worth $500,000 on the day of the change, have an excess of $160,000 + $340,000. A $600,000 payment with $300,000 of proven reasonable pay has an excess of $300,000; with $600,000 of it, none.
+- **Why:** official worked examples, including the order in which base amount and reasonable pay are used.
+
+```lean
+theorem parachute_examples : parachute.run [40000000, 40000000, 10000000, 0, 0] = 30000000 ∧ parachute.run [29000000, 29000000, 10000000, 0, 0] = 0 ∧ parachute.run [60000000, 50000000, 10000000, 0, 0] = 16000000 + 34000000 ∧
+    parachute.run [60000000, 60000000, 10000000, 30000000, 0] = 50000000 - 20000000 ∧ parachute.run [60000000, 60000000, 10000000, 60000000, 0] = 0
+```
+
+### Counterexample: one more cent of severance can cost $40,000
+
+- **Law:** IRC 280G(b)(2)(A)(ii), 4999(a).
+- **Says:** with a base of $100,000, a payment of $299,999.99 bears no tax and a payment of $300,000 bears $40,000. In general, for any payment from three times to three and a half times the base, the executive keeps no more after this tax than three times the base.
+- **Why:** "a higher payment leaves the executive better off" is false in that range, before income tax is even counted. This is why contracts cut payments back to just under three times the base.
+
+```lean
+theorem golden_cliff : golden.run [29999999, 29999999, 10000000, 0, 0] = 0 ∧ golden.run [30000000, 30000000, 10000000, 0, 0] = 4000000 ∧
+    ∀ p b : Int, 0 ≤ b → b * 3 ≤ p → 2 * p ≤ 7 * b → p - golden.run [p, p, b, 0, 0] ≤ 3 * b
+```
+
+### Self-dealing and excess benefits: the insider's tax has no limit, the manager's stops at $20,000
+
+- **Law:** IRC 4941(a), (b), (c)(2); 4958(a), (b), (d)(2).
+- **Says:** the self-dealer pays the nearest cent to amount x (10% x started years, plus 200% if uncorrected); the person who got an excess benefit 25%, plus 200% if uncorrected. A foundation manager pays 5% per started year, at most $20,000, and for refusing to correct 50%, again at most $20,000, so at most $40,000 for one act. A public charity's manager pays 10%, at most $20,000.
+- **Why:** the two sets of rules look alike but differ in the first rate, in whether time counts and in who is taxed for refusing.
+- **Limits:** knowledge and reasonable cause are for the caller; all managers together share one limit.
+
+```lean
+theorem dealing_correct (x n : Int) :
+    Nearest (selfDeal.run [x, n, 1]) (x * (n * 10000 + 200000)) 100000 ∧ Nearest (selfDeal.run [x, n, 0]) (x * (n * 10000)) 100000 ∧
+    Nearest (excessBenefit.run [x, 0]) (x * 25000) 100000 ∧ Nearest (excessBenefit.run [x, 1]) (x * 225000) 100000 ∧
+    (∃ a b, Nearest a (x * (n * 5000)) 100000 ∧ Nearest b (x * 50000) 100000 ∧ selfDealManager.run [x, n, 0] = min a 2000000 ∧ selfDealManager.run [x, n, 1] = min a 2000000 + min b 2000000 ∧ selfDealManager.run [x, n, 1] ≤ 4000000) ∧
+    (∃ a, Nearest a (x * 10000) 100000 ∧ excessBenefitManager.run [x] = min a 2000000)
+```
+
+### Pay over $1 million costs a charity what it costs a public company
+
+- **Law:** IRC 4960(a): "the rate of tax under section 11" on pay "in excess of $1,000,000" plus any excess parachute payment. Compare 162(m), which denies public companies the deduction.
+- **Says:** the tax is the nearest cent to 21% of pay above $1,000,000 plus the parachute part; it is zero at exactly $1,000,000 without a parachute; and it equals the corporate income tax on an additional income of the same amount.
+- **Why:** section 4960 names no rate of its own. If Congress changes section 11, this tax changes with it, and so does the code, because both use the same constant.
+- **Limits:** one covered employee and one year; pay counts when it is no longer at risk of forfeiture. Pay for medical services is left out.
+
+```lean
+theorem execPay_correct (p e : Int) (he : 0 ≤ e) :
+    Nearest (execPay.run [p, e]) ((max 0 (p - 100000000) + e) * 21000) 100000 ∧ execPay.run [100000000, 0] = 0 ∧ execPay.run [p, e] = corporate.run [max 0 (p - 100000000) + e]
+```
+
+### University endowment tax: the rate follows the endowment per student and applies to all income
+
+- **Law:** IRC 4968(b)(1) to (3), (c)(1), (d).
+- **Says:** the tax is the nearest cent to investment income times 0, 1.4, 4 or 8%, where the rate depends on whether the endowment is at least $500,000, above $750,000 or above $2,000,000 for each student; below 3,000 tuition-paying students it is zero. With the same endowment and students the tax never falls as income grows.
+- **Why:** the limits are compared without dividing, so there is no rounding of the endowment per student that could move a school across a line.
+- **Limits:** private institutions with more than half of their tuition-paying students in the United States; assets of related organizations must be included.
+
+```lean
+theorem endowment_correct (x y a s t : Int) (h : x ≤ y) :
+    Nearest (endowment.run [x, a, s, t]) (x * endowmentRate a s t) 100000 ∧ endowment.run [x, a, s, t] ≤ endowment.run [y, a, s, t]
+```
+
+### Counterexample: one more cent of endowment, or one more student, can change the tax by millions
+
+- **Law:** IRC 4968(b), (c)(1).
+- **Says:** a university with 3,000 students and $100 million of investment income pays $1.4 million with an endowment of exactly $2.25 billion and $4 million with one cent more. With $6 billion it pays $4 million, with one cent more $8 million. With 2,999 tuition-paying students it pays nothing.
+- **Why:** "a slightly larger endowment means a slightly larger tax" is false: the higher rate applies to all of the income, not to a slice of it.
+
+```lean
+theorem endowment_cliffs : endowment.run [10000000000, 225000000000, 3000, 3000] = 140000000 ∧ endowment.run [10000000000, 225000000001, 3000, 3000] = 400000000 ∧ endowment.run [10000000000, 600000000000, 3000, 3000] = 400000000 ∧
+    endowment.run [10000000000, 600000000001, 3000, 3000] = 800000000 ∧ endowment.run [10000000000, 600000000001, 3000, 2999] = 0
+```
+
+### First-level excise taxes on charities: nine acts, one table
+
+- **Law:** IRC 4942(a), 4943(a)(1), 4944(a)(1), 4945(a)(1), 4911(a)(1), 4912(a), 4955(a)(1), 4966(a)(1), 4967(a)(1).
+- **Says:** the tax is the nearest cent to the amount times 30, 10, 10, 20, 25, 5, 10, 20 or 125% in the order of the table.
+- **Why:** the last rate is above 100%: a donor who gets a $1,000 dinner from a donor-advised fund owes $1,250.
+- **Limits:** the second-level taxes for acts that are not corrected (25% to 200%) and the taxes on managers are not covered here.
+
+```lean
+theorem exemptExcise_correct (x : Int) (n : Nat) (h : n < 9) :
+    Nearest (exemptExcise.rule.run [x, n]) (x * (exemptExcise.items[n]).value) 100000 ∧ exemptExcise.items.map Item.value = [30000, 10000, 10000, 20000, 25000, 5000, 10000, 20000, 125000] ∧ exemptExcise.rule.run [100000, 8] = 125000
+```
+
+### Structured settlements: 40% of the discount, or nothing with a court order
+
+- **Law:** IRC 5891(a), (b)(1), (c)(4).
+- **Says:** without an order the tax is the nearest cent to 40% of the payments bought less the price, and zero when the price is at least as high. With an order it is zero.
+- **Why:** buying $100,000 of future payments for $40,000 without approval costs $24,000, which takes 40% of the buyer's whole margin before any time value. That is the point of the tax.
+- **Limits:** the discount is measured on undiscounted payments, as the statute says, not on present value.
+
+```lean
+theorem factoring_correct (a p : Int) :
+    Nearest (factoring.run [a, p, 0]) (max 0 (a - p) * 40000) 100000 ∧ (a ≤ p → factoring.run [a, p, 0] = 0) ∧ factoring.run [a, p, 1] = 0 ∧ factoring.run [10000000, 4000000, 0] = 2400000
+```
+
+### COBRA and group health plan failures: $100 a day, a family limit for COBRA only, and a minimum once the IRS has called
+
+- **Law:** IRC 4980B(b)(1), (b)(3), (c)(1) to (c)(3); 4980D(b)(1), (b)(3), (c)(1), (c)(2).
+- **Says:** with no excused days the tax is $100 for each person and day; for COBRA $100 a day for one person and $200 a day for two or more from the same event. Excused days lower it, but never below zero, and if the IRS announced an examination first not below the smaller of the full amount and $2,500 ($15,000) for each person. It is never above the full amount.
+- **Why:** the per-person tax of 4980D has no family limit, so a plan defect that touches 50 people for 30 days costs $150,000, where one missed COBRA notice for a family costs $6,000.
+- **Limits:** the yearly limits for honest mistakes are in `failureCap`. The statute states the minimum for each person; for a COBRA family the $200 a day is shared equally here to apply it. Church plans and insured small employers have exceptions.
+
+```lean
+theorem healthFailure_correct (n d x k : Int) (hn : 0 ≤ n) (hd : 0 ≤ d) (hx : 0 ≤ x) :
+    planFailure.run [n, d, 0, k] = d * (n * 10000) ∧ cobra.run [1, d, 0, k] = d * 10000 ∧ (2 ≤ n → cobra.run [n, d, 0, k] = d * 20000) ∧
+    planFailure.run [n, d, x, 0] = max 0 (d - x) * (n * 10000) ∧ planFailure.run [n, d, x, k] ≤ d * (n * 10000) ∧ cobra.run [n, d, x, k] ≤ d * min (n * 10000) 20000 ∧
+    (d ≤ x → planFailure.run [n, d, x, 1] = min (n * 250000) (d * (n * 10000)) ∧ planFailure.run [n, d, x, 2] = min (n * 1500000) (d * (n * 10000))) ∧
+    planFailure.run [50, 30, 0, 0] = 15000000 ∧ cobra.run [4, 30, 0, 0] = 600000
+```
+
+### Honest mistakes: at most 10% of last year's health plan cost, and at most $500,000
+
+- **Law:** IRC 4980B(c)(4)(A)(i), 4980D(c)(3)(A)(i): the lesser of 10 percent of the amount paid or incurred during the preceding taxable year for group health plans, or $500,000.
+- **Says:** the result is the smallest of the taxes, the nearest cent to 10% of last year's cost, and $500,000. Both laws give the same result. It never falls when the taxes or last year's cost grow.
+- **Why:** for a small employer the 10% limit decides: with $60,000 of premiums last year, $150,000 of tax becomes $6,000.
+- **Limits:** reasonable cause and no willful neglect are for the caller; multiemployer plans and administrators have other limits.
+
+```lean
+theorem failureCap_correct (t t' c c' : Int) (h : t ≤ t') (h' : c ≤ c') :
+    (∃ s, Nearest s (c * 10000) 100000 ∧ failureCap.run [t, c, 0] = min t (min s 50000000)) ∧ failureCap.run [t, c, 1] = failureCap.run [t, c, 0] ∧ failureCap.run [t, c, 0] ≤ failureCap.run [t', c', 0] ∧
+    failureCap.run [15000000, 6000000, 1] = 600000
+```
+
+### Counterexample: the "minimum" tax is not always a minimum
+
+- **Law:** IRC 4980D(b)(3)(A) sets aside only paragraphs (1) and (2) of subsection (c); the yearly limit is in paragraph (3).
+- **Says:** one person, 100 days, all excused, found by the IRS: the minimum is $2,500. An employer that spent $10,000 on health plans last year still pays only $1,000, because the yearly limit applies after the minimum.
+- **Why:** reading "shall not be less than" as final would overcharge the smallest employers.
+
+```lean
+theorem healthFailure_minimum_capped : planFailure.run [1, 100, 100, 1] = 250000 ∧ failureCap.run [250000, 1000000, 1] = 100000
+```
+
+### Retirement plan payouts: 10% unless refused, 20% without a choice, nothing on a direct transfer
+
+- **Law:** IRC 3405(b)(1), (b)(2), (c)(1)(B), (c)(2).
+- **Says:** withholding is the nearest cent to 10% of a one-time payment, zero if the person chose none, the nearest cent to 20% of an eligible rollover distribution paid to the person, and zero if it goes straight to another plan.
+- **Why:** someone who takes $100,000 in hand to roll it over within 60 days receives $80,000 and must find the other $20,000 elsewhere, or the missing part is taxed. The direct transfer avoids that.
+- **Limits:** a person can ask for any higher rate on Form W-4R, and payments abroad cannot go below 10%. Regular pension payments use the wage tables.
+
+```lean
+theorem pension_correct (x : Int) :
+    Nearest (pension.run [x, 0]) (x * 10000) 100000 ∧ pension.run [x, 1] = 0 ∧ Nearest (pension.run [x, 2]) (x * 20000) 100000 ∧ pension.run [x, 3] = 0 ∧ 10000000 - pension.run [10000000, 2] = 8000000
+```
+
+### Railroad tier 1 is Social Security and Medicare under another name, to within a cent
+
+- **Law:** IRC 3201(a): "the sum of the rates of tax in effect under subsections (a) and (b) of section 3101"; 3221(a) the same for 3111; 26 CFR 31.3201-2 for the bases.
+- **Says:** for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.
+- **Why:** tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.
+- **Limits:** pay as defined by section 3231(e), which is not quite the same as FICA wages.
+
+```lean
+theorem railTier1_correct (w y : Int) (hw : 0 ≤ w) :
+    Nearest (rail1Employee.run [w, y]) ((below 18450000 (y + w) - below 18450000 y) * 6200 + w * 1450 + (above 20000000 (y + w) - above 20000000 y) * 900) 100000 ∧
+    Nearest (rail1Employer.run [w, y]) ((below 18450000 (y + w) - below 18450000 y) * 6200 + w * 1450) 100000 ∧
+    (let f := ssEmployee.run [w, y] + medicareEmployee.run [w] + additionalMedicare.run [w, y]; f - 1 ≤ rail1Employee.run [w, y] ∧ rail1Employee.run [w, y] ≤ f + 1) ∧
+    (let g := ssEmployer.run [w, y] + medicareEmployer.run [w]; g - 1 ≤ rail1Employer.run [w, y] ∧ rail1Employer.run [w, y] ≤ g + 1)
+```
+
+### Railroad tier 2: 4.9% and 13.1% on pay up to $137,100, a lower limit than for tier 1
+
+- **Law:** IRC 3201(b), 3211(b), 3221(b), 3241; the Treasury notice of 2026 rates (90 FR 53444); the 2026 base of $137,100 in the Social Security notice.
+- **Says:** the tax is the rate times the increase in "year-to-date pay below $137,100", to the nearest cent. In a full year it comes to $6,717.90 for the employee and $17,960.10 for the railroad, and pay above the limit adds nothing.
+- **Why:** two limits run side by side in a railroad payroll: tier 2 stops at $137,100 while tier 1 goes on to $184,500.
+- **Limits:** 2026 only, like the other payroll rules. For 2027 the published rates are the same and the limit is $142,800 (Social Security notice for 2027).
+
+```lean
+theorem railTier2_correct (w y : Int) (hw : 0 ≤ w) :
+    Nearest (rail2.run [w, y, 0]) ((below 13710000 (y + w) - below 13710000 y) * 4900) 100000 ∧ Nearest (rail2.run [w, y, 1]) ((below 13710000 (y + w) - below 13710000 y) * 13100) 100000 ∧
+    rail2.run [w, y, 2] = rail2.run [w, y, 1] ∧ (13710000 ≤ y → rail2.run [w, y, 1] = 0) ∧ rail2.run [20000000, 0, 0] = 671790 ∧ rail2.run [20000000, 0, 1] = 1796010
+```
+
+### Household workers: $2,999.99 costs nothing, $3,000 costs $459
+
+- **Law:** IRC 3121(a)(7)(B); IRS Pub. 15 (2026): "household workers you pay $3,000 or more in cash wages in 2026"; FUTA: "cash wages of $1,000 or more to household employees in any calendar quarter in 2025 or 2026."
+- **Says:** below $3,000 no wages are taxable; from $3,000 all of them are, from the first dollar. At $3,000 the Social Security and Medicare taxes of both sides are $459 together. FUTA applies exactly when the highest quarter of this year or last year reaches $1,000.
+- **Why:** a threshold like this is a cliff, not an exemption: the last cent of wages brings $459 of tax. A household that hires near the line should know before December.
+- **Limits:** pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.
+
+```lean
+theorem household_correct (x a b : Int) :
+    houseWages.run [x] = (if x < 300000 then 0 else x) ∧ (houseFuta.run [a, b] = 1 ↔ 100000 ≤ a ∨ 100000 ≤ b) ∧ houseWages.run [299999] = 0 ∧
+    (let w := houseWages.run [300000]; ssEmployee.run [w, 0] + medicareEmployee.run [w] + ssEmployer.run [w, 0] + medicareEmployer.run [w] = 45900)
+```
+
+### FUTA credit reduction: the extra tax is the reduction rate times the same first $7,000
+
+- **Law:** IRC 3302(c)(2)(A): the credits are reduced "by 5 percent of the tax imposed by section 3301" for each year a state's federal loan stays unpaid; IRS Schedule A (Form 940).
+- **Says:** `FutaTax` with a reduction r differs from `FutaTax` without one by the nearest cent to r times the wages below $7,000, give or take one cent of rounding, and never falls as r grows. One yearly step is 5% of 6%, or 0.3 percentage points, and five steps are California's 1.5% for 2026.
+- **Why:** this proves that the existing rule already charges the credit reduction as the form does, on the same wages and with no second limit, so no separate rule is needed.
+- **Limits:** the further additions of 3302(c)(2)(B) and (C) are part of the rate the Labor Department publishes.
+
+```lean
+theorem futa_creditReduction (w y r s : Int) (hw : 0 ≤ w) (hrs : r ≤ s) :
+    (∃ e, Nearest e ((below 700000 (y + w) - below 700000 y) * r) 100000 ∧ futa.run [w, y, 0] + e - 1 ≤ futa.run [w, y, r] ∧ futa.run [w, y, r] ≤ futa.run [w, y, 0] + e + 1) ∧
+    futa.run [w, y, r] ≤ futa.run [w, y, s] ∧ futaStep.value * futaRate.value = 300 * 100000 ∧ futaCalifornia.value = 5 * 300
+```
+
+### The IRS example for California comes out to the cent
+
+- **Law:** IRS Schedule A (Form 940) for 2026, example 1.
+- **Says:** three employees paid $20,000 each in a state with a 1.5% reduction: $315.00 of credit reduction on FUTA wages of $21,000. The FUTA tax rises from $42 to $147 for each employee.
+- **Why:** official worked example for the rate of 0.015.
+
+```lean
+theorem futa_california : 3 * (futa.run [2000000, 0, 1500] - futa.run [2000000, 0, 0]) = 31500 ∧ futa.run [2000000, 0, 0] = 4200 ∧ futa.run [2000000, 0, 1500] = 14700
+```
+
+### Small insurers: premiums leave the tax base up to $2,900,000, and all of them come back one cent later
+
+- **Law:** IRC 831(b)(1), (b)(2)(A)(i); Rev. Proc. 2025-32, sec. 4.37.
+- **Says:** with the election and premiums of at most $2,900,000 the tax is the corporate tax on investment income; in every other case it is the corporate tax on taxable income. A captive with $1.6 million of taxable income, $100,000 of it from investments, pays $21,000 at the limit and $336,000 one cent above.
+- **Why:** the limit is a cliff of up to 21% of the whole underwriting profit. The statute prints $2,200,000; the 2026 figure is indexed, so code that copies the statute shuts out companies that qualify.
+- **Limits:** diversification and the abuse rules for captives are for the caller. An underwriting loss is lost under the election.
+
+```lean
+theorem smallInsurer_correct (i j p : Int) :
+    (p ≤ 290000000 → smallInsurer.run [i, j, p, 1] = corporate.run [j]) ∧ (290000000 < p → smallInsurer.run [i, j, p, 1] = corporate.run [i]) ∧ smallInsurer.run [i, j, p, 0] = corporate.run [i] ∧
+    smallInsurer.run [160000000, 10000000, 290000000, 1] = 2100000 ∧ smallInsurer.run [160000000, 10000000, 290000001, 1] = 33600000
+```
+
+### Partnership audits: 37% of the net increase plus lost credits, never a refund
+
+- **Law:** IRC 6225(b)(1)(B): "the highest rate of tax in effect for the reviewed year under section 1 or 11"; 26 CFR 301.6225-1(b)(1), (h) examples 1, 3, 4, 5 and 14.
+- **Says:** the amount is the nearest cent to 37% of the net positive adjustments plus the change in credits, or zero if that is negative. 37% is the top rate of all four individual schedules and is higher than the corporate rate. The same formula at the 40% that the regulation assumes gives its results: $5 to $2, $355 with $2 of credits to $144, $125 to $50, $25 to $10, and $100 with $50 of extra credits to nothing.
+- **Why:** the partnership pays the top rate even if its partners were in the 12% bracket. That is why partnerships elect to push the adjustments out to the partners instead.
+- **Limits:** netting within groups, and lower rates for corporate or tax-exempt partners after a request for modification, are for the caller.
+
+```lean
+theorem imputed_correct (n c : Int) :
+    imputed.run [n, c] = imputedAt 37000 n c ∧ Nearest (imputed.run [n, c]) (max 0 (n * 37000 + c * 100000)) 100000 ∧ highestRate.value = partnerHigh.value ∧ corpRate.value < highestRate.value ∧
+    imputedAt 40000 500 0 = 200 ∧ imputedAt 40000 35500 200 = 14400 ∧ imputedAt 40000 12500 0 = 5000 ∧ imputedAt 40000 2500 0 = 1000 ∧ imputedAt 40000 10000 (-5000) = 0
+```
+
+### Fiscal-year deposit: the balance always ends at 38% of the deferred income
+
+- **Law:** IRC 7519(b): "the highest rate of tax in effect under section 1 ... plus 1 percentage point" times net base year income, less "the net required payment balance"; (c)(1) refund of any excess; (a)(2) nothing until the amount "exceeds $500".
+- **Says:** once the $500 test has been met in any year, the old balance plus this year's payment (or less this year's refund) is exactly the nearest cent to 38% of the deferred income. Before that, a payment of $500 or less is not due, and $500.01 is due in full.
+- **Why:** the payments of many years therefore never add up to more than the last year's amount. It is a deposit without interest, not a yearly tax; booking it as an expense is the usual mistake.
+- **Limits:** elections that end, and the 10% penalty for paying late, are not covered.
+
+```lean
+theorem electPay_correct (n b : Int) :
+    Nearest (b + electPay.run [n, b, 1]) (n * 38000) 100000 ∧ (∀ a, a = halfUp.run [n * 38000, 100000] → (0 ≤ a - b → a - b ≤ 50000 → electPay.run [n, b, 0] = 0) ∧ (50000 < a - b → electPay.run [n, b, 0] = a - b))
+```
+
+### Income deferred by a fiscal year: months over twelve, plus owner pay that was held back
+
+- **Law:** IRC 7519(d)(1); 26 CFR 1.7519-1T(a)(4) examples 1 to 3 and (b)(5) examples 1 and 2.
+- **Says:** the result is the nearest cent to income x months / 12 plus the excess of owner payments x months / 12 over those paid in the deferral months. $200,000 with three months gives $50,000; $140,000 with $60,000 of owner pay, $15,000 of it in the three months, gives $35,000. Required amounts of $400, $800 and $1,200 in three years lead to payments of nothing, $800 and $400.
+- **Why:** the second part stops a company from paying its owner only after December 31. Owner pay spread evenly over the year adds nothing, as the second example shows.
+- **Limits:** the base year is taken as twelve months.
+
+```lean
+theorem baseIncome_correct (n m a d : Int) :
+    Nearest (baseIncome.run [n, m, a, d]) (n * m + max 0 (a * m - d * 12)) 12 ∧ baseIncome.run [20000000, 3, 0, 0] = 5000000 ∧ baseIncome.run [14000000, 3, 6000000, 1500000] = 3500000 ∧
+    halfUp.run [105263 * 38000, 100000] = 40000 ∧ electPay.run [105263, 0, 0] = 0 ∧ electPay.run [210526, 0, 0] = 80000 ∧ electPay.run [315789, 80000, 1] = 40000
+```
+
+### Branch profits: the regulation's four examples
+
+- **Law:** IRC 884(b); 26 CFR 1.884-1(b)(4), examples.
+- **Says:** earnings of 100 with equity up by 100 give 0, with equity up by 40 give 60; no earnings and equity down by 40 give 40; earnings of 125 and equity down by 50 with only 40 of earlier profit give 165.
+- **Why:** official worked examples for growth, partial growth, withdrawal and the limit on withdrawals.
+
+```lean
+theorem branch_examples : branchAmount.run [100, 1000, 1100, 0] = 0 ∧ branchAmount.run [100, 1000, 1040, 0] = 60 ∧ branchAmount.run [0, 1100, 1060, 100] = 40 ∧ branchAmount.run [125, 1040, 990, 40] = 165
+```
+
+### Branch profits tax: 30% of what leaves the branch, and leaving profit in only postpones it
+
+- **Law:** IRC 884(a) "30 percent of the dividend equivalent amount"; (b)(1), (b)(2); (e) treaties.
+- **Says:** the tax is the nearest cent to the amount times the smaller of 30% and the treaty rate; the amount is never negative. If a branch earns E and leaves g of it in the business (0 up to E), and takes g out in a later year without earnings, the two amounts add up to E exactly.
+- **Why:** the tax stands in for the 30% on dividends that a subsidiary would pay. Together with the 21% corporate tax it takes 44.7% of profit that is taken out at once.
+- **Limits:** net equity and earnings and profits are for the caller, as is the treaty test for qualified residents.
+
+```lean
+theorem branch_correct (e s t a r g : Int) (hg : 0 ≤ g) (hge : g ≤ e) :
+    Nearest (branch.run [e, s, t, a, r]) (branchAmount.run [e, s, t, a] * min r 30000) 100000 ∧ 0 ≤ branchAmount.run [e, s, t, a] ∧
+    branchAmount.run [e, s, s + g, 0] + branchAmount.run [0, s + g, s, e - branchAmount.run [e, s, s + g, 0]] = e ∧ 21000 + (100000 - 21000) * 30000 / 100000 = (44700 : Int)
+```
+
+### REITs and mutual funds: 4% of the shortfall, measured against different shares
+
+- **Law:** IRC 4981(a), (b)(1): 85 percent of ordinary income and 95 percent of capital gain; 4982(a), (b)(1): 98 percent and 98.2 percent; both add last year's shortfall.
+- **Says:** the tax is the nearest cent to 4% of (the share of ordinary income + the share of gains + last year's shortfall - distributions), or zero if enough was distributed. Whenever a REIT and a fund have the same figures, the fund's tax is at least the REIT's.
+- **Why:** a REIT must pay out 90% to keep its status but only 85% to avoid this tax, and a fund 98%. Using one set of shares for both is wrong by up to 13 points of income.
+- **Limits:** which dividends count as distributed (some paid in January do) is for the caller.
+
+```lean
+theorem payout_correct (o g p d : Int) (ho : 0 ≤ o) (hg : 0 ≤ g) :
+    Nearest (reit.run [o, g, p, d]) (payoutShort 85000 95000 o g p d * 4000) 10000000000 ∧ Nearest (fund.run [o, g, p, d]) (payoutShort 98000 98200 o g p d * 4000) 10000000000 ∧ reit.run [o, g, p, d] ≤ fund.run [o, g, p, d]
+```
+
+### Merchandise processing fee: 0.3464% of value, held between a minimum and a maximum
+
+- **Law:** 19 CFR 24.23(b)(1)(i)(A) "an ad valorem fee of 0.3464 percent"; (B) minimum and maximum; (ii) the surcharge "in addition to any ad valorem fee"; CBP Dec. 25-10 and 26-14.
+- **Says:** the fee is the nearest cent to 0.3464% of the value, raised to the minimum or cut to the maximum of the fiscal year, with the paper surcharge added afterwards. It never falls when the value grows and never leaves the limits (plus surcharge).
+- **Why:** in fiscal year 2026 the minimum applies to every formal entry worth up to $9,695.43 and the maximum from $188,075.93, so for most small shipments the percentage does not matter at all.
+- **Limits:** exemptions under trade agreements, monthly pipeline entries and express carriers are not covered. The rate is held as $0.3464 per $100 because 0.3464% is not a whole number per 100,000.
+
+```lean
+theorem mpf_correct (x y fy : Int) (h : x ≤ y) :
+    (∃ t, Nearest t (x * 346400) 100000000 ∧ mpf.run [x, fy, 0] = min (mpfLimits fy).2.1 (max (mpfLimits fy).1 t)) ∧ mpf.run [x, fy, 1] = mpf.run [x, fy, 0] + (mpfLimits fy).2.2 ∧
+    mpf.run [x, fy, 0] ≤ mpf.run [y, fy, 0] ∧ (mpfLimits fy).1 ≤ mpf.run [x, fy, 0] ∧ mpf.run [x, fy, 0] ≤ (mpfLimits fy).2.1
+```
+
+### Where the customs minimum ends and the maximum begins
+
+- **Law:** as above, fiscal year 2026.
+- **Says:** a value of $9,695.43 pays the minimum of $33.58 and $9,695.44 one cent more; $188,075.92 pays $651.49 and $188,075.93 the maximum of $651.50. The six informal fees are $2.69, $8.06, $12.09 and $2.77, $8.30, $12.45.
+- **Why:** the break points are not printed anywhere; they tell an importer when splitting or combining shipments changes the fee.
+
+```lean
+theorem customs_edges : mpf.run [969543, 0, 0] = 3358 ∧ mpf.run [969544, 0, 0] = 3359 ∧ mpf.run [18807592, 0, 0] = 65149 ∧ mpf.run [18807593, 0, 0] = 65150 ∧
+    ([0, 1].map fun y => [0, 1, 2].map fun k => informal.run [y, k]) = [[269, 806, 1209], [277, 830, 1245]]
+```
+
+### Finding: the 2027 customs notice misprints its own inflation factor
+
+- **Law:** 19 CFR 24.22(k) and part 24, appendix B: base amounts $25, $485, $3, $2, $6 and $9; CBP Dec. 26-14, which prints the factor once as 38.222 percent and twice as 38.322 percent.
+- **Says:** all six published fees for fiscal year 2027 are the base amounts raised by 38.322% to the nearest cent. With 38.222% the maximum would be $670.38 and not the published $670.86.
+- **Why:** the fees are what an importer pays, so they had to be checked against something. The check also shows which of the two printed factors is right. For fiscal year 2026 (34.331%) five of the six agree; the maximum of $651.50 is one cent below the product, which fits a factor that was rounded for printing.
+
+```lean
+theorem customs_factor :
+    [2500, 48500, 300, 200, 600, 900].map (fun b => halfUp.run [b * 138322, 100000]) = [mpfLeast27, mpfMost27, mpfManual27, informalAuto27, informalManual27, informalCbp27].map (·.value) ∧ halfUp.run [48500 * 138222, 100000] = 67038 ∧
+    [2500, 300, 200, 600, 900].map (fun b => halfUp.run [b * 134331, 100000]) = [mpfLeast26, mpfManual26, informalAuto26, informalManual26, informalCbp26].map (·.value) ∧ halfUp.run [48500 * 134331, 100000] = mpfMost26.value + 1
+```
+
+### Small employer health credit: two reductions measured on the full credit, added, then rounded once
+
+- **Law:** IRC 45R(b), (c)(1), (c)(2), (d)(1); Rev. Proc. 2025-32: the dollar amount for 2026 is $34,100.
+- **Says:** with up to 25 employees and average wages up to twice $34,100, the credit is the nearest cent to 50% (35% if tax-exempt) of premiums x (1 - (employees above 10)/15 - (wages above $34,100)/$34,100), never below zero. With up to 10 employees and wages up to $34,000 it is the full 50%. Outside the limits it is zero.
+- **Why:** applying the second reduction to what the first one left is a natural mistake and gives too much.
+- **Limits:** for tax-exempt employers the credit cannot exceed payroll taxes, and for all it cannot exceed the employer's own premiums after state help; both are for the caller. Two years only, through a SHOP marketplace.
+
+```lean
+theorem healthCredit_correct (p q f w x : Int) (hf : f ≤ 25) (hw : w * 10 ≤ 682) :
+    Nearest (healthCredit.run [p, q, f, w, x]) (healthCreditScaled (min p q) (if x = 1 then 35000 else 50000) 341 f (w * 10)) (100000 * (15 * 341)) ∧
+    (f ≤ 10 → w ≤ 34 → Nearest (healthCredit.run [p, q, f, w, 0]) (min p q * 50000) 100000) ∧ (∀ f' w', 25 < f' ∨ 682 < w' * 10 → healthCredit.run [p, q, f', w', x] = 0)
+```
+
+### The regulation's credit examples, and a company inside both limits that gets nothing
+
+- **Law:** 26 CFR 1.45R-3, the two examples on the phase-out (with the older wage amount of $25,000) and the example for a tax-exempt employer; IRC 45R(c).
+- **Says:** with $25,000 as the wage amount the formula gives $36,000 on $72,000 of premiums (9 employees, wages of $23,000) and $32,000 on $96,000 (12 employees, wages of $30,000). The 2026 rule itself gives the $28,000 of the third example ($80,000, 10 employees, $21,000, tax-exempt). In 2026, 18 employees with average wages of $51,000 are inside both limits (25 and $68,200), but the two reductions add up to more than the whole credit.
+- **Why:** "at most 25 employees and at most twice the wage amount means some credit" is false. The two limits are necessary, not sufficient.
+
+```lean
+theorem healthCredit_examples : halfUp.run [healthCreditScaled 7200000 50000 250 9 230, 100000 * (15 * 250)] = 3600000 ∧ halfUp.run [healthCreditScaled 9600000 50000 250 12 300, 100000 * (15 * 250)] = 3200000 ∧ healthCredit.run [8000000, 8000000, 10, 21, 1] = 2800000 ∧
+    healthCredit.run [9600000, 9600000, 18, 51, 0] = 0 ∧ 0 < healthCredit.run [9600000, 9600000, 17, 51, 0]
+```
+
+### Credit for starting a retirement plan: all of the cost up to 50 employees, half up to 100, within a band
+
+- **Law:** IRC 45E(a), (b)(1), (e)(4).
+- **Says:** the credit is the smaller of the cost share (100%, 50% or nothing, to the nearest cent) and a limit that is $250 for each eligible lower-paid employee, but at least $500 and at most $5,000. The limit is $500 up to two such employees and $5,000 from twenty.
+- **Why:** the band has a floor and a ceiling for the limit, not for the credit: costs of $300 give $300, not $500.
+- **Limits:** first credit year and the two after it. An owner alone, without other employees, does not qualify.
+
+```lean
+theorem startupCredit_correct (c e n : Int) :
+    (∃ s, Nearest s (c * (if e ≤ 50 then 100000 else if e ≤ 100 then 50000 else 0)) 100000 ∧ startupCredit.run [c, e, n] = min s (max 50000 (min (n * 25000) 500000))) ∧
+    (n ≤ 2 → max 50000 (min (n * 25000) 500000) = 50000) ∧ (20 ≤ n → max 50000 (min (n * 25000) 500000) = 500000) ∧ startupCredit.run [30000, 5, 1] = 30000 ∧ startupCredit.run [1000000, 51, 30] = 500000 ∧ startupCredit.run [600000, 51, 30] = 300000
+```
+
+### Credit for plan contributions: the yearly share, cut by 2% for each employee above 50, and exact
+
+- **Law:** IRC 45E(f)(1), (f)(2)(A), (f)(2)(B), (f)(3).
+- **Says:** for one employee the credit is the nearest cent to the contribution (at most $1,000) x the share of the year (100, 100, 75, 50, 25%, then nothing) x (100% less 2% for each employee above 50). The product of the two percentages is a whole number per 100,000, so no second rounding is hidden in it. At 100 employees and from the sixth year the credit is zero.
+- **Why:** the year the plan starts and the year after both count at 100%, which is easy to read as one year only.
+- **Limits:** employees paid above an indexed limit do not count, and defined benefit plans have no such credit.
+
+```lean
+theorem contribCredit_correct (x y e : Int) :
+    Nearest (contribCredit.run [x, y, e]) (min x 100000 * (contribShare y * max 0 (100000 - max 0 (e - 50) * 2000))) (100000 * 100000) ∧
+    (∃ k, contribShare y * max 0 (100000 - max 0 (e - 50) * 2000) = 100000 * k) ∧ (100 ≤ e ∨ 6 ≤ y → contribCredit.run [x, y, e] = 0)
+```
+
+### Paid leave credit: 12.5% at half pay, 25% at full pay, a straight line between
+
+- **Law:** IRC 45S(a)(2): "12.5 percent increased (but not above 25 percent) by 0.25 percentage points for each percentage point by which the rate of payment ... exceeds 50 percent"; (c)(1)(B) at least 50 percent.
+- **Says:** from 50% to 100% of normal wages the credit rate is a quarter of the pay rate, so the credit is the nearest cent to wages x pay percent / 400; above 100% it stays at 25%; below 50% there is none.
+- **Why:** "a quarter of the pay rate" is not in the statute but follows from its three numbers, and it shows a cliff: a policy that pays 49% earns nothing.
+- **Limits:** pay percent in whole points. Leave required by state law, highly paid employees and more than 12 weeks are for the caller.
+
+```lean
+theorem leaveCredit_correct (w p : Int) :
+    (50 ≤ p → p ≤ 100 → Nearest (leaveCredit.run [w, p]) (w * p) 400) ∧ (100 ≤ p → Nearest (leaveCredit.run [w, p]) (w * 25000) 100000) ∧ (p < 50 → leaveCredit.run [w, p] = 0)
+```
+
+### Child care and military pay credits: a percentage up to a limit
+
+- **Law:** IRC 45F(a), (b)(1); 45P(a), (b)(1).
+- **Says:** the child care credit is the nearest cent to 40% (small business 50%) of care costs plus 10% of referral costs, at most $500,000 ($600,000). The limit is reached at $1,250,000 of care costs, or $1,200,000 for a small business. The military pay credit is the nearest cent to 20% of at most $20,000 for each employee, so at most $4,000.
+- **Why:** a small business reaches its higher limit at a lower cost, because its rate is higher too.
+- **Limits:** child care limits for 2026; they are indexed later. Costs used for the credit reduce the deduction or the basis.
+
+```lean
+theorem careDuty_correct (c r x : Int) :
+    (∃ t, Nearest t (c * 40000 + r * 10000) 100000 ∧ careCredit.run [c, r, 0] = min t 50000000) ∧ (∃ t, Nearest t (c * 50000 + r * 10000) 100000 ∧ careCredit.run [c, r, 1] = min t 60000000) ∧
+    careCredit.run [124999900, 0, 0] < 50000000 ∧ careCredit.run [125000000, 0, 0] = 50000000 ∧ careCredit.run [120000000, 0, 1] = 60000000 ∧ Nearest (dutyCredit.run [x]) (min x 2000000 * 20000) 100000 ∧ dutyCredit.run [x] ≤ 400000
+```
+
+### Research credit: at most 10% of expenses, because the base is never less than half
+
+- **Law:** IRC 41(a)(1) "20 percent of the excess"; (c)(1), (c)(2) "In no event shall the base amount be less than 50 percent of the qualified research expenses for the credit year."
+- **Says:** the regular credit is the nearest cent to 20% of expenses above the larger of (fixed percentage x average receipts) and half of the expenses. It is never negative and never above 10% of expenses (plus half a cent). The simplified credit is the nearest cent to 14% of expenses above half of the three-year average, which is a sixth of the three years' sum; or to 6% of expenses if one of the three years had none.
+- **Why:** advertised as "20 percent", the credit is really 10% or less.
+- **Limits:** before the choice between a smaller deduction and a credit reduced by 21% (280C(c)). Basic research payments and energy consortia are not covered.
+
+```lean
+theorem research_correct (q f r a b c : Int) (hq : 0 ≤ q) :
+    Nearest (research.run [q, f, r]) (max 0 (q * 100000 - max (r * f) (q * 50000)) * 20000) 10000000000 ∧ 0 ≤ research.run [q, f, r] ∧ 10 * research.run [q, f, r] ≤ q + 5 ∧
+    (0 < a → 0 < b → 0 < c → Nearest (researchSimple.run [q, a, b, c]) (max 0 (q * 6 - (a + b + c)) * 14000) 600000) ∧ (min a (min b c) ≤ 0 → Nearest (researchSimple.run [q, a, b, c]) (q * 6000) 100000)
+```
+
+### Counterexample: having done a little research before more than doubles the simplified credit
+
+- **Law:** IRC 41(c)(4)(A), (B): 6 percent applies if there were no expenses "in any one of the 3 taxable years preceding".
+- **Says:** with $100,000 of research expenses this year, a company with none in the last three years gets $6,000. One with a single dollar in each of them gets $13,999.93.
+- **Why:** "more past spending means a smaller credit" is false at zero. A start-up that missed the paperwork for small early expenses loses more than half of the credit.
+
+```lean
+theorem research_newcomer : researchSimple.run [10000000, 0, 0, 0] = 600000 ∧ researchSimple.run [10000000, 100, 100, 100] = 1399993
+```
+
+### Gifts of business owners: only what is above half a percent of income counts
+
+- **Law:** IRC 170(b)(1)(I): "only to the extent that the aggregate of such contributions exceeds 0.5 percent of the taxpayer's contribution base"; (H): the base is adjusted gross income without loss carrybacks.
+- **Says:** the deduction is the nearest cent to gifts less 0.5% of income, zero if gifts are at or below that, never more than the gifts, and it rises dollar for dollar above the floor. An owner with $200,000 of income who gives $5,000 deducts $4,000.
+- **Why:** from 2026 an S corporation or partnership that passes a small gift through to its owners usually passes through nothing deductible.
+- **Limits:** itemizers only. The percentage limits come first, and the order in which kinds of gifts use up the floor matters for what is carried forward.
+
+```lean
+theorem giftAfterFloor_correct (g a k : Int) (ha : 0 ≤ a) (hg : 0 ≤ g) :
+    Nearest (giftAfterFloor.run [g, a]) (max 0 (g * 100000 - a * 500)) 100000 ∧ (g * 200 ≤ a → giftAfterFloor.run [g, a] = 0) ∧ giftAfterFloor.run [g, a] ≤ g ∧ (0 ≤ k → a ≤ g * 200 → giftAfterFloor.run [g + k, a] = giftAfterFloor.run [g, a] + k) ∧
+    giftAfterFloor.run [500000, 20000000] = 400000
+```
+
+### What each percentage in this file comes to on $1,000
+
+- **Law:** IRC 6662(a) "20 percent", (h), (i), (j) "40 percent", (l) "50 percent", 6663(a) "75 percent"; 4972, 4979, 4971(a)(1) and (3) "10 percent", 4971(a)(2) "5 percent", 4971(b) "100 percent", 4980 "20 percent" and "50 percent"; 4942 "30 percent", 4943, 4944, 4955 "10 percent", 4945, 4966 "20 percent", 4911 "25 percent", 4912 "5 percent", 4967 "125 percent"; 6676 "20 percent", 4940 "1.39 percent", 4985 with 1(h)(1)(D) "20 percent", 5000 "25 percent", 887 "4 percent", 4671(b)(2) "10 percent", 5000C "2 percent".
+- **Says:** on $1,000 the six accuracy and fraud penalties are $200, $400, $400, $400, $500 and $750. The eight retirement plan taxes are $100, $100, $100, $50, $100, $1,000, $200 and $500. The nine taxes on charities are $300, $100, $100, $200, $250, $50, $100, $200 and $1,250. The seven single-rate taxes, in the order listed above, are $200, $13.90, $200, $250, $40, $100 and $20.
+- **Why:** the family theorems hold for any rate, so they would still pass with a wrong one. These amounts were worked out from the statute's words and not from the constants, so a wrong rate, or two table lines in the wrong order, fails here.
+
+```lean
+theorem special_rates :
+    [0, 1, 2, 3, 4, 5].map (fun k => accuracy.rule.run [100000, k]) = [20000, 40000, 40000, 40000, 50000, 75000] ∧
+    [0, 1, 2, 3, 4, 5, 6, 7].map (fun k => planExcise.rule.run [100000, k]) = [10000, 10000, 10000, 5000, 10000, 100000, 20000, 50000] ∧
+    [0, 1, 2, 3, 4, 5, 6, 7, 8].map (fun k => exemptExcise.rule.run [100000, k]) = [30000, 10000, 10000, 20000, 25000, 5000, 10000, 20000, 125000] ∧
+    [excessRefund, foundation, insider, nonconform, shipping, importedSubstance, procurement].map (fun f => f.rule.run [100000]) = [20000, 1390, 20000, 25000, 4000, 10000, 2000]
+```
+
+Supporting lemmas: `nearCent`, `parachute_eval`, `golden_eval`, `endowment_eval`, `cobra_eval`, `planFailure_eval`, `electPay_eval`, `branchAmount_eval`, `payout_nearest`, `healthCredit_eval`.
 
 
 ## Federal income tax withholding, 2026
@@ -2827,6 +3434,491 @@ theorem florida_official_examples :
 Supporting lemmas: `interest_eval`, `nonHomestead_eval`, `discountRate_eval`, `planTotal_eval`.
 
 
+## Florida taxes that only one industry pays
+
+Source: [`proofs/TaxKernel/Florida/Industry.lean`](TaxKernel/Florida/Industry.lean)
+
+Law: ch. 206 part IV and s. 376.75 (pollutants), ch. 211 (oil, gas, sulfur, solid minerals), ss. 373.41492 and 373.4592 (Lake Belt mining, Everglades farm land), s. 601.15 (citrus),
+ss. 624.509, 624.515, 175.101 and 185.08 (insurers), ss. 440.49 and 440.51 (workers' compensation funds), ch. 210 (cigarettes and tobacco), ss. 563.05, 564.06, 565.12 and 561.50 (beer, wine,
+liquor), ss. 551.106 and 849.086 (slot machines and cardrooms), ss. 212.06, 212.0597, 212.0601 and 681.117 (asphalt, shared aircraft, vehicle dealers), s. 202.28 (communications dealers),
+s. 376.303 (storage tanks) and s. 166.271, Florida Statutes (city parking surcharge).
+
+What an agency or a court has to decide first is an input: the balance of a trust fund, which credit was approved, how a product is classified. The tobacco and alcohol taxes here are owed on top of
+the federal ones in `Federal/Alcohol.lean`. Where the law does not say how to round, the exact amount is rounded once, to the nearest cent, halves up.
+
+### Pollutants: the parts add up to 87 cents a barrel of petroleum and $5.059 a gallon of dry-cleaning fluid
+
+- **Law:** s. 206.9935(1)(b), (2)(b)2., (3)(b)1.c.; s. 206.9941(1), (5): solvents, motor oil and lubricants "are exempt from the taxes imposed by s. 206.9935(1) and (3)"; s. 376.75(1); Form DR-904, Schedules A to E.
+- **Says:** the rates of the six product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, and the tax is the nearest cent to quantity times that rate.
+- **Why:** which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.
+- **Limits:** the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds.
+
+```lean
+theorem pollutants_correct (q : Int) :
+    pollutants.items.map Item.value = [870000, 70000, 40000, 59000, 25000, 5059000] ∧
+    Nearest (pollutants.rule.run [q, 0]) (q * 870000) 1000000 ∧ Nearest (pollutants.rule.run [q, 1]) (q * 70000) 1000000 ∧ Nearest (pollutants.rule.run [q, 2]) (q * 40000) 1000000 ∧
+    Nearest (pollutants.rule.run [q, 3]) (q * 59000) 1000000 ∧ Nearest (pollutants.rule.run [q, 4]) (q * 25000) 1000000 ∧ Nearest (pollutants.rule.run [q, 5]) (q * 5059000) 1000000
+```
+
+### Dry-cleaning fluid: exactly five cents for each hundredth of a gallon, and the return's two columns agree with one calculation to a cent
+
+- **Law:** s. 376.75(1): "a tax of $5 per gallon"; Form DR-904: "Perchloroethylene sold to or imported into Florida by a dry-cleaning business is taxed at 5.9¢ per gallon for water quality tax as a solvent" and $5.00.
+- **Says:** the $5 tax is never rounded; adding it to the separately rounded 5.9 cent tax gives exactly the amount for both taxes together.
+- **Why:** the return keeps the two taxes in separate columns; this shows that nothing is lost between the columns and the total.
+
+```lean
+theorem perchloroethylene_correct (q : Int) :
+    perchloroethylene.run [q] = 5 * q ∧ perchloroethylene.run [q] + waterQuality.run [q, 0, 0] = pollutants.rule.run [q, 5]
+```
+
+### Water quality tax: three levels, and the higher one is exactly two and a half times the lower, except for ammonia
+
+- **Law:** s. 206.9935(2)(b): the rates of "subparagraph 1." and "subparagraph 2.", and "the levy of the tax shall be discontinued" above $12 million.
+- **Says:** at the higher level the rates are 5.9 and 2.5 cents a gallon, 5 and 2 cents a barrel; at the lower level 2.36, 1, 2 and 2 cents; when discontinued the tax is zero. For the first three products 2 × higher = 5 × lower; ammonia pays the same at both levels.
+- **Why:** the constant ratio is a check on six numbers copied from the statute, and the exception for ammonia looks like a misprint until one sees it in both subparagraphs.
+
+```lean
+theorem waterQuality_levels (q : Int) :
+    (highFirst :: highRest).map Item.value = [59000, 25000, 50000, 20000] ∧ (lowFirst :: lowRest).map Item.value = [23600, 10000, 20000, 20000] ∧
+    Nearest (waterQuality.run [q, 0, 1]) (q * 23600) 1000000 ∧ Nearest (waterQuality.run [q, 1, 1]) (q * 10000) 1000000 ∧ Nearest (waterQuality.run [q, 2, 0]) (q * 50000) 1000000 ∧
+    Nearest (waterQuality.run [q, 2, 1]) (q * 20000) 1000000 ∧ waterQuality.run [q, 3, 0] = waterQuality.run [q, 3, 1] ∧ (∀ p, waterQuality.run [q, p, 2] = 0) ∧
+    (∀ i : Fin 3, 2 * ((highFirst :: highRest)[i.val]'(Nat.lt_trans i.isLt (by decide))).value = 5 * ((lowFirst :: lowRest)[i.val]'(Nat.lt_trans i.isLt (by decide))).value)
+```
+
+### Inland protection tax: 80, 60, 30 cents or nothing, with the edges where the statute puts them
+
+- **Law:** s. 206.9935(3)(b)1.: "Thirty cents if the unobligated balance of the fund is between $100 million and $150 million", "Sixty cents if the unobligated balance of the fund is above $50 million, but below $100 million", "Eighty cents if the unobligated balance of the fund is $50 million or less"; 3.: above $150 million "the tax shall be discontinued until such time as the unobligated balance of the fund reaches $100 million".
+- **Says:** the tax is the nearest cent to barrels times the statutory rate for the balance; at $50,000,000.00 it is still 80 cents and one cent above it 60; at exactly $100,000,000 it is 30 cents, even after a pause.
+- **Why:** after a pause the tax stays off between $100 and $150 million although the same balance on the way up is taxed at 30 cents, so the balance alone does not determine the tax. That is why the pause is an input.
+- **Limits:** subparagraph 2. (a new rate lasts at least 6 months) is not modelled; the state announces the level.
+
+```lean
+theorem inland_correct (q b s : Int) :
+    Nearest (inland.run [q, b, s]) (q * inlandRate b s) 1000000 ∧
+    inland.run [100, 5000000000, 0] = 80 ∧ inland.run [100, 5000000001, 0] = 60 ∧ inland.run [100, 9999999999, 0] = 60 ∧ inland.run [100, 10000000000, 1] = 30 ∧
+    inland.run [100, 15000000000, 0] = 30 ∧ inland.run [100, 15000000000, 1] = 0 ∧ inland.run [100, 15000000001, 0] = 0
+```
+
+### A richer fund never means a higher inland tax, and the three fund columns add up to the combined tax within a cent
+
+- **Law:** s. 206.9935(1), (2), (3); Form DR-904, line 33 (one total per column) and line 34 (their sum).
+- **Says:** for the same barrels the inland tax does not rise when the fund balance rises; with the fund at $50 million or less, coastal, water and inland tax on petroleum, each rounded, differ from the combined tax by at most one cent.
+- **Why:** the kernel rounds the sum once, the return rounds each column; this bounds the difference.
+
+```lean
+theorem inland_monotone_and_columns (q b c s : Int) (hq : 0 ≤ q) (hb : b ≤ c) :
+    inland.run [q, c, s] ≤ inland.run [q, b, s] ∧
+    (b ≤ 5000000000 → pollutants.rule.run [q, 0] - 1 ≤ halfUp.run [q * 20000, 1000000] + waterQuality.run [q, 2, 0] + inland.run [q, b, s] ∧
+      halfUp.run [q * 20000, 1000000] + waterQuality.run [q, 2, 0] + inland.run [q, b, s] ≤ pollutants.rule.run [q, 0] + 1)
+```
+
+### Tiered oil: every cent of the price bears the rate of its place, and the official example comes out at $580.04
+
+- **Law:** s. 211.02(1)(b): "One percent ... on the value of oil $60 and below", "Seven percent ... above $60 and below $80", "Nine percent ... $80 and above"; Rule 12B-7.004(1)(c)4. and Form DR-145, Examples 1 and 2.
+- **Says:** the tax is the nearest cent to barrels times the sum over the cents of the price, each charged 1%, 7% or 9% by its number. 200 barrels at $90 cost $120.00 + $279.86 + $180.18 = $580.04, and at $50 they cost $100.
+- **Why:** "below $80" makes the second tier end at $79.99. The usual split 60 + 20 + 10 gives $580.00 for the same oil, which is not what the Department computes.
+- **Limits:** the price is in whole cents, as Form DR-145 requires.
+
+```lean
+theorem tieredOil_correct (b : Int) (p : Nat) :
+    Nearest (tieredOil.run [b, p]) (b * heap oilRateAt p) 10000000 ∧ tieredOil.run [20000, 9000] = 58004 ∧ 12000 + 27986 + 18018 = (58004 : Int) ∧ tieredOil.run [20000, 5000] = 10000 ∧
+    200 * (6000 * 1000 + 2000 * 7000 + 1000 * 9000) = (58000 : Int) * 100000
+```
+
+### Tiered oil never gets cheaper with more barrels or a higher price, and no tier edge makes a jump
+
+- **Law:** s. 211.02(1)(b).
+- **Says:** the tax is never negative and never falls when quantity or price rises; 1,000 barrels bear $600.00 at $60.00, $1,999.30 at $79.99 and $2,000.20 at $80.00.
+- **Why:** a program that applies the new rate to the whole price would jump from $1,999.30 to $7,200.00 at $80.
+
+```lean
+theorem tieredOil_monotone (b c p r : Int) (hb : 0 ≤ b) (hc : b ≤ c) (hp : 0 ≤ p) (hr : p ≤ r) :
+    0 ≤ tieredOil.run [b, p] ∧ tieredOil.run [b, p] ≤ tieredOil.run [c, r] ∧ tieredOil.run [100000, 6000] = 60000 ∧ tieredOil.run [100000, 7999] = 199930 ∧ tieredOil.run [100000, 8000] = 200020
+```
+
+### Being classed as tertiary oil helps up to $519.98 a barrel against ordinary oil, but only up to $129.99 against small well oil
+
+- **Law:** s. 211.02(1); the break-even prices follow from it.
+- **Says:** per barrel, the tiered tax before rounding is at most 8% of the price exactly when the price is at most $519.98, and at most 5% of it exactly when the price is at most $129.99; the rounded tax on one barrel follows the first comparison.
+- **Why:** oil from a small well in a mature field meets both descriptions, and the statute does not say which rate wins. The theorem gives the price at which the question changes sign.
+
+```lean
+theorem tieredOil_versus (p : Int) (hp : 0 ≤ p) :
+    (oilSum p ≤ p * 8000 ↔ p ≤ 51998) ∧ (oilSum p ≤ p * 5000 ↔ p ≤ 12999) ∧ (p ≤ 51998 → tieredOil.run [100, p] ≤ oilValue.rule.run [p, 0])
+```
+
+### Oil by value: 8%, 5% for small wells, 12.5% on top for escaped oil; the hundredth barrel a day costs 62% more tax
+
+- **Law:** s. 211.02(1)(a), (c); s. 211.01: a small well is one "from which less than 100 barrels of oil per day are severed"; s. 211.04(1).
+- **Says:** the tax is the nearest cent to value times 8%, 5% or 12.5%. Thirty days at 99 barrels and $70 cost $10,395; at 100 barrels, $16,800.
+- **Why:** the limit works on the whole production of the well, not on the barrels above it: about 1% more oil brings 62% more tax.
+
+```lean
+theorem oilValue_correct (x : Int) :
+    Nearest (oilValue.rule.run [x, 0]) (x * 8000) 100000 ∧ Nearest (oilValue.rule.run [x, 1]) (x * 5000) 100000 ∧ Nearest (oilValue.rule.run [x, 2]) (x * 12500) 100000 ∧
+    oilValue.rule.run [30 * 99 * 7000, 1] = 1039500 ∧ oilValue.rule.run [30 * 100 * 7000, 0] = 1680000
+```
+
+### Gas and sulfur: quantity times the published rate, and each published rate follows from the base and index printed beside it
+
+- **Law:** ss. 211.025(1), 211.026(1): the base rate "times" the adjustment; TIP 26B07-02: "$0.171 (Base Rate)" x "1.18627", "$2.43 (Base Rate)" x "2.59475"; TIP 25B07-02: "1.00247" and "2.62712".
+- **Says:** the tax is the nearest cent to quantity times the rate; $0.203 and $0.171 are the base times the adjustment to a tenth of a cent, $6.31 and $6.38 to the nearest cent.
+- **Why:** recomputing the four rates catches a misread digit, and shows that gas is rounded to a tenth of a cent and sulfur to a whole one.
+
+```lean
+theorem gas_sulfur_correct (q : Int) :
+    Nearest (gasProduction.rule.run [q, 0]) (q * 203000) 1000000 ∧ Nearest (gasProduction.rule.run [q, 1]) (q * 171000) 1000000 ∧
+    Nearest (sulfurProduction.rule.run [q, 0]) (q * 6310000) 1000000 ∧ Nearest (sulfurProduction.rule.run [q, 1]) (q * 6380000) 1000000 ∧
+    Nearest 203 (171 * 118627) 100000 ∧ Nearest 171 (171 * 100247) 100000 ∧ Nearest 631 (243 * 259475) 100000 ∧ Nearest 638 (243 * 262712) 100000
+```
+
+### The published sulfur rate does not follow from the statute's base rate, in either kind of ton
+
+- **Law:** s. 211.026(2): "The sulfur base rate shall be $2.71 per long ton."; TIP 26B07-02 starts from "$2.43 (Base Rate)" and publishes $6.31 per ton.
+- **Says:** with the 2026 index, $2.71 gives $7.03 per long ton, or $6.28 per ton of 2,000 pounds; the base $2.71 per long ton is $2.42 per 2,000 pounds, not $2.43. None of these is the published figure.
+- **Why:** a counterexample, and a finding: statute and notice disagree by 3 cents a short ton, or by 72 cents if the notice means long tons, as the Florida Tax Handbook says. The kernel uses the published rate, because that is what the return asks for.
+
+```lean
+theorem sulfur_base_conflict :
+    Nearest 703 (271 * 259475) 100000 ∧ Nearest 628 (271 * 259475 * 2000) (100000 * 2240) ∧ Nearest 242 (271 * 2000) 2240 ∧ sulfurProduction.rule.run [100, 0] = 631
+```
+
+### Mining: value or tons times the rate in force, to the nearest cent, and the heavy minerals rate follows from its index
+
+- **Law:** s. 211.31(1): "8 percent of the value at the point of severance"; s. 211.3103(2): "$1.61 per ton severed"; TIP 26B07-01: "$1.34 per ton (Base Rate)" times "2.83490"; s. 373.41492(2): "5 cents per ton".
+- **Says:** each of the four amounts is the nearest cent to quantity times rate; $3.80 is $1.34 × 2.83490 to the cent; 20 tons of limerock carry exactly $1.00 of Lake Belt fee.
+- **Why:** a quarry in the Lake Belt owes both the 8% tax on value and the fee per ton, on two returns with two bases; each must be right by itself.
+- **Limits:** whether sales tax was paid on the stone, which removes the 8% tax, is for the business to determine.
+
+```lean
+theorem mining_correct (x : Int) :
+    Nearest (solidMinerals.rule.run [x]) (x * 8000) 100000 ∧ Nearest (mineralTons.rule.run [x, 0]) (x * 1610000) 1000000 ∧ Nearest (mineralTons.rule.run [x, 1]) (x * 3800000) 1000000 ∧
+    Nearest (lakeBelt.run [x]) (x * 50000) 1000000 ∧ lakeBelt.run [2000 * x] = 100 * x ∧ Nearest 380 (134 * 283490) 100000
+```
+
+### Everglades farm tax: a started acre counts in full, and the rate steps down from $25 to $10
+
+- **Law:** s. 373.4592(6)(c)1.: the tax is charged "on each acre of real property or portion thereof"; (c)6.: "$25 per acre", "$20", "$15" and "$10"; (7)(c)3.: "$1.80 per acre".
+- **Says:** the tax is the number of started acres times $25, $20, $15 or $10; 40.01 acres cost as much as 41 ($1,025.00) and not $1,000.25. The C-139 tax, whose text has no such words, is the nearest cent to acres times $1.80.
+- **Why:** multiplying the surveyed area by the rate undercharges every parcel that is not a whole number of acres. The words that decide this are far from the rate in the statute.
+- **Limits:** "or portion thereof" was written for the first schedule of the tax; it is read as applying to the later one, which has no rule of its own.
+
+```lean
+theorem evergladesFarm_correct (x : Int) :
+    (∃ k, Ceil k x 100 ∧ evergladesFarm.run [x, 0] = k * 2500 ∧ evergladesFarm.run [x, 1] = k * 2000 ∧ evergladesFarm.run [x, 2] = k * 1500 ∧ evergladesFarm.run [x, 3] = k * 1000) ∧
+    evergladesFarm.run [4001, 0] = evergladesFarm.run [4100, 0] ∧ evergladesFarm.run [4001, 0] = 102500 ∧ Nearest (basinFarm.run [x]) (x * 1800000) 1000000
+```
+
+### Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum
+
+- **Law:** s. 601.15(3)(a): "may not exceed 36 cents per box" (grapefruit), "7 cents" and "25 cents" (oranges, fresh and processed), "16 cents" and "25 cents" (tangerines and hybrids, fresh and processed); (3)(b): the weights "deemed the equivalent of one standard-packed box".
+- **Says:** n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.
+- **Why:** a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.
+- **Limits:** the 2026-27 column is headed "Proposed"; the order that sets the rates was not found. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.
+
+```lean
+theorem citrus_correct (n : Int) :
+    citrus.run [100 * n, 0, 1] = 12 * n ∧ citrus.run [100 * n, 0, 0] = 5 * n ∧ citrus.run [100 * n, 1, 0] = 7 * n ∧ citrus.run [100 * n, 2, 1] = 7 * n ∧
+    citrusWeight.run [90 * n, 0, 1] = 12 * n ∧ citrusWeight.run [90 * n, 0, 0] = 5 * n ∧ citrusWeight.run [85 * n, 1, 0] = 7 * n ∧ citrusWeight.run [95 * n, 2, 1] = 7 * n ∧ citrusWeight.run [90 * n, 3, 0] = 7 * n ∧
+    orangeFresh.value ≤ 7 ∧ orangeProcessed.value ≤ 25 ∧ grapefruitFresh.value ≤ 36 ∧ grapefruitProcessed.value ≤ 36 ∧ specialtyFresh.value ≤ 16 ∧ specialtyProcessed.value ≤ 25
+```
+
+### Premium tax: 1.75%, 1% on annuities, 1.6% for self-insurance funds, to the nearest cent
+
+- **Law:** s. 624.509(1): "1.75 percent of the gross amount of such receipts", "1 percent of the gross receipts on annuity policies", "1.75 percent of the direct written premiums for bail bonds"; Form DR-908, Schedule I, lines 5 to 10: "1.60%".
+- **Says:** the tax on each kind of premium is the nearest cent to premiums times its rate; $1,000,000 of premiums cost $17,500, $10,000, $17,500 and $16,000.
+- **Why:** the four kinds are separate lines of the return, each with its own rate.
+- **Limits:** the annuity tax is not due where the saving is passed on to the holders (s. 624.509(8)(b)).
+
+```lean
+theorem premiumTax_correct (x : Int) :
+    Nearest (premiumTax.rule.run [x, 0]) (x * 1750) 100000 ∧ Nearest (premiumTax.rule.run [x, 1]) (x * 1000) 100000 ∧ Nearest (premiumTax.rule.run [x, 2]) (x * 1750) 100000 ∧ Nearest (premiumTax.rule.run [x, 3]) (x * 1600) 100000 ∧
+    premiumTax.rule.run [100000000, 0] = 1750000 ∧ premiumTax.rule.run [100000000, 1] = 1000000 ∧ premiumTax.rule.run [100000000, 3] = 1600000
+```
+
+### Income tax and salary credits can never take more than 65% of the premium tax that remains
+
+- **Law:** s. 624.509(6)(a): the two credits together "may not exceed 65 percent of the tax due under subsection (1) after deducting therefrom the taxes paid by the insurer under ss. 175.101 and 185.08 and any assessments pursuant to s. 440.51".
+- **Says:** with R the tax left after assessments and city taxes, the result is between 35% of R (to half a cent) and R, and is never negative; when the credits fit under the limit they count in full; the result is the same as on Form DR-908, Schedule V, which takes the income tax credit first (line 11) and gives the salary credit what is left (line 12).
+- **Why:** the limit applies to the sum of two credits and to the reduced tax. Applying 65% to each credit, or to the tax before deductions, gives away money the insurer owes.
+
+```lean
+theorem premiumNet_correct (t w m c s : Int) (hc : 0 ≤ c) (hs : 0 ≤ s) :
+    let remaining := max 0 (t - w - m)
+    let line10 := halfUp.run [remaining * 65000, 100000]
+    let line11 := min c line10
+    let line12 := min s (line10 - line11)
+    premiumNet.run [t, w, m, c, s] = remaining - line11 - line12 ∧ 0 ≤ premiumNet.run [t, w, m, c, s] ∧ premiumNet.run [t, w, m, c, s] ≤ remaining ∧
+    remaining * 35000 - 50000 ≤ 100000 * premiumNet.run [t, w, m, c, s] ∧ (100000 * (c + s) ≤ remaining * 65000 → premiumNet.run [t, w, m, c, s] = remaining - c - s)
+```
+
+### The salary credit is 15% of salaries but never more than the tax it is set against
+
+- **Law:** s. 624.509(5)(a)1.: "a credit against the net tax imposed by this section equal to 15 percent of the amount paid by an insurer in salaries"; (5)(b)3.: "net tax" is the tax after the credits of subsection (4); Form DR-908, Schedule IV, line 8.
+- **Says:** the credit is the smaller of the nearest cent to 15% of salaries and the tax left after city taxes and income tax, and never negative.
+- **Why:** the 65% limit is a second, separate limit. An insurer with many employees and little premium meets this one first.
+- **Limits:** an election under s. 624.509(5)(a)2. can reduce the credit further; it is not modelled.
+
+```lean
+theorem salaryCredit_correct (x t m c : Int) (hx : 0 ≤ x) :
+    ∃ a, Nearest a (x * 15000) 100000 ∧ salaryCredit.run [x, t, m, c] = min a (max 0 (t - m - c)) ∧ 0 ≤ salaryCredit.run [x, t, m, c]
+```
+
+### Fire Marshal: 1% of the fire part of a premium, 0.1% of the whole premium on commercial property
+
+- **Law:** s. 624.515(1)(a): "1 percent of the gross amount of premiums collected ... on policies of fire insurance"; (1)(b): the Department "may establish by rule such percentages for the industry"; (2): ".1 percent on the gross direct premium".
+- **Says:** the fire part is the nearest cent to premium times the printed percentage and never exceeds the premium; assessment and surcharge are the nearest cent to 1% and 0.1%. $10,000 of commercial multiperil premium has a fire part of $1,500, an assessment of $15.00 and a surcharge of $10.00.
+- **Why:** the two charges have different bases. Taking 1% of the full multiperil premium would charge $100 instead of $15.
+- **Limits:** the percentages are those of the form for calendar year 2025, the latest archived.
+
+```lean
+theorem fireMarshal_correct (x : Int) (n : Nat) (h : n < firePart.items.length) (hx : 0 ≤ x) :
+    Nearest (firePart.rule.run [x, n]) (x * (firePart.items[n]).value) 100000 ∧ firePart.rule.run [x, n] ≤ x ∧ Nearest (fireMarshal.rule.run [x]) (x * 1000) 100000 ∧ Nearest (fireCommercial.rule.run [x]) (x * 100) 100000 ∧
+    firePart.rule.run [1000000, 2] = 150000 ∧ fireMarshal.rule.run [150000] = 1500 ∧ fireCommercial.rule.run [1000000] = 1000
+```
+
+### City premium taxes: a combined policy is split 70 to 30, so it costs 1.55% in all, less than the 1.75% state tax it is credited against
+
+- **Law:** s. 175.101(1), (2): "1.85 percent", "70 percent of such premium shall be used as the basis for the 1.85-percent tax"; s. 185.08(1)(a), (2): ".85 percent", "30 percent of such premium".
+- **Says:** each tax is the nearest cent to the exact sum of its parts (70% of 1.85% is 1.295%, 30% of 0.85% is 0.255%); together a combined premium bears 1.55%, to within a cent. On property premium alone the city tax, 1.85%, is higher than the state tax.
+- **Why:** the split is an exact share, so nothing of the premium is taxed twice or left out. The last fact is a finding: for a pure property insurer in participating cities the credit exceeds the state tax on the same premium.
+
+```lean
+theorem cityPremium_correct (p m : Int) (hm : 0 ≤ m) :
+    Nearest (cityFireTax.run [p, m]) (p * 1850 + m * 1295) 100000 ∧ Nearest (cityPoliceTax.run [p, m]) (p * 850 + m * 255) 100000 ∧
+    halfUp.run [m * 1550, 100000] - 1 ≤ cityFireTax.run [0, m] + cityPoliceTax.run [0, m] ∧ cityFireTax.run [0, m] + cityPoliceTax.run [0, m] ≤ halfUp.run [m * 1550, 100000] + 1 ∧
+    premiumTax.rule.run [m, 0] ≤ cityFireTax.run [m, 0]
+```
+
+### Workers' compensation funds: 1.20% of premium in 2026 and 1.15% in 2027 where both bases are the same
+
+- **Law:** orders DWC-02-2025 and DWC-02-2026 ("0.90%"), DWC-01-2025 ("0.30%") and DWC-01-2026 ("0.25%"); s. 440.51(1)(b): "shall not exceed 2.75 percent"; s. 440.49(9)(c): "may not exceed 2.50 percent".
+- **Says:** each assessment is the nearest cent to premium times its rate; on equal bases the two together are within a cent of 1.20% (2026) and 1.15% (2027); all four rates are below their statutory ceilings.
+- **Why:** the two funds have different bases (premiums collected with deductible credits added back, and premiums written), so one combined rate would be wrong for deductible policies. The kernel keeps them apart.
+
+```lean
+theorem comp_correct (x : Int) :
+    Nearest (compAdministration.rule.run [x, 0]) (x * 900) 100000 ∧ Nearest (compAdministration.rule.run [x, 1]) (x * 900) 100000 ∧
+    Nearest (compDisability.rule.run [x, 0]) (x * 300) 100000 ∧ Nearest (compDisability.rule.run [x, 1]) (x * 250) 100000 ∧
+    halfUp.run [x * 1200, 100000] - 1 ≤ compAdministration.rule.run [x, 0] + compDisability.rule.run [x, 0] ∧ compAdministration.rule.run [x, 0] + compDisability.rule.run [x, 0] ≤ halfUp.run [x * 1200, 100000] + 1 ∧
+    halfUp.run [x * 1150, 100000] - 1 ≤ compAdministration.rule.run [x, 1] + compDisability.rule.run [x, 1] ∧ compAdministration.rule.run [x, 1] + compDisability.rule.run [x, 1] ≤ halfUp.run [x * 1150, 100000] + 1 ∧
+    (∀ i ∈ compAdministration.items, i.value ≤ 2750) ∧ (∀ i ∈ compDisability.items, i.value ≤ 2500)
+```
+
+### Cigarettes: $1.339 for an ordinary pack of 20, and the statute's rates per cigarette agree with its rates per pack
+
+- **Law:** s. 210.02(1), (3) to (5): "16.95 mills on each cigarette", "Packages containing more than 10 but not more than 20 cigarettes require a 33.9-cent tax", up to "a 135.6-cent tax"; s. 210.011(1), (3) to (5): "5 cents on each cigarette", "require a surcharge of $1", up to "a surcharge of $4".
+- **Says:** for each class the total is the nearest cent to packs × cigarettes counted × (tax + surcharge); a carton of ten ordinary packs costs $13.39; ten and twenty times the rate per cigarette are exactly the twelve amounts the statute prints per pack (in hundred-thousandths of a cent).
+- **Why:** the statute states every rate twice. Agreement of the two versions is a check on all the constants, and rounding on the total avoids losing a tenth of a cent on every pack.
+
+```lean
+theorem cigarettes_correct (p n : Int) :
+    Nearest (cigarettes.run [p, n, 0]) (p * countedAs n * 669500) 100000 ∧ Nearest (cigarettes.run [p, n, 1]) (p * countedAs n * 1339000) 100000 ∧
+    Nearest (cigarettes.run [p, n, 2]) (p * countedAs n * 2678000) 100000 ∧ Nearest (cigarettes.run [p, n, 3]) (p * n * 561000) 100000 ∧ cigarettes.run [10, 20, 0] = 1339 ∧
+    [10 * cigSmall.value, 20 * cigSmall.value, 10 * cigLarge.value, 20 * cigLarge.value, 10 * cigLong.value, 20 * cigLong.value] = [1695000, 3390000, 3390000, 6780000, 6780000, 13560000] ∧
+    [10 * surSmall.value, 20 * surSmall.value, 10 * surLarge.value, 20 * surLarge.value, 10 * surLong.value, 20 * surLong.value] = [500000, 1000000, 1000000, 2000000, 2000000, 4000000]
+```
+
+### A pack of 11 is taxed like a pack of 20, and "other" sizes are taxed less than ordinary ones
+
+- **Law:** s. 210.02(3): "more than 10 but not more than 20 cigarettes require a 33.9-cent tax"; s. 210.02(2): "1.41 cents on each such cigarette"; s. 210.011(2): "4.2 cents on each cigarette".
+- **Says:** 100 packs of 11 cost $133.90, the same as 100 packs of 20 and twice as much as 100 packs of 10; adding cigarettes to a pack never lowers the tax; 100 packs of 20 in the "other" class cost $112.20.
+- **Why:** tax per cigarette is therefore not constant and not even falling with pack size: it doubles between 10 and 11. The lower rate for non-standard sizes is a finding: the three standard classes already cover every weight and length, so read literally the last class is empty, and claiming it to save 21.7 cents a pack would be a mistake.
+
+```lean
+theorem cigarettes_packs (p n m : Int) (hp : 0 ≤ p) (h : n ≤ m) :
+    cigarettes.run [p, n, 0] ≤ cigarettes.run [p, m, 0] ∧ cigarettes.run [100, 11, 0] = 13390 ∧ cigarettes.run [100, 20, 0] = 13390 ∧ cigarettes.run [100, 10, 0] = 6695 ∧ cigarettes.run [100, 21, 0] = 14060 ∧
+    cigarettes.run [100, 20, 3] = 11220
+```
+
+### The stamp discount is 0.48 cents a pack, not 2% of the stamp
+
+- **Law:** s. 210.05(3)(a): "2 percent of the par value", "provided the discount shall be computed on the basis of 24 cents per pack".
+- **Says:** the discount is the nearest cent to packs × 0.48 cents. On 100,000 packs it is $480.00, where 2% of the full $133,900 would be $2,678.00.
+- **Why:** the basis is an old tax rate that stayed in the law when the tax rose. Using the present rate overstates the discount more than five times.
+
+```lean
+theorem stampDiscount_correct (p : Int) :
+    Nearest (stampDiscount.run [p]) (p * 48) 100 ∧ stampDiscount.run [100000] = 48000 ∧ cigarettes.run [100000, 20, 0] = 13390000 ∧ halfUp.run [13390000 * 2000, 100000] = 267800
+```
+
+### Other tobacco: 85% of the wholesale price, whether tax and surcharge are rounded together or apart, to a cent
+
+- **Law:** s. 210.30(1): "25 percent of the wholesale sales price"; s. 210.276(1): "60 percent of the wholesale sales price"; s. 210.25: that price includes "the federal excise tax".
+- **Says:** the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.
+- **Why:** the federal tax is part of the base, so a rise of $1 in federal tax raises the Florida bill by 85 cents. Leaving it out of the price is the expensive mistake here.
+
+```lean
+theorem tobaccoProducts_correct (x y : Int) (h : x ≤ y) :
+    Nearest (tobaccoProducts.run [x]) (x * 85000) 100000 ∧ tobaccoProducts.run [x] - 1 ≤ halfUp.run [x * 25000, 100000] + halfUp.run [x * 60000, 100000] ∧
+    halfUp.run [x * 25000, 100000] + halfUp.run [x * 60000, 100000] ≤ tobaccoProducts.run [x] + 1 ∧ tobaccoProducts.run [x] ≤ tobaccoProducts.run [y] ∧ tobaccoProducts.run [x + 100] = tobaccoProducts.run [x] + 85
+```
+
+### Florida drinks tax: gallons times the rate for kind and strength, with each strength limit on the side the statute puts it
+
+- **Law:** s. 564.06(1) to (4): "$2.25", "17.259 percent or more" "$3.00", "$3.50", cider "not more than 7 percent" "$.89"; s. 565.12: "$6.50", and "more than 55.780 percent" "$9.53"; s. 561.50(2): "1 liter being the equivalent of 0.26417 gallons".
+- **Says:** the tax is the nearest cent to quantity × rate, in gallons or in litres × 0.26417. 100 gallons of liquor cost $225.00 at 17.258%, $650.00 at 17.259%, still $650.00 at 55.780% and $953.00 at 55.781%. A nine-litre case of 40% liquor costs $15.45 and a case of table wine $5.35.
+- **Why:** three limits, two of them inclusive on opposite sides. The Florida Tax Handbook prints the last one as "55.780% or more", which the statute does not say; the theorem follows the statute.
+- **Limits:** rounding happens once, on the total entered.
+
+```lean
+theorem beverages_correct (q k s : Int) :
+    Nearest (beverages.run [q, 0, k, s]) (q * drinkRate k s * 100000) 10000000 ∧ Nearest (beverages.run [q, 1, k, s]) (q * drinkRate k s * 26417) 10000000 ∧
+    beverages.run [10000, 0, 3, 17258] = 22500 ∧ beverages.run [10000, 0, 3, 17259] = 65000 ∧ beverages.run [10000, 0, 3, 55780] = 65000 ∧ beverages.run [10000, 0, 3, 55781] = 95300 ∧
+    beverages.run [10000, 0, 2, 7000] = 8900 ∧ beverages.run [10000, 0, 2, 7001] = 22500 ∧ beverages.run [900, 1, 3, 40000] = 1545 ∧ beverages.run [900, 1, 0, 13000] = 535
+```
+
+### A stronger drink of the same kind, or more of it, never costs less Florida tax
+
+- **Law:** ss. 564.06 and 565.12.
+- **Says:** for each kind, in gallons or litres, the tax does not fall when quantity or strength rises.
+- **Why:** a limit coded the wrong way round, or two rates exchanged, would show up as a drop.
+
+```lean
+theorem beverages_monotone (q r m k s t : Int) (hq : 0 ≤ q) (hr : q ≤ r) (hs : s ≤ t) : beverages.run [q, m, k, s] ≤ beverages.run [r, m, k, t]
+```
+
+### Beer in cans and bottles: every started pint of every container counts, so a case of 24 twelve-ounce cans costs $1.44, not $1.08
+
+- **Law:** s. 563.05: "48 cents per gallon" in bulk; in containers of less than one gallon "6 cents on each pint or fraction thereof in the container".
+- **Says:** the tax is containers × started pints × 6 cents. It is never below the bulk rate for the same beer and equals it when every container holds whole pints. A half-litre bottle has 1.06 pints and pays for two.
+- **Why:** 6 cents a pint is 48 cents a gallon, so the two rates look like one. They differ by a third for the most common can size, because a part of a pint is charged in full.
+- **Limits:** the federal beer tax works on barrels and has no such rounding; it is a separate rule.
+
+```lean
+theorem beerContainer_correct (n oz k ml : Int) (hn : 0 ≤ n) :
+    (∃ p, Ceil p oz 1600 ∧ beerContainer.run [n, oz] = n * p * 6) ∧ (∃ p, Ceil p (ml * 8 * 26417) 100000000 ∧ beerMetric.run [n, ml] = n * p * 6) ∧
+    n * oz * 48 ≤ 12800 * beerContainer.run [n, oz] ∧ 12800 * beerContainer.run [n, 1600 * k] = n * (1600 * k) * 48 ∧
+    beerContainer.run [24, 1200] = 144 ∧ halfUp.run [24 * 1200 * 48, 12800] = 108 ∧ beerMetric.run [24, 355] = 144 ∧ beerMetric.run [1, 473] = 6 ∧ beerMetric.run [1, 500] = 12
+```
+
+### What a distributor may keep: a small percentage by product, never more than the tax itself
+
+- **Law:** s. 563.07 "2.5 percent", s. 564.06(7) "1.9 percent", s. 565.13 "1.0 percent", s. 210.55(7) "1 percent" of the tax due; s. 561.1215(1)(a): "0.49 percent", "0.15 percent" and "0.20 percent" of gross tax.
+- **Says:** each amount is the nearest cent to tax × rate for its product, and allowance and breakage deduction together never exceed the tax.
+- **Why:** seven percentages that differ by product are easily exchanged, and the rates run in the opposite order to the tax: liquor, taxed most, earns least.
+- **Limits:** whether the allowance is computed on the tax before or after the breakage deduction is not stated in the text read; the caller chooses the amount.
+
+```lean
+theorem distributor_correct (t : Int) (ht : 0 ≤ t) :
+    Nearest (distributorAllowance.rule.run [t, 0]) (t * 2500) 100000 ∧ Nearest (distributorAllowance.rule.run [t, 1]) (t * 1900) 100000 ∧ Nearest (distributorAllowance.rule.run [t, 2]) (t * 1000) 100000 ∧
+    Nearest (distributorAllowance.rule.run [t, 3]) (t * 1000) 100000 ∧ Nearest (breakage.rule.run [t, 0]) (t * 490) 100000 ∧ Nearest (breakage.rule.run [t, 1]) (t * 150) 100000 ∧ Nearest (breakage.rule.run [t, 2]) (t * 200) 100000 ∧
+    distributorAllowance.rule.run [t, 1] + breakage.rule.run [t, 0] ≤ t ∧ distributorAllowance.rule.run [t, 2] + breakage.rule.run [t, 1] ≤ t ∧ distributorAllowance.rule.run [t, 0] + breakage.rule.run [t, 2] ≤ t
+```
+
+### Slot machines 34% and cardrooms 5% since July 1, 2026, down from 35% and 8%
+
+- **Law:** s. 551.106(2)(a): "shall be 34 percent"; s. 849.086(13)(a): "a tax to the state of 5 percent of the cardroom operation’s monthly gross receipts"; ch. 2026-239, ss. 36, 40 and 45.
+- **Says:** each tax is the nearest cent to the month's amount times the rate of its period, and the new rates never give a higher tax. On $1,000,000 the slot tax fell from $350,000 to $340,000 and the cardroom tax from $80,000 to $50,000.
+- **Why:** in the plain text of the act the new and the struck number stand side by side, "34 35 percent" and "5 8 percent", without marks. Read as a rise, the rates would be exchanged. The act's title ("revising downward"), the codified text and the Florida Tax Handbook settle the direction.
+
+```lean
+theorem gaming_correct (x : Int) (hx : 0 ≤ x) :
+    Nearest (slotTax.rule.run [x, 0]) (x * 34000) 100000 ∧ Nearest (slotTax.rule.run [x, 1]) (x * 35000) 100000 ∧ Nearest (cardroomTax.rule.run [x, 0]) (x * 5000) 100000 ∧ Nearest (cardroomTax.rule.run [x, 1]) (x * 8000) 100000 ∧
+    slotTax.rule.run [x, 0] ≤ slotTax.rule.run [x, 1] ∧ cardroomTax.rule.run [x, 0] ≤ cardroomTax.rule.run [x, 1] ∧
+    slotTax.rule.run [100000000, 0] = 34000000 ∧ slotTax.rule.run [100000000, 1] = 35000000 ∧ cardroomTax.rule.run [100000000, 0] = 5000000 ∧ cardroomTax.rule.run [100000000, 1] = 8000000
+```
+
+### Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall
+
+- **Law:** s. 551.106(1)(a): "a nonrefundable license fee of $2 million"; s. 551.118(3): "an annual nonrefundable regulatory fee of $250,000"; s. 849.086(5)(e); s. 551.106(2)(a): the share is found "by dividing the number 1 by the number of facilities".
+- **Says:** the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.
+- **Why:** a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.
+- **Limits:** the statute also prints "$3 million" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.
+
+```lean
+theorem gamingFees_correct (b y n : Int) (hn : 0 < n) :
+    slotFees.run [0] = 225000000 ∧ slotFees.run [1] = 25000000 ∧ cardroomTables.run [n] = 100000 * n ∧ Nearest (slotShare.run [b, y, n]) (max 0 (b - y)) n ∧ (b ≤ y → slotShare.run [b, y, n] = 0) ∧
+    2 * (slotShare.run [b, y, n] * n) ≤ 2 * max 0 (b - y) + n ∧ 2 * max 0 (b - y) ≤ 2 * (slotShare.run [b, y, n] * n) + n
+```
+
+### Cardroom admission: 15% a head, at least a dime, and nothing without a charge
+
+- **Law:** s. 849.086(13)(b): "15 percent of the admission charge ..., or 10 cents, whichever is greater, is imposed on each person entering the cardroom"; it applies "only if a separate admission fee is charged".
+- **Says:** for any charge above zero the tax per person is the larger of 10 cents and the nearest cent to 15%; the dime decides up to a charge of 69 cents, and at 70 cents the tax is 11 cents. With no charge the tax is zero.
+- **Why:** a free cardroom owes nothing while one that charges a cent owes a dime a head. The usual max(15%, 10 cents), without that test, would bill every cardroom that lets people in free.
+
+```lean
+theorem cardroomAdmission_correct (n c : Int) :
+    cardroomAdmission.run [n, 0] = 0 ∧ (0 < c → ∃ a, Nearest a (c * 15000) 100000 ∧ cardroomAdmission.run [n, c] = n * max a 10) ∧ (0 < c → c ≤ 69 → cardroomAdmission.run [n, c] = n * 10) ∧ cardroomAdmission.run [n, 70] = n * 11
+```
+
+### Vehicle dealers: $2 a vehicle and $27 a plate, exactly
+
+- **Law:** s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
+- **Says:** 500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.
+- **Why:** both are plain counts, so what matters is the unit and that returns for parts of a year add up.
+
+```lean
+theorem vehicleDealer_correct (n m : Int) :
+    vehicleWarranty.run [n] = 200 * n ∧ dealerPlates.run [n] = 2700 * n ∧ vehicleWarranty.run [500] = 100000 ∧ dealerPlates.run [10] = 27000 ∧
+    vehicleWarranty.run [n + m] = vehicleWarranty.run [n] + vehicleWarranty.run [m] ∧ dealerPlates.run [n + m] = dealerPlates.run [n] + dealerPlates.run [m]
+```
+
+### A share in an aircraft never bears more than $300, and the $5,000 surtax limit cannot matter
+
+- **Law:** s. 212.0597: the tax "including any discretionary sales surtax under s. 212.055, is limited to $300".
+- **Says:** the tax is the smaller of $300 and the ordinary sales tax. It is the same whether or not the county surtax stops at $5,000, because 6% of $5,000 is already $300. From $5,000 on it is exactly $300.
+- **Why:** it is not clear whether a share in an aircraft is a single item of tangible property, on which the surtax limit depends. The theorem shows that the question has no effect, so the rule does not ask it.
+
+```lean
+theorem fractionalAircraft_correct (p r : Int) (hp : 0 ≤ p) (hr : 0 ≤ r) :
+    fractionalAircraft.run [p, r] ≤ 30000 ∧ fractionalAircraft.run [p, r] = min (salesTax.run [p, r, 0]) 30000 ∧ fractionalAircraft.run [p, r] = min (salesTax.run [p, r, 1]) 30000 ∧
+    (500000 ≤ p → fractionalAircraft.run [p, r] = 30000)
+```
+
+### Asphalt: 6% and surtax on what goes in, $1.19 a ton on what comes out, rounded once
+
+- **Law:** s. 212.06(1)(c)1.: "an indexed tax of 38 cents per ton", adjusted each July 1 and "rounded to the nearest cent"; 2.: public works are "exempt from the indexed tax"; TIP 26A01-02: "from $1.16 per ton to $1.19 per ton".
+- **Says:** the tax is the nearest cent to (ingredients + transport) × (6% + surtax) + tons × $1.19, or × $1.16 before July 2026, without the last part for public works. In Miami-Dade, $20,000 of ingredients, $1,000 of transport and 500 tons cost $1,470 + $595 = $2,065.
+- **Why:** the exemption for public works covers only the amount per ton. Treating the whole tax as exempt is the natural misreading.
+- **Limits:** no $5,000 surtax limit is applied, because the Department's instruction applies the surtax to the whole cost.
+
+```lean
+theorem asphalt_correct (a b r t : Int) :
+    Nearest (asphalt.run [a, b, r, t, 0, 0]) ((a + b) * (6000 + r) + t * 119 * 1000) 100000 ∧ Nearest (asphalt.run [a, b, r, t, 1, 0]) ((a + b) * (6000 + r) + t * 116 * 1000) 100000 ∧
+    Nearest (asphalt.run [a, b, r, t, 0, 1]) ((a + b) * (6000 + r)) 100000 ∧ asphalt.run [2000000, 100000, 1000, 50000, 0, 0] = 206500 ∧ asphalt.run [2000000, 100000, 1000, 50000, 0, 1] = 147000
+```
+
+### Communications dealers keep 0.75% of the tax, or a third of that without an approved address method
+
+- **Law:** s. 202.28(1): "0.75 percent of the amount of the tax due"; s. 202.22(6)(b)1.: "0.25 percent of that portion of the tax due" attributable to another method.
+- **Says:** each allowance is the nearest cent to tax × rate, and the full rate is exactly three times the reduced one. On $100,000 of tax they are $750 and $250.
+- **Why:** a dealer who uses both methods applies each rate to its part, so the rule takes one part at a time.
+- **Limits:** unlike the sales tax allowance it has no $30 ceiling; a late or incomplete return can lose it.
+
+```lean
+theorem dealerAllowance_correct (t : Int) :
+    Nearest (dealerAllowance.rule.run [t, 0]) (t * 750) 100000 ∧ Nearest (dealerAllowance.rule.run [t, 1]) (t * 250) 100000 ∧ commAllowance.value = 3 * commReduced.value ∧
+    dealerAllowance.rule.run [10000000, 0] = 75000 ∧ dealerAllowance.rule.run [10000000, 1] = 25000
+```
+
+### Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late
+
+- **Law:** s. 376.303(1)(b)2.: "$50 per tank", "$25 per tank", "An annual renewal fee of $25 per tank", "an additional fee of $20 for each tank with respect to which any payment is delinquent".
+- **Says:** the total is the exact sum of the four; a station with four tanks pays $200 to register and $100 a year, or $180 if the renewal is late.
+- **Why:** being late costs 80% of the yearly fee, a flat sum per tank and not interest.
+
+```lean
+theorem storageTanks_correct (a b c d : Int) :
+    storageTanks.run [a, b, c, d] = 5000 * a + 2500 * b + 2500 * c + 2000 * d ∧ storageTanks.run [4, 0, 0, 0] = 20000 ∧ storageTanks.run [0, 0, 4, 0] = 10000 ∧ storageTanks.run [0, 0, 4, 4] = 18000
+```
+
+### City parking surcharge: the city's rate, but never more than the state's 15%
+
+- **Law:** s. 166.271(1): "a discretionary per vehicle surcharge of up to 15 percent of the amount charged".
+- **Says:** up to 15% the surcharge is the nearest cent to charge × city rate; above, it is what 15% gives. A $20 space at 15% bears $3.00.
+- **Why:** the archive holds the state ceiling but not the city ordinance, so the rate is an input and only the ceiling is a constant. A wrong entry cannot produce an unlawful surcharge.
+- **Limits:** that Miami levies the surcharge, and at which rate, must be read in the city code; airports, seaports and county buildings are outside it.
+
+```lean
+theorem miamiParking_correct (x r : Int) (hx : 0 ≤ x) :
+    (r ≤ 15000 → Nearest (miamiParking.run [x, r]) (x * r) 100000) ∧ (15000 ≤ r → miamiParking.run [x, r] = miamiParking.run [x, 15000]) ∧ miamiParking.run [x, r] ≤ miamiParking.run [x, 15000] ∧ miamiParking.run [2000, 15000] = 300
+```
+
+Supporting lemmas: `halfUp_def`, `near`, `inland_eval`, `tieredOil_eval`, `oilSum_heap`, `premiumNet_eval`, `cigarettes_eval`, `beverages_eval`, `half_at_most`, `industry_safe`.
+
+
 ## Florida sales and use tax with the county surtax
 
 Source: [`proofs/TaxKernel/Florida/Sales.lean`](TaxKernel/Florida/Sales.lean)
@@ -3290,7 +4382,10 @@ theorem communications_correct (x : Int) : Nearest (communications.rule.run [x, 
 
 ```lean
 theorem communications_methods (x : Int) :
-    let m1
+    let m1 := communications.rule.run [x, 0]
+    let m2 := halfUp.run [x * 4920, 100000] + halfUp.run [x * (150 + 2370), 100000]
+    let m3 := halfUp.run [x * (4920 + 150), 100000] + halfUp.run [x * 2370, 100000]
+    (m1 - 1 ≤ m2 ∧ m2 ≤ m1 + 1) ∧ (m1 - 1 ≤ m3 ∧ m3 ≤ m1 + 1) ∧ (x = 31 → m1 = 2 ∧ m2 = 3 ∧ m3 = 3) ∧ (x = 48 → m1 = 4 ∧ m2 = 3 ∧ m3 = 3)
 ```
 
 ### Local tax: its own rate, its own rounding
@@ -3726,7 +4821,10 @@ theorem resort_penalty_correct (t : Int) :
 
 ```lean
 theorem balHarbour_second_fee (t : Int) :
-    let first
+    let first := balPenalty.run [t, 1]
+    let second := balPenalty.run [t, 2] - first
+    let other := halfUp.run [(t + first) * 10000, 100000]
+    100 * (other - second) ≤ t + 100 ∧ t ≤ 100 * (other - second) + 100 ∧ halfUp.run [(1000000 + balPenalty.run [1000000, 1]) * 10000, 100000] = 110000
 ```
 
 ### Resort tax interest: 1% of the tax for each started month, not compounded
@@ -4239,8 +5337,8 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `GasGuzzlerTax` | its own theorems |
 | `AirTicketTax` | its own theorems |
 | `InternationalAirTax` | family `Rated`, its own theorems |
-| `AirCargoTax` | family `Flat` |
-| `LocalTelephoneTax` | family `Flat` |
+| `AirCargoTax` | family `Flat`, its own theorems |
+| `LocalTelephoneTax` | family `Flat`, its own theorems |
 | `IndoorTanningTax` | family `Flat`, its own theorems |
 | `IndoorTanningTaxIncluded` | its own theorems |
 | `CoalTax` | its own theorems |
@@ -4248,19 +5346,19 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `SuperfundPetroleumTax` | its own theorems |
 | `SuperfundChemicalTax` | family `Rated`, its own theorems |
 | `OzoneChemicalTax` | its own theorems |
-| `OzoneImportedProductTax` | family `Flat` |
-| `SportFishingArcheryTax` | family `Rated` |
+| `OzoneImportedProductTax` | family `Flat`, its own theorems |
+| `SportFishingArcheryTax` | family `Rated`, its own theorems |
 | `FishingRodTax` | its own theorems |
 | `ArrowShaftTax` | family `PerUnit`, its own theorems |
-| `FirearmsAmmunitionTax` | family `Rated` |
+| `FirearmsAmmunitionTax` | family `Rated`, its own theorems |
 | `NfaTransferMakingTax` | family `Rated`, its own theorems |
 | `NfaOccupationalTax` | family `Rated`, its own theorems |
-| `ShipPassengerTax` | family `PerUnit` |
-| `HarborMaintenanceTax` | family `Flat` |
+| `ShipPassengerTax` | family `PerUnit`, its own theorems |
+| `HarborMaintenanceTax` | family `Flat`, its own theorems |
 | `ForeignInsuranceTax` | its own theorems |
 | `UnregisteredObligationTax` | its own theorems |
-| `RemittanceTransferTax` | family `Flat` |
-| `WageringTax` | family `Rated` |
+| `RemittanceTransferTax` | family `Flat`, its own theorems |
+| `WageringTax` | family `Rated`, its own theorems |
 | `WageringOccupationalTax` | its own theorems |
 | `DistilledSpiritsTax` | its own theorems |
 | `WineTax` | its own theorems |
@@ -4330,6 +5428,52 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `FloridaPropertyInstallment` | its own theorems |
 | `FloridaPropertyDelinquencyInterest` | its own theorems |
 | `FloridaAnnualReportFee` | its own theorems |
+| `FloridaPollutantsTax` | family `Rated`, its own theorems |
+| `FloridaWaterQualityTax` | its own theorems |
+| `FloridaInlandProtectionTax` | its own theorems |
+| `FloridaPerchloroethyleneTax` | its own theorems |
+| `FloridaOilTax` | family `Rated`, its own theorems |
+| `FloridaTieredOilTax` | its own theorems |
+| `FloridaGasProductionTax` | family `Rated`, its own theorems |
+| `FloridaSulfurProductionTax` | family `Rated`, its own theorems |
+| `FloridaSolidMineralsTax` | family `Flat`, its own theorems |
+| `FloridaMineralTonnageTax` | family `Rated`, its own theorems |
+| `MiamiDadeLakeBeltFee` | its own theorems |
+| `FloridaEvergladesFarmTax` | its own theorems |
+| `FloridaBasinFarmTax` | its own theorems |
+| `FloridaCitrusAssessment` | its own theorems |
+| `FloridaCitrusAssessmentByWeight` | its own theorems |
+| `FloridaInsurancePremiumTax` | family `Rated`, its own theorems |
+| `FloridaInsurerSalaryCredit` | its own theorems |
+| `FloridaPremiumTaxAfterCredits` | its own theorems |
+| `FloridaFirePremiumPart` | family `Rated`, its own theorems |
+| `FloridaFireMarshalAssessment` | family `Flat`, its own theorems |
+| `FloridaCommercialFireSurcharge` | family `Flat`, its own theorems |
+| `FloridaFirefighterPremiumTax` | its own theorems |
+| `FloridaPolicePremiumTax` | its own theorems |
+| `FloridaCompAdministrationAssessment` | family `Rated`, its own theorems |
+| `FloridaSpecialDisabilityAssessment` | family `Rated`, its own theorems |
+| `FloridaCigaretteTax` | its own theorems |
+| `FloridaCigaretteStampDiscount` | its own theorems |
+| `FloridaTobaccoProductsTax` | its own theorems |
+| `FloridaBeverageTax` | its own theorems |
+| `FloridaBeerContainerTax` | its own theorems |
+| `FloridaBeerMetricContainerTax` | its own theorems |
+| `FloridaDistributorAllowance` | family `Rated`, its own theorems |
+| `FloridaBreakageDeduction` | family `Rated`, its own theorems |
+| `FloridaSlotMachineTax` | family `Rated`, its own theorems |
+| `FloridaSlotMachineYearlyFees` | its own theorems |
+| `FloridaSlotShortfallShare` | its own theorems |
+| `FloridaCardroomTax` | family `Rated`, its own theorems |
+| `FloridaCardroomAdmissionTax` | its own theorems |
+| `FloridaCardroomTableFee` | its own theorems |
+| `FloridaVehicleWarrantyFee` | its own theorems |
+| `FloridaDealerPlateTax` | its own theorems |
+| `FloridaFractionalAircraftTax` | its own theorems |
+| `FloridaAsphaltTax` | its own theorems |
+| `FloridaCommunicationsAllowance` | family `Rated`, its own theorems |
+| `FloridaStorageTankFee` | its own theorems |
+| `MiamiParkingSurcharge` | its own theorems |
 | `PropertyLevy` | its own theorems |
 | `CityMillage2026` | its own theorems |
 | `CityDebtMillage2026` | its own theorems |

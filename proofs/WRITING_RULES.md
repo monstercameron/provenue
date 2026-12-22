@@ -35,6 +35,8 @@ Prove what a business would lose money over, not what is easy:
   tables, for example); a theorem that restates the body by `rfl` is not enough on its own.
 - **edges**: what happens exactly at each threshold, cap and exemption;
 - **sanity**: never negative, never falls when the base grows, never above the ceiling. If one of these is false, prove the exact counterexample: that is a finding.
+- **anchors**: a rule built from a family inherits a proof that holds for any rate, so it would also accept the rate of another tax. For every such rule and every category,
+  prove one worked amount written from the words of the law and not from the constant (see `excise_rates` in `Federal/Excise.lean`). Planted faults showed that this was missing;
 - **relations** between rules or documents (two published figures that must agree; official worked examples as `example` or theorem by `decide +kernel` or `rfl`).
 
 No `sorry`, `axiom`, `native_decide`, `unsafe`. Useful tactics: `omega` for linear integer arithmetic (it handles `min`, `max` and division by literals), `rfl` to unfold a rule, `Int.mul_le_mul_of_nonneg_right`,

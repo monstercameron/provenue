@@ -27,7 +27,7 @@ def statement(text, start):
         c = text[i]
         if c in "([{⟨": depth += 1
         elif c in ")]}⟩": depth -= 1
-        elif depth == 0 and text.startswith(":=", i): break
+        elif depth == 0 and text.startswith(":=", i) and not re.search(r"\n\s*let [^\n]*$", text[start:i]): break
         elif depth == 0 and text.startswith("\n  | ", i): break
         i += 1
     return text[start:i].rstrip()
@@ -85,7 +85,8 @@ def main():
                 st = statement(t, m.start(2))
                 heads.append((name, doc.strip(), st))
                 # rules named in the statement, or in later theorems that belong to the same note
-                hit = {fn for w in re.findall(r"\w+", st) for fn in by_name.get(w, [])}
+                # a name defined in this file means this file's rule, even if another file uses the same name
+                hit = {fn for w in re.findall(r"\w+", st) for fn in ([rules[(p, w)]] if (p, w) in rules else by_name.get(w, []))}
                 hit |= {w for c in re.findall(r"Covers:([^\n]*)", doc) for w in re.findall(r"\w+", c)}
                 covered |= hit
                 if any(name.startswith(f + ".") for f in FAMILIES): hit = {"family:" + f for f in FAMILIES if name.startswith(f + ".")}

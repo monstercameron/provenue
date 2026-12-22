@@ -196,7 +196,7 @@ def tierHigh : Param := ⟨"flOilTierHigh", 8000, "cents", "$80", fsa "211.02(1)
 def tieredOil : Rule :=
   { fn := "FloridaTieredOilTax", title := "Tax on tertiary and mature field oil", jur := "florida", cat := "excise"
     records := ["fl-oil-severance-tax"], cite := "s. 211.02(1)(b), Fla. Stat. (2026); Rule 12B-7.004(1)(c), F.A.C.; Form DR-145, Schedule III"
-    doc := "the monthly tax on oil from tertiary recovery or from new wells in fields found before 1981: 1% of the first $60 of the price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest."
+    doc := "the monthly tax on the extra barrels won by tertiary recovery, and on oil from wells begun after July 1, 2012 in fields found before 1981: 1% of the first $60 of the price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest."
     inputs := [qty100 "barrels" "Taxable barrels" 100000000, amt "price" "Price of one barrel at the well" 1000000]
     body := halfUp.app [v 0 * (.min (v 1) tierLow * tierOne + .min (.max 0 (v 1 - tierLow)) (tierHigh.e - 1 - tierLow.e) * tierTwo + .max 0 (v 1 - (tierHigh.e - 1)) * tierThree), 100 * rateScale.e] }
 
@@ -246,7 +246,7 @@ theorem tieredOil_versus (p : Int) (hp : 0 ≤ p) :
   rw [o, tieredOil_eval, halfUp_def]; unfold oilSum
   refine ⟨?_, ?_, ?_⟩ <;> omega
 
-/-- **Oil by value: 8%, 5% for small wells, 12.5% on top for escaped oil; the hundredth barrel a day costs 60% more tax.**
+/-- **Oil by value: 8%, 5% for small wells, 12.5% on top for escaped oil; the hundredth barrel a day costs 62% more tax.**
 Law: s. 211.02(1)(a), (c); s. 211.01: a small well is one "from which less than 100 barrels of oil per day are severed"; s. 211.04(1).
 Says: the tax is the nearest cent to value times 8%, 5% or 12.5%. Thirty days at 99 barrels and $70 cost $10,395; at 100 barrels, $16,800.
 Why: the limit works on the whole production of the well, not on the barrels above it: about 1% more oil brings 62% more tax. -/
@@ -298,7 +298,7 @@ def heavyRate : Param := ⟨"flHeavyMineralsRate", 3800000, "ucents", "$3.80", "
 def solidMinerals : Flat :=
   { fn := "FloridaSolidMineralsTax", title := "Solid minerals severance tax", jur := "florida", cat := "excise"
     records := ["fl-solid-minerals-severance-tax"], cite := "ss. 211.31(1) and 211.3108, Fla. Stat. (2026); Form DR-142, Schedule III"
-    doc := "the yearly tax on limestone, sand, clay and other solid minerals taken for commercial use, 8% of their value where they leave the ground. Leave out sales to Florida governments and minerals on which sales tax is paid."
+    doc := "the yearly tax on limestone, sand, clay and other solid minerals taken for commercial use, 8% of their value where they leave the ground. Leave out sales to Florida governments, minerals on which sales tax is paid, material used to improve an approved reclamation site, and material spread on farm land."
     input := amt "value" "Taxable value at the point of severance", rate := mineralValue }
 def mineralTons : Rated :=
   { fn := "FloridaMineralTonnageTax", title := "Phosphate and heavy minerals tax", jur := "florida", cat := "excise"
@@ -414,7 +414,8 @@ theorem citrus_correct (n : Int) :
 def premiumGeneral : Param := ⟨"flPremiumTaxRate", 1750, "rate", "1.75 percent", fsa "624.509(1)(a)", stat "624", "An amount equal to 1.75 percent of the gross amount of such receipts on account of life and health insurance policies"⟩
 def premiumAnnuity : Param := ⟨"flPremiumTaxAnnuityRate", 1000, "rate", "1 percent", fsa "624.509(1)(b)", stat "624", "An amount equal to 1 percent of the gross receipts on annuity policies or contracts paid by holders thereof in this state"⟩
 def premiumBail : Param := ⟨"flPremiumTaxBailRate", 1750, "rate", "1.75 percent", fsa "624.509(1)(c)", stat "624", "An amount equal to 1.75 percent of the direct written premiums for bail bonds"⟩
-def premiumSelf : Param := ⟨"flPremiumTaxSelfInsuranceRate", 1600, "rate", "1.60%", "s. 624.475, Fla. Stat.; Form DR-908 (R. 01/26), Schedule I", flPub "dr908", "Commercial Self-Insurance Funds 1.60%"⟩
+def premiumSelf : Param := ⟨"flPremiumTaxSelfInsuranceRate", 1600, "rate", "1.6 percent", "s. 624.475, Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule I, lines 5 to 7", stat "624",
+  "except that the tax rate shall be 1.6 percent of the gross amount of such premiums, contributions, and assessments."⟩
 def premiumTax : Rated :=
   { fn := "FloridaInsurancePremiumTax", title := "Insurance premium tax", jur := "florida", cat := "excise"
     records := ["fl-insurance-premium-tax"], cite := "s. 624.509(1), Fla. Stat. (2026); Form DR-908, Schedules I and II"
@@ -470,7 +471,8 @@ theorem premiumNet_correct (t w m c s : Int) (hc : 0 ≤ c) (hs : 0 ≤ s) :
 /-- **The salary credit is 15% of salaries but never more than the tax it is set against.**
 Law: s. 624.509(5)(a)1.: "a credit against the net tax imposed by this section equal to 15 percent of the amount paid by an insurer in salaries"; (5)(b)3.: "net tax" is the tax after the credits of subsection (4); Form DR-908, Schedule IV, line 8.
 Says: the credit is the smaller of the nearest cent to 15% of salaries and the tax left after city taxes and income tax, and never negative.
-Why: the 65% limit is a second, separate limit. An insurer with many employees and little premium meets this one first. -/
+Why: the 65% limit is a second, separate limit. An insurer with many employees and little premium meets this one first.
+Limits: an election under s. 624.509(5)(a)2. can reduce the credit further; it is not modelled. -/
 theorem salaryCredit_correct (x t m c : Int) (hx : 0 ≤ x) :
     ∃ a, Nearest a (x * 15000) 100000 ∧ salaryCredit.run [x, t, m, c] = min a (max 0 (t - m - c)) ∧ 0 ≤ salaryCredit.run [x, t, m, c] := by
   refine ⟨halfUp.run [x * 15000, 100000], near rfl, rfl, ?_⟩
@@ -645,16 +647,16 @@ theorem cigarettes_packs (p n m : Int) (hp : 0 ≤ p) (h : n ≤ m) :
   exact halfUp_mono (by decide) (Int.mul_le_mul_of_nonneg_right (Int.mul_le_mul_of_nonneg_left c hp) (by decide))
 
 def stampDiscountQuote : String := "a discount of 2 percent of the par value of any amount of stamps purchased during any fiscal year from July 1 through June 30 of the following year, provided the discount shall be computed on the basis of 24 cents per pack."
-def stampRate : Param := cigTax "flCigaretteStampDiscountRate" "2 percent" 2000 "210.05(3)" stampDiscountQuote "rate"
-def stampBasis : Param := cigTax "flCigaretteStampDiscountBasis" "24 cents" 24 "210.05(3)" stampDiscountQuote "cents"
+def stampRate : Param := cigTax "flCigaretteStampDiscountRate" "2 percent" 2000 "210.05(3)(a)" stampDiscountQuote "rate"
+def stampBasis : Param := cigTax "flCigaretteStampDiscountBasis" "24 cents" 24 "210.05(3)(a)" stampDiscountQuote "cents"
 def stampDiscount : Rule :=
   { fn := "FloridaCigaretteStampDiscount", title := "Discount on cigarette tax stamps", jur := "florida", cat := "excise"
-    records := ["fl-cigarette-tax"], cite := fsa "210.05(3)"
+    records := ["fl-cigarette-tax"], cite := fsa "210.05(3)(a)"
     doc := "what an agent or wholesaler keeps for affixing Florida cigarette stamps: 2% of 24 cents for each pack, whatever the stamp costs."
     inputs := [number "packs" "Packs stamped"], body := halfUp.app [v 0 * stampBasis * stampRate, rateScale] }
 
 /-- **The stamp discount is 0.48 cents a pack, not 2% of the stamp.**
-Law: s. 210.05(3): "2 percent of the par value", "provided the discount shall be computed on the basis of 24 cents per pack".
+Law: s. 210.05(3)(a): "2 percent of the par value", "provided the discount shall be computed on the basis of 24 cents per pack".
 Says: the discount is the nearest cent to packs × 0.48 cents. On 100,000 packs it is $480.00, where 2% of the full $133,900 would be $2,678.00.
 Why: the basis is an old tax rate that stayed in the law when the tax rose. Using the present rate overstates the discount more than five times. -/
 theorem stampDiscount_correct (p : Int) :
@@ -680,3 +682,397 @@ theorem tobaccoProducts_correct (x y : Int) (h : x ≤ y) :
     halfUp.run [x * 25000, 100000] + halfUp.run [x * 60000, 100000] ≤ tobaccoProducts.run [x] + 1 ∧ tobaccoProducts.run [x] ≤ tobaccoProducts.run [y] ∧ tobaccoProducts.run [x + 100] = tobaccoProducts.run [x] + 85 := by
   have e : ∀ x, tobaccoProducts.run [x] = (x * 85000 + 100000 / 2) / 100000 := fun _ => rfl
   refine ⟨near rfl, ?_, ?_, ?_, ?_⟩ <;> simp only [e, halfUp_def] <;> omega
+
+/-! ## Beer, wine and liquor -/
+
+def alc (go shown : String) (value : Int) (cite chapter quote : String) (unit : String := "cents") : Param := ⟨go, value, unit, shown, fsa cite, stat chapter, quote⟩
+def wineStill : Param := alc "flWineRate" "$2.25" 225 "564.06(1)" "564" "less than 17.259 percent alcohol by volume, there shall be paid by all manufacturers and distributors a tax at the rate of $2.25 per gallon."
+def wineStrong : Param := alc "flWineStrongRate" "$3.00" 300 "564.06(2)" "564" "containing 17.259 percent or more alcohol by volume, there shall be paid by manufacturers and distributors a tax at the rate of $3.00 per gallon."
+def wineSparkling : Param := alc "flWineSparklingRate" "$3.50" 350 "564.06(3)" "564" "As to natural sparkling wines, there shall be paid by all manufacturers and distributors a tax at the rate of $3.50 per gallon."
+def ciderRate : Param := alc "flCiderRate" "$.89" 89 "564.06(4)" "564" "there shall be paid by all manufacturers and distributors a tax at the rate of $.89 per gallon."
+def liquorRate : Param := alc "flLiquorRate" "$6.50" 650 "565.12(1)" "565" "except wines, there shall be paid by every manufacturer and distributor a tax at the rate of $6.50 per gallon."
+def liquorStrong : Param := alc "flLiquorStrongRate" "$9.53" 953 "565.12(2)" "565" "there shall be paid by every manufacturer and distributor a tax at the rate of $9.53 per gallon."
+def strengthWine : Param := alc "flStrengthFortified" "17.259 percent" 17259 "564.06(2)" "564" "As to all wines, except natural sparkling wines, containing 17.259 percent or more alcohol by volume" "rate"
+def strengthLiquor : Param := alc "flStrengthHighProof" "55.780 percent" 55780 "565.12(2)" "565" "As to beverages containing more than 55.780 percent of alcohol by volume" "rate"
+def strengthCider : Param := alc "flStrengthCider" "7 percent" 7000 "564.06(4)" "564" "not less than one-half of 1 percent of alcohol by volume and not more than 7 percent of alcohol by volume" "rate"
+def litreGallons : Param := alc "flGallonsPerLitre" "0.26417" 26417 "561.50(2)" "561" "the conversion factor of 1 liter being the equivalent of 0.26417 gallons shall be used in determining the applicable tax." "rate"
+def beerBulk : Param := alc "flBeerBulkRate" "48 cents" 48 "563.05" "563" "a tax of 48 cents per gallon upon all such beverages in bulk or in kegs or barrels"
+def beerPint : Param := alc "flBeerPintRate" "6 cents" 6 "563.05" "563" "the tax will be 6 cents on each pint or fraction thereof in the container."
+
+def beverages : Rule :=
+  { fn := "FloridaBeverageTax", title := "Florida wine, liquor and bulk beer tax", jur := "florida", cat := "excise"
+    records := ["fl-alcohol-excise"], cite := "ss. 561.50(2), 563.05, 564.06 and 565.12, Fla. Stat. (2026)"
+    doc := "the Florida tax a distributor pays per gallon on wine, cider, liquor and beer in kegs. Litres are turned into gallons with the factor the statute fixes. The federal tax is separate."
+    inputs := [qty100 "quantity" "Gallons or litres sold" 10000000000, choice "measure" "Unit of the quantity" ["Gallons", "Litres"],
+      choice "kind" "Kind of drink" ["Wine or wine cooler", "Natural sparkling wine", "Apple or pear cider", "Liquor or other drink that is not wine or beer", "Beer in bulk or kegs or barrels"],
+      ⟨"strength", "rate", 500, 100000, "Alcohol by volume in thousandths of a percent (40% is 40000)"⟩]
+    body := .letE "wine" (.ifLe strengthWine (v 3) wineStrong wineStill) <| .letE "cider" (.ifLe (v 3) strengthCider ciderRate (v 4)) <|
+      .letE "liquor" (.ifLe strengthWine (v 3) (.ifLe (v 3) strengthLiquor liquorRate liquorStrong) wineStill) <|
+      .letE "perGallon" (.ifEq (v 2) 0 (v 4) (.ifEq (v 2) 1 wineSparkling (.ifEq (v 2) 2 (v 5) (.ifEq (v 2) 3 (v 6) beerBulk)))) <|
+      .letE "gallonFactor" (.ifEq (v 1) 1 litreGallons rateScale) <| halfUp.app [v 0 * v 7 * v 8, 100 * rateScale.e] }
+
+/-- Cents per gallon by kind and strength, read off ss. 563.05, 564.06 and 565.12. -/
+def drinkRate (kind strength : Int) : Int :=
+  if kind = 0 then (if 17259 ≤ strength then 300 else 225) else if kind = 1 then 350
+  else if kind = 2 then (if strength ≤ 7000 then 89 else if 17259 ≤ strength then 300 else 225)
+  else if kind = 3 then (if strength < 17259 then 225 else if strength ≤ 55780 then 650 else 953) else 48
+theorem beverages_eval (q m k s : Int) : beverages.run [q, m, k, s] = halfUp.run [q * drinkRate k s * (if m = 1 then 26417 else 100000), 10000000] := by
+  show halfUp.run [q * (if k = 0 then (if 17259 ≤ s then 300 else 225) else if k = 1 then 350 else if k = 2 then (if s ≤ 7000 then 89 else if 17259 ≤ s then 300 else 225)
+    else if k = 3 then (if 17259 ≤ s then (if s ≤ 55780 then 650 else 953) else 225) else 48) * (if m = 1 then 26417 else 100000), 10000000] = _
+  congr 2; congr 2; unfold drinkRate
+  (repeat' split) <;> omega
+
+/-- **Florida drinks tax: gallons times the rate for kind and strength, with each strength limit on the side the statute puts it.**
+Law: s. 564.06(1) to (4): "$2.25", "17.259 percent or more" "$3.00", "$3.50", cider "not more than 7 percent" "$.89"; s. 565.12: "$6.50", and "more than 55.780 percent" "$9.53"; s. 561.50(2): "1 liter being the equivalent of 0.26417 gallons".
+Says: the tax is the nearest cent to quantity × rate, in gallons or in litres × 0.26417. 100 gallons of liquor cost $225.00 at 17.258%, $650.00 at 17.259%, still $650.00 at 55.780% and $953.00 at 55.781%. A nine-litre case of 40% liquor costs
+$15.45 and a case of table wine $5.35.
+Why: three limits, two of them inclusive on opposite sides. The Florida Tax Handbook prints the last one as "55.780% or more", which the statute does not say; the theorem follows the statute.
+Limits: rounding happens once, on the total entered. -/
+theorem beverages_correct (q k s : Int) :
+    Nearest (beverages.run [q, 0, k, s]) (q * drinkRate k s * 100000) 10000000 ∧ Nearest (beverages.run [q, 1, k, s]) (q * drinkRate k s * 26417) 10000000 ∧
+    beverages.run [10000, 0, 3, 17258] = 22500 ∧ beverages.run [10000, 0, 3, 17259] = 65000 ∧ beverages.run [10000, 0, 3, 55780] = 65000 ∧ beverages.run [10000, 0, 3, 55781] = 95300 ∧
+    beverages.run [10000, 0, 2, 7000] = 8900 ∧ beverages.run [10000, 0, 2, 7001] = 22500 ∧ beverages.run [900, 1, 3, 40000] = 1545 ∧ beverages.run [900, 1, 0, 13000] = 535 := by
+  refine ⟨?_, ?_, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  · rw [beverages_eval, ite_eq_right (by decide)]; exact near rfl
+  · rw [beverages_eval, ite_eq_left rfl]; exact near rfl
+
+/-- **A stronger drink of the same kind, or more of it, never costs less Florida tax.**
+Law: ss. 564.06 and 565.12.
+Says: for each kind, in gallons or litres, the tax does not fall when quantity or strength rises.
+Why: a limit coded the wrong way round, or two rates exchanged, would show up as a drop. -/
+theorem beverages_monotone (q r m k s t : Int) (hq : 0 ≤ q) (hr : q ≤ r) (hs : s ≤ t) : beverages.run [q, m, k, s] ≤ beverages.run [r, m, k, t] := by
+  rw [beverages_eval, beverages_eval]
+  have a : drinkRate k s ≤ drinkRate k t := by unfold drinkRate; (repeat' split) <;> omega
+  have b : 0 ≤ drinkRate k t := by unfold drinkRate; (repeat' split) <;> omega
+  have c : q * drinkRate k s ≤ r * drinkRate k t := Int.le_trans (Int.mul_le_mul_of_nonneg_left a hq) (Int.mul_le_mul_of_nonneg_right hr b)
+  exact halfUp_mono (by decide) (Int.mul_le_mul_of_nonneg_right c (by split <;> decide))
+
+def containers : Input := number "containers" "Bottles or cans of this size sold"
+def beerContainer : Rule :=
+  { fn := "FloridaBeerContainerTax", title := "Florida beer tax on bottles and cans", jur := "florida", cat := "excise"
+    records := ["fl-alcohol-excise"], cite := fsa "563.05", doc := "the Florida tax on beer in containers of less than one gallon: 6 cents for each pint or part of a pint in each container."
+    inputs := [containers, qty100 "ounces" "Fluid ounces in one container" 12799], body := v 0 * ceilDiv.app [v 1, 1600] * beerPint }
+def beerMetric : Rule :=
+  { fn := "FloridaBeerMetricContainerTax", title := "Florida beer tax on bottles and cans measured in millilitres", jur := "florida", cat := "excise"
+    records := ["fl-alcohol-excise"], cite := "ss. 561.50(2) and 563.05, Fla. Stat. (2026)"
+    doc := "the Florida tax on beer in metric containers of less than one gallon: 6 cents for each pint or part of a pint, with a litre counted as 0.26417 gallons."
+    inputs := [containers, number "millilitres" "Millilitres in one container" 3785], body := v 0 * ceilDiv.app [v 1 * 8 * litreGallons, 1000 * rateScale.e] * beerPint }
+
+/-- **Beer in cans and bottles: every started pint of every container counts, so a case of 24 twelve-ounce cans costs $1.44, not $1.08.**
+Law: s. 563.05: "48 cents per gallon" in bulk; in containers of less than one gallon "6 cents on each pint or fraction thereof in the container".
+Says: the tax is containers × started pints × 6 cents. It is never below the bulk rate for the same beer and equals it when every container holds whole pints. A half-litre bottle has 1.06 pints and pays for two.
+Why: 6 cents a pint is 48 cents a gallon, so the two rates look like one. They differ by a third for the most common can size, because a part of a pint is charged in full.
+Limits: the federal beer tax works on barrels and has no such rounding; it is a separate rule. -/
+theorem beerContainer_correct (n oz k ml : Int) (hn : 0 ≤ n) :
+    (∃ p, Ceil p oz 1600 ∧ beerContainer.run [n, oz] = n * p * 6) ∧ (∃ p, Ceil p (ml * 8 * 26417) 100000000 ∧ beerMetric.run [n, ml] = n * p * 6) ∧
+    n * oz * 48 ≤ 12800 * beerContainer.run [n, oz] ∧ 12800 * beerContainer.run [n, 1600 * k] = n * (1600 * k) * 48 ∧
+    beerContainer.run [24, 1200] = 144 ∧ halfUp.run [24 * 1200 * 48, 12800] = 108 ∧ beerMetric.run [24, 355] = 144 ∧ beerMetric.run [1, 473] = 6 ∧ beerMetric.run [1, 500] = 12 := by
+  have c := ceilDiv_ceil oz 1600 (by decide)
+  have d := ceilDiv_ceil (1600 * k) 1600 (by decide)
+  refine ⟨⟨_, c, rfl⟩, ⟨_, ceilDiv_ceil _ _ (by decide), rfl⟩, ?_, ?_, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+  · have e : beerContainer.run [n, oz] = n * ceilDiv.run [oz, 1600] * 6 := rfl
+    have g : oz ≤ ceilDiv.run [oz, 1600] * 1600 := by have := c; unfold Ceil at this; omega
+    have m := Int.mul_le_mul_of_nonneg_left g hn
+    rw [← Int.mul_assoc] at m; rw [e]; omega
+  · have e : beerContainer.run [n, 1600 * k] = n * ceilDiv.run [1600 * k, 1600] * 6 := rfl
+    have g : ceilDiv.run [1600 * k, 1600] = k := by have := d; unfold Ceil at this; omega
+    have a : n * (1600 * k) = 1600 * (n * k) := by rw [Int.mul_left_comm]
+    rw [e, g, a]; omega
+
+def allowBeer : Param := alc "flBeerAllowanceRate" "2.5 percent" 2500 "563.07" "563" "such licensed distributors shall be allowed 2.5 percent of the amount of the tax due, accounted for, and remitted to the division" "rate"
+def allowWine : Param := alc "flWineAllowanceRate" "1.9 percent" 1900 "564.06(7)" "564" "less 1.9 percent of the tax due, which shall be withheld by the distributor for keeping prescribed records" "rate"
+def allowLiquor : Param := alc "flLiquorAllowanceRate" "1.0 percent" 1000 "565.13" "565" "less 1.0 percent of the tax due, which shall be withheld by the distributor for keeping prescribed records" "rate"
+def allowTobacco : Param := alc "flTobaccoAllowanceRate" "1 percent" 1000 "210.55(7)" "210" "the distributor shall be allowed 1 percent of the amount of the tax due and accounted for and remitted to the division" "rate"
+def distributorAllowance : Rated :=
+  { fn := "FloridaDistributorAllowance", title := "Distributor's allowance for collecting drinks and tobacco tax", jur := "florida", cat := "excise"
+    records := ["fl-alcohol-excise", "fl-other-tobacco-tax"], cite := "ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)"
+    doc := "the part of the tax a distributor keeps for keeping records and paying on time. A late payment loses it."
+    input := amt "taxDue" "Tax due and paid on time", kind := ("product", "Kind of product"), first := ⟨"Beer", allowBeer, []⟩
+    rest := [⟨"Wine", allowWine, []⟩, ⟨"Liquor", allowLiquor, []⟩, ⟨"Tobacco products other than cigarettes and cigars", allowTobacco, []⟩], per := rateScale }
+def breakWine : Param := alc "flWineBreakageRate" "0.49 percent" 490 "561.1215(1)(a)1." "561" "For vinous beverage sales, 0.49 percent of gross tax." "rate"
+def breakLiquor : Param := alc "flLiquorBreakageRate" "0.15 percent" 150 "561.1215(1)(a)2." "561" "For spirituous beverage sales, 0.15 percent of gross tax." "rate"
+def breakBeer : Param := alc "flBeerBreakageRate" "0.20 percent" 200 "561.1215(1)(a)3." "561" "For malt beverage sales, 0.20 percent of gross tax or the actual breakage or spoliation." "rate"
+def breakage : Rated :=
+  { fn := "FloridaBreakageDeduction", title := "Deduction for broken and spoiled drinks", jur := "florida", cat := "excise"
+    records := ["fl-alcohol-excise"], cite := fsa "561.1215"
+    doc := "the flat deduction from a distributor's monthly drinks tax for breakage, spoilage, evaporation and expiry. A beer distributor may choose the actual loss instead, for a calendar year at a time."
+    input := amt "grossTax" "Gross tax of the month on this kind of drink", kind := ("product", "Kind of drink"), first := ⟨"Wine", breakWine, []⟩
+    rest := [⟨"Liquor", breakLiquor, []⟩, ⟨"Beer", breakBeer, []⟩], per := rateScale }
+
+theorem half_at_most (t k : Int) (ht : 0 ≤ t) (hk : k ≤ 20000) : 2 * ((t * k + 100000 / 2) / 100000) ≤ t := by
+  have m := Int.mul_le_mul_of_nonneg_left hk ht
+  omega
+
+/-- **What a distributor may keep: a small percentage by product, never more than the tax itself.**
+Law: s. 563.07 "2.5 percent", s. 564.06(7) "1.9 percent", s. 565.13 "1.0 percent", s. 210.55(7) "1 percent" of the tax due; s. 561.1215(1)(a): "0.49 percent", "0.15 percent" and "0.20 percent" of gross tax.
+Says: each amount is the nearest cent to tax × rate for its product, and allowance and breakage deduction together never exceed the tax.
+Why: seven percentages that differ by product are easily exchanged, and the rates run in the opposite order to the tax: liquor, taxed most, earns least.
+Limits: whether the allowance is computed on the tax before or after the breakage deduction is not stated in the text read; the caller chooses the amount. -/
+theorem distributor_correct (t : Int) (ht : 0 ≤ t) :
+    Nearest (distributorAllowance.rule.run [t, 0]) (t * 2500) 100000 ∧ Nearest (distributorAllowance.rule.run [t, 1]) (t * 1900) 100000 ∧ Nearest (distributorAllowance.rule.run [t, 2]) (t * 1000) 100000 ∧
+    Nearest (distributorAllowance.rule.run [t, 3]) (t * 1000) 100000 ∧ Nearest (breakage.rule.run [t, 0]) (t * 490) 100000 ∧ Nearest (breakage.rule.run [t, 1]) (t * 150) 100000 ∧ Nearest (breakage.rule.run [t, 2]) (t * 200) 100000 ∧
+    distributorAllowance.rule.run [t, 1] + breakage.rule.run [t, 0] ≤ t ∧ distributorAllowance.rule.run [t, 2] + breakage.rule.run [t, 1] ≤ t ∧ distributorAllowance.rule.run [t, 0] + breakage.rule.run [t, 2] ≤ t := by
+  have a : distributorAllowance.rule.run [t, 1] = (t * 1900 + 100000 / 2) / 100000 ∧ distributorAllowance.rule.run [t, 2] = (t * 1000 + 100000 / 2) / 100000 ∧ distributorAllowance.rule.run [t, 0] = (t * 2500 + 100000 / 2) / 100000 :=
+    ⟨rfl, rfl, rfl⟩
+  have b : breakage.rule.run [t, 0] = (t * 490 + 100000 / 2) / 100000 ∧ breakage.rule.run [t, 1] = (t * 150 + 100000 / 2) / 100000 ∧ breakage.rule.run [t, 2] = (t * 200 + 100000 / 2) / 100000 := ⟨rfl, rfl, rfl⟩
+  -- Each part is at most half of the tax, so two parts never exceed it.
+  have h1 := half_at_most t 1900 ht (by decide)
+  have h2 := half_at_most t 1000 ht (by decide)
+  have h3 := half_at_most t 2500 ht (by decide)
+  have h4 := half_at_most t 490 ht (by decide)
+  have h5 := half_at_most t 150 ht (by decide)
+  have h6 := half_at_most t 200 ht (by decide)
+  exact ⟨near rfl, near rfl, near rfl, near rfl, near rfl, near rfl, near rfl, by rw [a.1, b.1]; omega, by rw [a.2.1, b.2.1]; omega, by rw [a.2.2, b.2.2]; omega⟩
+
+/-! ## Slot machines and cardrooms -/
+
+def gamingAct : String := "florida/sessionlaws/ch2026-239.txt"
+def slotNow : Param := ⟨"flSlotRate", 34000, "rate", "34 percent", fsa "551.106(2)(a)", stat "551", "The tax rate on slot machine revenues at each facility shall be 34 percent."⟩
+def slotBefore : Param := ⟨"flSlotRateBeforeJuly2026", 35000, "rate", "35 percent", "s. 551.106(2)(a), Fla. Stat. (2025); ch. 2026-239, s. 36, Laws of Fla. (35 struck out)", gamingAct,
+  "The tax rate on slot machine revenues at each facility shall be 34 35 percent."⟩
+def cardNow : Param := ⟨"flCardroomRate", 5000, "rate", "5 percent", fsa "849.086(13)(a)", stat "849", "shall pay a tax to the state of 5 percent of the cardroom operation’s monthly gross receipts."⟩
+def cardBefore : Param := ⟨"flCardroomRateBeforeJuly2026", 8000, "rate", "8 percent", "s. 849.086(13)(a), Fla. Stat. (2025); ch. 2026-239, s. 40, Laws of Fla. (8 struck out)", gamingAct,
+  "Each cardroom operator shall pay a tax to the state of 5 8 percent of the cardroom operation’s monthly gross receipts."⟩
+def gamingPeriod : String × String := ("period", "When the revenue was earned")
+def slotTax : Rated :=
+  { fn := "FloridaSlotMachineTax", title := "Slot machine revenue tax", jur := "florida", cat := "excise"
+    records := ["fl-slot-machine-tax"], cite := "s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws of Fla."
+    doc := "the monthly tax a licensed pari-mutuel facility in Miami-Dade or Broward pays on slot machine revenue: 34% from July 1, 2026 and 35% before."
+    input := amt "revenue" "Slot machine revenue of the facility", kind := gamingPeriod, first := ⟨"From July 1 2026", slotNow, []⟩, rest := [⟨"Before July 1 2026", slotBefore, []⟩], per := rateScale }
+def cardroomTax : Rated :=
+  { fn := "FloridaCardroomTax", title := "Cardroom gross receipts tax", jur := "florida", cat := "excise"
+    records := ["fl-cardroom-tax"], cite := "s. 849.086(13)(a), Fla. Stat. (2026); ch. 2026-239, s. 40, Laws of Fla."
+    doc := "the monthly tax a cardroom operator pays on gross receipts: 5% from July 1, 2026 and 8% before."
+    input := amt "receipts" "Gross receipts of the cardroom for the month", kind := gamingPeriod, first := ⟨"From July 1 2026", cardNow, []⟩, rest := [⟨"Before July 1 2026", cardBefore, []⟩], per := rateScale }
+
+/-- **Slot machines 34% and cardrooms 5% since July 1, 2026, down from 35% and 8%.**
+Law: s. 551.106(2)(a): "shall be 34 percent"; s. 849.086(13)(a): "a tax to the state of 5 percent of the cardroom operation’s monthly gross receipts"; ch. 2026-239, ss. 36, 40 and 45.
+Says: each tax is the nearest cent to the month's amount times the rate of its period, and the new rates never give a higher tax. On $1,000,000 the slot tax fell from $350,000 to $340,000 and the cardroom tax from $80,000 to $50,000.
+Why: in the plain text of the act the new and the struck number stand side by side, "34 35 percent" and "5 8 percent", without marks. Read as a rise, the rates would be exchanged. The act's title ("revising downward"), the codified text and
+the Florida Tax Handbook settle the direction. -/
+theorem gaming_correct (x : Int) (hx : 0 ≤ x) :
+    Nearest (slotTax.rule.run [x, 0]) (x * 34000) 100000 ∧ Nearest (slotTax.rule.run [x, 1]) (x * 35000) 100000 ∧ Nearest (cardroomTax.rule.run [x, 0]) (x * 5000) 100000 ∧ Nearest (cardroomTax.rule.run [x, 1]) (x * 8000) 100000 ∧
+    slotTax.rule.run [x, 0] ≤ slotTax.rule.run [x, 1] ∧ cardroomTax.rule.run [x, 0] ≤ cardroomTax.rule.run [x, 1] ∧
+    slotTax.rule.run [100000000, 0] = 34000000 ∧ slotTax.rule.run [100000000, 1] = 35000000 ∧ cardroomTax.rule.run [100000000, 0] = 5000000 ∧ cardroomTax.rule.run [100000000, 1] = 8000000 := by
+  have a : slotTax.rule.run [x, 0] = (x * 34000 + 100000 / 2) / 100000 ∧ slotTax.rule.run [x, 1] = (x * 35000 + 100000 / 2) / 100000 := ⟨rfl, rfl⟩
+  have b : cardroomTax.rule.run [x, 0] = (x * 5000 + 100000 / 2) / 100000 ∧ cardroomTax.rule.run [x, 1] = (x * 8000 + 100000 / 2) / 100000 := ⟨rfl, rfl⟩
+  refine ⟨near rfl, near rfl, near rfl, near rfl, ?_, ?_, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩ <;> simp only [a.1, a.2, b.1, b.2] <;> omega
+
+def slotLicence : Param := ⟨"flSlotLicenceFee", 200000000, "cents", "$2 million", fsa "551.106(1)(a)", stat "551", "The licensee must pay the commission a nonrefundable license fee of $2 million for the succeeding 12 months of licensure."⟩
+def slotProgramme : Param := ⟨"flSlotGamblingProgrammeFee", 25000000, "cents", "$250,000", fsa "551.118(3)", stat "551", "shall be funded from an annual nonrefundable regulatory fee of $250,000 paid by the licensee to the commission."⟩
+def tableFee : Param := ⟨"flCardroomTableFee", 100000, "cents", "$1,000", fsa "849.086(5)(e)", stat "849", "The annual cardroom license fee for each facility shall be $1,000 for each table to be operated at the cardroom."⟩
+def slotFees : Rule :=
+  { fn := "FloridaSlotMachineYearlyFees", title := "Yearly fees of a slot machine licence", jur := "florida", cat := "fee"
+    records := ["fl-slot-machine-tax"], cite := "ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)"
+    doc := "the $2 million yearly licence fee of a slot machine facility and the $250,000 fee for the compulsive gambling programme. Thoroughbred permitholders in compliance, and some others from July 2026, are free of the licence fee."
+    inputs := [choice "exempt" "Is the facility free of the yearly licence fee" ["No", "Yes"]]
+    body := .letE "licence" (.ifEq (v 0) 1 0 slotLicence) <| v 1 + slotProgramme }
+def slotShare : Rule :=
+  { fn := "FloridaSlotShortfallShare", title := "Slot machine shortfall surcharge", jur := "florida", cat := "excise"
+    records := ["fl-slot-machine-tax"], cite := fsa "551.106(2)(a)"
+    doc := "the surcharge each slot machine licensee owes when all licensees together paid less tax in a state fiscal year than in 2008-2009: the shortfall divided by the number of licensed facilities."
+    inputs := [amt "baseTax" "Tax all licensees paid for state fiscal year 2008-2009", amt "yearTax" "Tax all licensees paid for the fiscal year", number "facilities" "Facilities licensed to operate slot machines in the year" 100 1]
+    body := halfUp.app [.max 0 (v 0 - v 1), v 2] }
+def cardroomTables : Rule :=
+  { fn := "FloridaCardroomTableFee", title := "Yearly cardroom licence fee", jur := "florida", cat := "fee"
+    records := ["fl-cardroom-tax"], cite := fsa "849.086(5)(e)", doc := "the yearly licence fee of a cardroom, $1,000 for each table."
+    inputs := [number "tables" "Tables to be operated" 10000], body := v 0 * tableFee }
+
+/-- **Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall.**
+Law: s. 551.106(1)(a): "a nonrefundable license fee of $2 million"; s. 551.118(3): "an annual nonrefundable regulatory fee of $250,000"; s. 849.086(5)(e); s. 551.106(2)(a): the share is found "by dividing the number 1 by the number of facilities".
+Says: the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most
+half a cent per facility.
+Why: a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.
+Limits: the statute also prints "$3 million" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input. -/
+theorem gamingFees_correct (b y n : Int) (hn : 0 < n) :
+    slotFees.run [0] = 225000000 ∧ slotFees.run [1] = 25000000 ∧ cardroomTables.run [n] = 100000 * n ∧ Nearest (slotShare.run [b, y, n]) (max 0 (b - y)) n ∧ (b ≤ y → slotShare.run [b, y, n] = 0) ∧
+    2 * (slotShare.run [b, y, n] * n) ≤ 2 * max 0 (b - y) + n ∧ 2 * max 0 (b - y) ≤ 2 * (slotShare.run [b, y, n] * n) + n := by
+  have c : Nearest (slotShare.run [b, y, n]) (max 0 (b - y)) n := near rfl hn
+  have d := c
+  unfold Nearest at d
+  refine ⟨by decide +kernel, by decide +kernel, Int.mul_comm _ _, c, fun h => ?_, ?_, ?_⟩
+  · show (max 0 (b - y) + n / 2) / n = 0
+    rw [show max 0 (b - y) = 0 by omega, Int.zero_add]
+    exact Int.ediv_eq_zero_of_lt (by omega) (by omega)
+  all_goals
+    have m : 2 * n * slotShare.run [b, y, n] = 2 * (slotShare.run [b, y, n] * n) := by rw [Int.mul_assoc, Int.mul_comm n]
+    rw [m] at d
+    omega
+
+def admissionRate : Param := ⟨"flCardroomAdmissionRate", 15000, "rate", "15 percent", fsa "849.086(13)(b)", stat "849", "An admission tax equal to 15 percent of the admission charge for entrance to the licensee’s cardroom facility, or 10 cents, whichever is greater"⟩
+def admissionLeast : Param := ⟨"flCardroomAdmissionLeast", 10, "cents", "10 cents", fsa "849.086(13)(b)", stat "849", "An admission tax equal to 15 percent of the admission charge for entrance to the licensee’s cardroom facility, or 10 cents, whichever is greater"⟩
+def cardroomAdmission : Rule :=
+  { fn := "FloridaCardroomAdmissionTax", title := "Cardroom admission tax", jur := "florida", cat := "excise"
+    records := ["fl-cardroom-tax"], cite := fsa "849.086(13)(b)"
+    doc := "the tax on each person who enters a cardroom that charges a separate admission: 15% of the charge, at least 10 cents. Guests with free passes count at the regular charge; without a separate charge there is no tax."
+    inputs := [number "people" "People admitted, with guests on free passes" 100000000, amt "charge" "Regular admission charge for the cardroom" 10000000]
+    body := .letE "perPerson" (.ifEq (v 1) 0 0 (.max (atRate (v 1) admissionRate) admissionLeast)) <| v 0 * v 2 }
+
+/-- **Cardroom admission: 15% a head, at least a dime, and nothing without a charge.**
+Law: s. 849.086(13)(b): "15 percent of the admission charge ..., or 10 cents, whichever is greater, is imposed on each person entering the cardroom"; it applies "only if a separate admission fee is charged".
+Says: for any charge above zero the tax per person is the larger of 10 cents and the nearest cent to 15%; the dime decides up to a charge of 69 cents, and at 70 cents the tax is 11 cents. With no charge the tax is zero.
+Why: a free cardroom owes nothing while one that charges a cent owes a dime a head. The usual max(15%, 10 cents), without that test, would bill every cardroom that lets people in free. -/
+theorem cardroomAdmission_correct (n c : Int) :
+    cardroomAdmission.run [n, 0] = 0 ∧ (0 < c → ∃ a, Nearest a (c * 15000) 100000 ∧ cardroomAdmission.run [n, c] = n * max a 10) ∧ (0 < c → c ≤ 69 → cardroomAdmission.run [n, c] = n * 10) ∧ cardroomAdmission.run [n, 70] = n * 11 := by
+  have e : cardroomAdmission.run [n, c] = n * (if c = 0 then 0 else max ((c * 15000 + 100000 / 2) / 100000) 10) := rfl
+  refine ⟨Int.mul_zero n, fun h => ⟨halfUp.run [c * 15000, 100000], near rfl, ?_⟩, fun h k => ?_, rfl⟩
+  · rw [e, ite_eq_right (by omega)]; rfl
+  · rw [e, ite_eq_right (by omega), show max ((c * 15000 + 100000 / 2) / 100000) 10 = 10 by omega]
+
+/-! ## Vehicle dealers, aircraft, asphalt, communications, tanks and parking -/
+
+def warrantyFee : Param := ⟨"flVehicleWarrantyFee", 200, "cents", "$2", fsa "681.117(1)", stat "681", "A $2 fee shall be collected by a motor vehicle dealer, or by a person engaged in the business of leasing motor vehicles"⟩
+def plateTax : Param := ⟨"flDealerPlateTax", 2700, "cents", "$27", fsa "212.0601(1)", ch212, "shall pay an annual use tax of $27 for each dealer license plate purchased under that subsection"⟩
+def vehicleWarranty : Rule :=
+  { fn := "FloridaVehicleWarrantyFee", title := "Motor vehicle warranty (lemon law) fee", jur := "florida", cat := "fee"
+    records := ["fl-lemon-law-fee"], cite := fsa "681.117(1)", doc := "the $2 fee a dealer or leasing company collects from the consumer on each motor vehicle sold or leased."
+    inputs := [number "vehicles" "Vehicles sold or leased to consumers"], body := v 0 * warrantyFee }
+def dealerPlates : Rule :=
+  { fn := "FloridaDealerPlateTax", title := "Use tax on dealer licence plates", jur := "florida", cat := "sales"
+    records := ["fl-sales-dealer-plates"], cite := fsa "212.0601(1)", doc := "the yearly $27 use tax a motor vehicle dealer pays for each dealer licence plate, on top of the licence tax."
+    inputs := [number "plates" "Dealer licence plates bought in the year"], body := v 0 * plateTax }
+
+/-- **Vehicle dealers: $2 a vehicle and $27 a plate, exactly.**
+Law: s. 681.117(1): "A $2 fee shall be collected by a motor vehicle dealer"; s. 212.0601(1): "an annual use tax of $27 for each dealer license plate purchased".
+Says: 500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.
+Why: both are plain counts, so what matters is the unit and that returns for parts of a year add up. -/
+theorem vehicleDealer_correct (n m : Int) :
+    vehicleWarranty.run [n] = 200 * n ∧ dealerPlates.run [n] = 2700 * n ∧ vehicleWarranty.run [500] = 100000 ∧ dealerPlates.run [10] = 27000 ∧
+    vehicleWarranty.run [n + m] = vehicleWarranty.run [n] + vehicleWarranty.run [m] ∧ dealerPlates.run [n + m] = dealerPlates.run [n] + dealerPlates.run [m] :=
+  ⟨Int.mul_comm _ _, Int.mul_comm _ _, by decide +kernel, by decide +kernel, Int.add_mul _ _ _, Int.add_mul _ _ _⟩
+
+def aircraftCap : Param := ⟨"flFractionalAircraftCap", 30000, "cents", "$300", fsa "212.0597", ch212, "is limited to $300 on the sale or use in this state of a fractional ownership interest in aircraft pursuant to a fractional aircraft ownership program."⟩
+def fractionalAircraft : Rule :=
+  { fn := "FloridaFractionalAircraftTax", title := "Sales tax on a share in an aircraft", jur := "florida", cat := "sales"
+    records := ["fl-sales-fractional-aircraft"], cite := fsa "212.0597"
+    doc := "sales or use tax, with county surtax, on a share in an aircraft under a fractional ownership programme. It is never more than $300."
+    inputs := [amt "price" "Total paid for the share, with monthly management or maintenance fees", ⟨"surtaxRate", "rate", 0, 2500, "County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%)"⟩]
+    body := .min (salesTax.app [v 0, v 1, 0]) aircraftCap }
+
+/-- **A share in an aircraft never bears more than $300, and the $5,000 surtax limit cannot matter.**
+Law: s. 212.0597: the tax "including any discretionary sales surtax under s. 212.055, is limited to $300".
+Says: the tax is the smaller of $300 and the ordinary sales tax. It is the same whether or not the county surtax stops at $5,000, because 6% of $5,000 is already $300. From $5,000 on it is exactly $300.
+Why: it is not clear whether a share in an aircraft is a single item of tangible property, on which the surtax limit depends. The theorem shows that the question has no effect, so the rule does not ask it. -/
+theorem fractionalAircraft_correct (p r : Int) (hp : 0 ≤ p) (hr : 0 ≤ r) :
+    fractionalAircraft.run [p, r] ≤ 30000 ∧ fractionalAircraft.run [p, r] = min (salesTax.run [p, r, 0]) 30000 ∧ fractionalAircraft.run [p, r] = min (salesTax.run [p, r, 1]) 30000 ∧
+    (500000 ≤ p → fractionalAircraft.run [p, r] = 30000) := by
+  have e : fractionalAircraft.run [p, r] = min ((p * 6000 + p * r + 100000 / 2) / 100000) 30000 := rfl
+  have f : salesTax.run [p, r, 1] = (p * 6000 + min p 500000 * r + 100000 / 2) / 100000 := rfl
+  have a := Int.mul_nonneg hp hr
+  have b : 0 ≤ min p 500000 * r := Int.mul_nonneg (by omega) hr
+  refine ⟨by rw [e]; omega, rfl, ?_, fun h => by rw [e]; omega⟩
+  rw [e, f]
+  by_cases h : p ≤ 500000
+  · rw [Int.min_eq_left h]
+  · omega
+
+def asphaltNow : Param := ⟨"flAsphaltIndex2026", 119, "cents", "$1.19", "s. 212.06(1)(c)1., Fla. Stat. (2026); TIP 26A01-02", flPub "TIP_26A01-02", "will increase from $1.16 per ton to $1.19 per ton."⟩
+def asphaltBefore : Param := ⟨"flAsphaltIndex2025", 116, "cents", "$1.16", "s. 212.06(1)(c)1., Fla. Stat. (2026); TIP 26A01-02", flPub "TIP_26A01-02", "will increase from $1.16 per ton to $1.19 per ton."⟩
+def asphalt : Rule :=
+  { fn := "FloridaAsphaltTax", title := "Use tax on asphalt a contractor makes", jur := "florida", cat := "sales"
+    records := ["fl-sales-asphalt"], cite := "s. 212.06(1)(c), Fla. Stat. (2026); TIP 26A01-02"
+    doc := "use tax on asphalt a contractor makes for its own jobs: 6% and the county surtax on ingredients and their transport to the plant, plus an indexed amount per ton. Public works for a government do not bear the indexed amount."
+    inputs := [amt "ingredients" "Cost of ingredients on which no tax was paid", amt "transport" "Cost of bringing them to the plant on which no tax was paid",
+      ⟨"surtaxRate", "rate", 0, 2500, "County surtax rate per 100,000 (Miami-Dade in 2026: 1000, which is 1%)"⟩, qty100 "tons" "Tons of asphalt made" 1000000000,
+      choice "period" "Month in which the asphalt is made" ["July 2026 to June 2027", "July 2025 to June 2026"], choice "publicWorks" "Made for a federal or state or local government public works project" ["No", "Yes"]]
+    body := .letE "index" (.ifEq (v 4) 0 asphaltNow asphaltBefore) <| .letE "perTon" (.ifEq (v 5) 1 0 (v 6)) <|
+      halfUp.app [(v 0 + v 1) * (salesRate.e + v 2) + v 3 * v 7 * 1000, rateScale] }
+
+/-- **Asphalt: 6% and surtax on what goes in, $1.19 a ton on what comes out, rounded once.**
+Law: s. 212.06(1)(c)1.: "an indexed tax of 38 cents per ton", adjusted each July 1 and "rounded to the nearest cent"; 2.: public works are "exempt from the indexed tax"; TIP 26A01-02: "from $1.16 per ton to $1.19 per ton".
+Says: the tax is the nearest cent to (ingredients + transport) × (6% + surtax) + tons × $1.19, or × $1.16 before July 2026, without the last part for public works. In Miami-Dade, $20,000 of ingredients, $1,000 of transport and 500 tons cost
+$1,470 + $595 = $2,065.
+Why: the exemption for public works covers only the amount per ton. Treating the whole tax as exempt is the natural misreading.
+Limits: no $5,000 surtax limit is applied, because the Department's instruction applies the surtax to the whole cost. -/
+theorem asphalt_correct (a b r t : Int) :
+    Nearest (asphalt.run [a, b, r, t, 0, 0]) ((a + b) * (6000 + r) + t * 119 * 1000) 100000 ∧ Nearest (asphalt.run [a, b, r, t, 1, 0]) ((a + b) * (6000 + r) + t * 116 * 1000) 100000 ∧
+    Nearest (asphalt.run [a, b, r, t, 0, 1]) ((a + b) * (6000 + r)) 100000 ∧ asphalt.run [2000000, 100000, 1000, 50000, 0, 0] = 206500 ∧ asphalt.run [2000000, 100000, 1000, 50000, 0, 1] = 147000 := by
+  refine ⟨near rfl, near rfl, ?_, by decide +kernel, by decide +kernel⟩
+  have e : asphalt.run [a, b, r, t, 0, 1] = halfUp.run [(a + b) * (6000 + r) + t * 0 * 1000, 100000] := rfl
+  rw [Int.mul_zero, Int.zero_mul, Int.add_zero] at e
+  exact near e
+
+def commAllowance : Param := ⟨"flCommunicationsAllowance", 750, "rate", "0.75 percent", fsa "202.28(1)", stat "202", "shall be allowed to deduct 0.75 percent of the amount of the tax due and accounted for and remitted to the department."⟩
+def commReduced : Param := ⟨"flCommunicationsAllowanceReduced", 250, "rate", "0.25 percent", fsa "202.22(6)(b)1.", stat "202", "shall be 0.25 percent of that portion of the tax due and accounted for and remitted to the department"⟩
+def dealerAllowance : Rated :=
+  { fn := "FloridaCommunicationsAllowance", title := "Communications dealer's collection allowance", jur := "florida", cat := "sales"
+    records := ["fl-communications-dealer-allowance"], cite := "ss. 202.22(6)(b) and 202.28(1), Fla. Stat. (2026)"
+    doc := "the part of the communications services tax a dealer keeps when it files and pays on time. The full allowance needs one of the address databases the statute approves."
+    input := amt "taxDue" "Tax due on the part of the return with this method", kind := ("method", "How customer addresses are assigned to local governments")
+    first := ⟨"By an approved database or method", commAllowance, []⟩, rest := [⟨"By another method", commReduced, []⟩], per := rateScale }
+
+/-- **Communications dealers keep 0.75% of the tax, or a third of that without an approved address method.**
+Law: s. 202.28(1): "0.75 percent of the amount of the tax due"; s. 202.22(6)(b)1.: "0.25 percent of that portion of the tax due" attributable to another method.
+Says: each allowance is the nearest cent to tax × rate, and the full rate is exactly three times the reduced one. On $100,000 of tax they are $750 and $250.
+Why: a dealer who uses both methods applies each rate to its part, so the rule takes one part at a time.
+Limits: unlike the sales tax allowance it has no $30 ceiling; a late or incomplete return can lose it. -/
+theorem dealerAllowance_correct (t : Int) :
+    Nearest (dealerAllowance.rule.run [t, 0]) (t * 750) 100000 ∧ Nearest (dealerAllowance.rule.run [t, 1]) (t * 250) 100000 ∧ commAllowance.value = 3 * commReduced.value ∧
+    dealerAllowance.rule.run [10000000, 0] = 75000 ∧ dealerAllowance.rule.run [10000000, 1] = 25000 := ⟨near rfl, near rfl, by decide, by decide +kernel, by decide +kernel⟩
+
+def tankParam (go shown : String) (value : Int) (item quote : String) : Param := ⟨go, value, "cents", shown, fsa ("376.303(1)(b)2." ++ item), stat "376", quote⟩
+def tankNew : Param := tankParam "flTankRegistrationFee" "$50" 5000 "a." "For new facilities, an initial registration fee of $50 per tank is due and payable within 30 days after receipt of notification by the department."
+def tankReplaced : Param := tankParam "flTankReplacementFee" "$25" 2500 "b." "a tank replacement fee of $25 per tank is due and payable within 30 days after receipt of notification by the department."
+def tankYearly : Param := tankParam "flTankRenewalFee" "$25" 2500 "c." "An annual renewal fee of $25 per tank is due and payable by July 1 of each year"
+def tankLate : Param := tankParam "flTankLateFee" "$20" 2000 "d." "the registrant must pay an additional fee of $20 for each tank with respect to which any payment is delinquent."
+def tankInput (name doc : String) : Input := number name doc 1000000
+def storageTanks : Rule :=
+  { fn := "FloridaStorageTankFee", title := "Storage tank registration fees", jur := "florida", cat := "fee"
+    records := ["fl-storage-tank-fees"], cite := fsa "376.303(1)(b)2."
+    doc := "state registration fees for petroleum and chemical storage tanks. Tanks of 110 gallons or less away from homes and farm tanks of 550 gallons or less owe no renewal fee. Bulk product facilities have their own fee and are not covered."
+    inputs := [tankInput "newTanks" "Tanks registered at a new facility", tankInput "replacedTanks" "Tanks replaced", tankInput "renewedTanks" "Tanks renewed on July 1", tankInput "lateTanks" "Tanks with a payment more than 30 days late"]
+    body := v 0 * tankNew + v 1 * tankReplaced + v 2 * tankYearly + v 3 * tankLate }
+
+/-- **Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late.**
+Law: s. 376.303(1)(b)2.: "$50 per tank", "$25 per tank", "An annual renewal fee of $25 per tank", "an additional fee of $20 for each tank with respect to which any payment is delinquent".
+Says: the total is the exact sum of the four; a station with four tanks pays $200 to register and $100 a year, or $180 if the renewal is late.
+Why: being late costs 80% of the yearly fee, a flat sum per tank and not interest. -/
+theorem storageTanks_correct (a b c d : Int) :
+    storageTanks.run [a, b, c, d] = 5000 * a + 2500 * b + 2500 * c + 2000 * d ∧ storageTanks.run [4, 0, 0, 0] = 20000 ∧ storageTanks.run [0, 0, 4, 0] = 10000 ∧ storageTanks.run [0, 0, 4, 4] = 18000 := by
+  have e : storageTanks.run [a, b, c, d] = a * 5000 + b * 2500 + c * 2500 + d * 2000 := rfl
+  refine ⟨by rw [e]; omega, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+def parkingCeiling : Param := ⟨"flParkingSurchargeCeiling", 15000, "rate", "15 percent", fsa "166.271(1)", stat "166", "a discretionary per vehicle surcharge of up to 15 percent of the amount charged for the sale, lease, or rental of space at parking facilities within the municipality"⟩
+def miamiParking : Rule :=
+  { fn := "MiamiParkingSurcharge", title := "City of Miami parking surcharge", jur := "miami-dade", cat := "sales"
+    records := ["mdc-miami-parking-surcharge"], cite := fsa "166.271"
+    doc := "the surcharge a city may add to what a public parking facility charges for one vehicle. Enter the rate the city ordinance sets; state law allows at most 15%, and the rule never goes above that."
+    inputs := [amt "charge" "Amount charged for one vehicle", ⟨"cityRate", "rate", 0, 100000, "Rate in the city ordinance per 100,000 (15% is 15000)"⟩]
+    body := atRate (v 0) (.min (v 1) parkingCeiling) }
+
+/-- **City parking surcharge: the city's rate, but never more than the state's 15%.**
+Law: s. 166.271(1): "a discretionary per vehicle surcharge of up to 15 percent of the amount charged".
+Says: up to 15% the surcharge is the nearest cent to charge × city rate; above, it is what 15% gives. A $20 space at 15% bears $3.00.
+Why: the archive holds the state ceiling but not the city ordinance, so the rate is an input and only the ceiling is a constant. A wrong entry cannot produce an unlawful surcharge.
+Limits: that Miami levies the surcharge, and at which rate, must be read in the city code; airports, seaports and county buildings are outside it. -/
+theorem miamiParking_correct (x r : Int) (hx : 0 ≤ x) :
+    (r ≤ 15000 → Nearest (miamiParking.run [x, r]) (x * r) 100000) ∧ (15000 ≤ r → miamiParking.run [x, r] = miamiParking.run [x, 15000]) ∧ miamiParking.run [x, r] ≤ miamiParking.run [x, 15000] ∧ miamiParking.run [2000, 15000] = 300 := by
+  have e : ∀ r, miamiParking.run [x, r] = halfUp.run [x * min r 15000, 100000] := fun _ => rfl
+  refine ⟨fun h => ?_, fun h => ?_, ?_, by decide +kernel⟩
+  · exact near (by rw [e, Int.min_eq_left h])
+  · rw [e, e, Int.min_eq_right h]; rfl
+  · rw [e, e]; exact halfUp_mono (by decide) (Int.mul_le_mul_of_nonneg_left (by omega) hx)
+
+/-! ## The lists -/
+
+def industryParams : List Param :=
+  [polCoastal, polInland, polSolvent, polMotorOil, polBarrel, polAmmonia, polPerc, lowSolvent, lowMotorOil, lowBarrel, inland30, inland60, fund50, fund100, fund150,
+   tierOne, tierTwo, tierThree, tierLow, tierHigh, mineralValue, lakeBeltRate, farm26, farm27, farm30, farm36, farmBasin,
+   orangeFresh, orangeProcessed, grapefruitFresh, grapefruitProcessed, specialtyFresh, specialtyProcessed, orangeBox, grapefruitBox, tangerineBox, hybridBox,
+   salaryRate, creditCeiling, fireRate, fireSurcharge, cityFire, cityFireShare, cityPolice, cityPoliceShare,
+   cigSmall, cigLarge, cigLong, cigOther, surSmall, surLarge, surLong, surOther, packHalf, packFull, stampRate, stampBasis, tobTax, tobSurcharge,
+   wineStill, wineStrong, wineSparkling, ciderRate, liquorRate, liquorStrong, strengthWine, strengthLiquor, strengthCider, litreGallons, beerBulk, beerPint,
+   slotLicence, slotProgramme, tableFee, admissionRate, admissionLeast, warrantyFee, plateTax, aircraftCap, asphaltNow, asphaltBefore, tankNew, tankReplaced, tankYearly, tankLate, parkingCeiling] ++
+  oilValue.params ++ gasProduction.params ++ sulfurProduction.params ++ mineralTons.params ++ premiumTax.params ++ firePart.params ++ compAdministration.params ++ compDisability.params ++
+  distributorAllowance.params ++ breakage.params ++ slotTax.params ++ cardroomTax.params ++ dealerAllowance.params
+
+def industryRules : List Rule :=
+  [pollutants.rule, waterQuality, inland, perchloroethylene, oilValue.rule, tieredOil, gasProduction.rule, sulfurProduction.rule, solidMinerals.rule, mineralTons.rule, lakeBelt,
+   evergladesFarm, basinFarm, citrus, citrusWeight, premiumTax.rule, salaryCredit, premiumNet, firePart.rule, fireMarshal.rule, fireCommercial.rule, cityFireTax, cityPoliceTax,
+   compAdministration.rule, compDisability.rule, cigarettes, stampDiscount, tobaccoProducts, beverages, beerContainer, beerMetric, distributorAllowance.rule, breakage.rule,
+   slotTax.rule, slotFees, slotShare, cardroomTax.rule, cardroomAdmission, cardroomTables, vehicleWarranty, dealerPlates, fractionalAircraft, asphalt, dealerAllowance.rule, storageTanks, miamiParking]
+
+/-- Within the stated input ranges no rule of this file can overflow 64 bits, divide by zero or divide a negative number. -/
+theorem industry_safe : industryRules.all (·.safe) = true := by decide +kernel
+
+end TaxKernel.Florida

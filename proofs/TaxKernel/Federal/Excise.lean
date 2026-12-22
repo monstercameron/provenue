@@ -823,7 +823,7 @@ def nfaYear : Rated :=
     first := ⟨"Importer or manufacturer", nfaBig, []⟩, rest := [⟨"Importer or manufacturer with gross receipts under $500000 last year", nfaSmall, []⟩, ⟨"Dealer", nfaDealer, []⟩]
     per := ucentsPerCent }
 
-/-- **Taxes per piece in whole cents are exact: air trips, arrow shafts, ship passengers, firearms.**
+/-- **Taxes per piece in whole cents are exact: air trips, arrow shafts, firearms.**
 Law: IRC 4261(c), 4161(b)(2), 4471, 5801, 5811, 5821.
 Says: for n pieces the tax is n times the printed amount, with no rounding: $23.40 and $11.70 a trip, $0.65 a shaft, $200 or $0 a firearm, $1,000 or $500 a place of business.
 Why: these rates are stored in millionths of a dollar like all unit rates; this shows that the shared machinery adds no rounding error. -/
@@ -932,6 +932,20 @@ theorem betting_correct (n m : Int) :
     (List.range 12).map (fun (j : Nat) => betting.run [1, 12 - (j : Int), 1]) = [50000, 45833, 41666, 37500, 33333, 29166, 25000, 20833, 16666, 12500, 8333, 4166] ∧
     (List.range 12).map (fun (j : Nat) => betting.run [1, 12 - (j : Int), 0]) = [5000, 4583, 4166, 3750, 3333, 2916, 2500, 2083, 1666, 1250, 833, 416] := by
   refine ⟨⟨5000 * m / 12, ?_, (betting_eval n m).1⟩, ⟨50000 * m / 12, ?_, (betting_eval n m).2⟩, by decide +kernel, by decide +kernel⟩ <;> unfold Floor <;> omega
+
+/-- **Each single-rate excise uses the rate of its own law.**
+Law: IRC 4161(a), (b)(1), 4181, 4251(b)(2), 4261(c), 4271(a), 4371, 4401(a), 4461(b), 4471(a), 4475(a), 4681(b)(2), 5000B(a), quoted at the constants.
+Says: worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for
+imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts;
+$100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.
+Why: these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate.
+The need was found by planting such faults (bench/mutation). -/
+theorem excise_rates :
+    airCargo.rule.run [100000] = 6250 ∧ phone.rule.run [100000] = 3000 ∧ tanning.rule.run [100000] = 10000 ∧ ozoneProduct.rule.run [100000] = 1000 ∧
+    remittance.rule.run [100000] = 1000 ∧ harbor.rule.run [100000] = 125 ∧ ship.rule.run [100] = 30000 ∧
+    ([0, 1, 2, 3, 4].map fun k => sport.rule.run [100000, k]) = [10000, 3000, 3000, 11000, 11000] ∧
+    ([0, 1].map fun k => guns.rule.run [100000, k]) = [10000, 11000] ∧ ([0, 1].map fun k => wager.rule.run [100000, k]) = [250, 2000] ∧
+    ([0, 1, 2].map fun k => foreignInsurance.run [100000, k]) = [4000, 1000, 1000] := by decide +kernel
 
 /-! ## Lists for the library -/
 

@@ -423,3 +423,36 @@ Every number on that page came from a proved rule, and the sum was still wrong. 
 the right period. This is the same lesson as the Miami Beach rates: errors moved out of the formulas and into the code that chooses and feeds them.
 
 Also fixed: the page of the FUTA rule started with a credit reduction of 2.7% (result $33.00 on $1,000); Florida has none, so it now starts at 0% ($6.00).
+
+### 042 · 2026-12-22 10:33:49 · FINDING · Planted faults found a gap in the proofs: shared theorems do not say which rate a tax uses
+
+Six of the faults planted in Federal/Excise.lean were rejected by nothing. All six swap the rate of a flat-rate tax for the rate of another tax, for
+example the ship passenger tax given the per-barrel rate of crude oil.
+
+Why: 26 rules share one proof (`Flat.correct` and the other families): "for every rate, the tax is amount times that rate, to the nearest cent". That is
+true for the wrong rate too. The link between a tax and its own rate was only in the reader's eye: the constant is named after the tax and its quote is
+checked, but no theorem or script said that this rule must use this constant.
+
+Sharing one proof among many rules was the main saving in writing the proofs (see the entry on families). This is its price, and nobody noticed it: not
+the rule writers, not the lead who designed the families, not the check that every rule has a theorem.
+
+Planned fix: for every rule built from a family, a theorem with one worked amount taken from the words of the law (for example "$3 for each passenger",
+so 100 passengers owe $300.00), written without the constant's name. The mutation run goes on over the remaining files first, so that all gaps of this
+kind are known before anything is changed.
+
+### 043 · 2026-12-22 10:38:33 · RESULT · 46 rules for Florida's single-industry taxes merged: 334 rules, 1,622 constants, 89,694 test values
+
+Written by a sub-agent, 10:16:25 to 10:34:52 (18 minutes): pollutants, oil, gas, sulfur, minerals, Lake Belt, Everglades farms, citrus, insurance premiums, fire and police
+premium taxes, workers' compensation assessments, cigarettes, tobacco, alcohol, slot machines, cardrooms, dry-cleaning fluid, lemon law fee, dealer plates, shared aircraft, asphalt,
+storage tanks, City of Miami parking. No record was skipped. `make audit`: 2,097 theorems, standard axioms only. `lawcheck`: 1,641 constants, 0 problems.
+
+What the author found (all in `research/notes-florida-industry.md`): the official $580.04 for a $90 barrel of oil is right and the usual 60/20/10 split ($580.00) is wrong, because the
+second tier ends at $79.99; the published sulfur rate does not follow from the statute's base; the statute prints two different slot machine licence fees; many details are missing from
+the research records (for example that a started acre counts in full).
+
+Mistakes on the way: a `sorry` left as a placeholder and removed before the first build; $2.01 written for a tax of 200.02 cents, refused by Lean; one rate change almost read the wrong way
+round because the plain text of the act loses its strike-out marks.
+
+Mistakes on merging (lead): two Lean names already existed in another file, and the first rename hit a third. The notes tool reported one rule as unexplained because it stopped reading a theorem
+at the first ":=" of a `let`. While fixing that, a real weakness showed: when two files use the same Lean name (`interest`, `tires`), a theorem about one counted as an explanation of the
+other. No rule had slipped through that way; the tool now prefers the name in the same file.

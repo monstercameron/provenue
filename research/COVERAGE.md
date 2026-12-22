@@ -6,8 +6,8 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Government | Records | With proved rules | Without |
 |---|---:|---:|---:|
 | United States | 116 | 86 | 30 |
-| State of Florida | 104 | 58 | 46 |
-| Miami-Dade County and its cities | 40 | 23 | 17 |
+| State of Florida | 104 | 81 | 23 |
+| Miami-Dade County and its cities | 40 | 24 | 16 |
 
 ## United States
 
@@ -151,6 +151,8 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Sales tax and gross receipts tax on commercial electricity | s. 212.05(1)(e)1.c., F.S. (2026) | `FloridaCommercialElectricityTax` |
 | Sales tax on new mobile homes, 3% | s. 212.05(1)(n), F.S. (2026) | `FloridaNewMobileHomeTax` |
 | Sales tax limits on boats | s. 212.05(5), F.S. (2026) | `FloridaBoatTax`, `MiamiDadeBoatTax` |
+| Sales tax on fractional aircraft ownership interests | s. 212.0597, F.S. (2026) | `FloridaFractionalAircraftTax` |
+| Annual use tax on dealer licence plates | s. 212.0601, F.S. (2026) | `FloridaDealerPlateTax` |
 | Sales tax on service warranties, 6% | s. 212.0506(2), F.S. (2026) | `FloridaServiceAndRentalTax` |
 | Taxable services: security, private investigation, nonresidential cleaning and pest control | s. 212.05(1)(i), F.S. (2026) | `FloridaServiceAndRentalTax` |
 | Sales tax on transient rentals, 6% | s. 212.03(1)(a), F.S. (2026) | `FloridaServiceAndRentalTax` |
@@ -158,11 +160,14 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Sales tax on commercial rent: repealed | TIP 25A01-04 | `FloridaCommercialRentTax` |
 | Admissions tax, 6% | s. 212.04(1)(b), F.S. (2026) | `FloridaServiceAndRentalTax` |
 | Remote seller and marketplace threshold | s. 212.0596(1)(b), F.S. (2026) | `FloridaRemoteSellerMustRegister` |
+| Indexed use tax on contractor-made asphalt | TIP 26A01-02 | `FloridaAsphaltTax` |
 | Rental car, peer-to-peer and car-sharing surcharges | s. 212.0606(2), F.S. (2026) | `FloridaRentalCarSurcharge` |
 | New tire fee | s. 403.718(1), F.S. (2026) | `FloridaNewTireFee` |
 | Lead-acid battery fee | s. 403.7185(1), F.S. (2026) | `FloridaBatteryFee` |
 | Dry-cleaning gross receipts tax | s. 376.70(1), F.S. (2026) | `FloridaDryCleaningTax` |
+| Tax on perchloroethylene sold to dry-cleaners | s. 376.75(1), F.S. (2026) | `FloridaPollutantsTax`, `FloridaPerchloroethyleneTax` |
 | Prepaid wireless E911 fee | DOR tax and interest rates page | `FloridaPrepaidWirelessFee` |
+| Motor vehicle warranty (lemon law) fee | s. 681.117(1), F.S. (2026) | `FloridaVehicleWarrantyFee` |
 | Floating interest rate on late state taxes | DOR tax and interest rates page | `FloridaDailyInterestFactor`, `FloridaInterest` |
 | Administrative collection processing fee | s. 213.24(3)(c), F.S. (2026) | `FloridaCollectionFee` |
 | Corporate income/franchise tax, 5.5% | s. 220.11(2)(a), F.S. (2026) | `FloridaCorporateIncomeTax`, `FederalCorporateTaxAfterFlorida`, `CorporateIncomeTaxesCombined` |
@@ -181,11 +186,29 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Communications services tax, state part with gross receipts tax (7.44%) | s. 202.12(1)(a), F.S. (2026) | `FloridaCommunicationsTax` |
 | Direct-to-home satellite service tax (11.44%) | s. 202.12(1)(b), F.S. (2026) | `FloridaCommunicationsTax` |
 | Local communications services tax (state-law limits) | s. 202.19(2)(a), F.S. (2026) | `FloridaLocalCommunicationsTax` |
+| Communications services tax collection allowance | s. 202.28(1), F.S. (2026) | `FloridaCommunicationsAllowance` |
 | Gross receipts tax on electricity and gas | s. 203.01(1)(b)1., F.S. (2026) | `FloridaGrossReceiptsTax`, `FloridaGrossReceiptsLatePenalty` |
 | Gross receipts tax on gas, index price method | TIP 26B06-01 | `FloridaGasIndexTax` |
 | Motor fuel (gasoline) tax by component, Miami-Dade | 2026 Fuel Tax Rates, Exhibit B, Miami-Dade row | `FloridaFuelTax` |
 | Diesel fuel tax by component | 2026 Fuel Tax Rates, Exhibit A | `FloridaFuelTax` |
+| Pollutants taxes | DOR tax and interest rates page | `FloridaPollutantsTax`, `FloridaWaterQualityTax`, `FloridaInlandProtectionTax` |
+| Oil production tax | s. 211.02(1)(a), F.S. (2026) | `FloridaOilTax`, `FloridaTieredOilTax` |
+| Gas and sulfur production taxes | TIP 26B07-02 | `FloridaGasProductionTax`, `FloridaSulfurProductionTax` |
+| Solid minerals severance taxes | s. 211.31(1), F.S. (2026) | `FloridaSolidMineralsTax`, `FloridaMineralTonnageTax` |
+| Miami-Dade County Lake Belt mitigation fee | s. 373.41492(2), F.S. (2026) | `MiamiDadeLakeBeltFee` |
+| Everglades agricultural privilege tax | s. 373.4592(6)(c)6., F.S. (2026) | `FloridaEvergladesFarmTax`, `FloridaBasinFarmTax` |
+| Citrus box assessments | Department of Citrus 2026-27 budget, Schedule of Tax Rates (columns 2021-22 to 2026-27, then maximum) | `FloridaCitrusAssessment`, `FloridaCitrusAssessmentByWeight` |
+| Insurance premium tax | s. 624.509(1)(a), F.S. (2026) | `FloridaInsurancePremiumTax`, `FloridaInsurerSalaryCredit`, `FloridaPremiumTaxAfterCredits` |
+| State Fire Marshal assessment and surcharge | s. 624.515(1), F.S. (2026) | `FloridaFirePremiumPart`, `FloridaFireMarshalAssessment`, `FloridaCommercialFireSurcharge` |
 | Surplus lines premium tax | s. 626.932(1), F.S. (2026) | `FloridaSurplusLinesTax`, `FloridaSurplusLinesServiceFee` |
+| Municipal fire and police pension premium taxes | s. 175.101(1), F.S. (2026) | `FloridaFirefighterPremiumTax`, `FloridaPolicePremiumTax` |
+| Workers' compensation trust fund assessments | Order DWC-02-2025 | `FloridaCompAdministrationAssessment`, `FloridaSpecialDisabilityAssessment` |
+| Cigarette tax and surcharge | s. 210.02(1)(a), F.S. (2026) | `FloridaCigaretteTax`, `FloridaCigaretteStampDiscount` |
+| Other tobacco products tax and surcharge | s. 210.30(1), F.S. (2026) | `FloridaTobaccoProductsTax`, `FloridaDistributorAllowance` |
+| Beer, wine and liquor excise taxes | s. 563.05, F.S. (2026) | `FloridaBeverageTax`, `FloridaBeerContainerTax`, `FloridaBeerMetricContainerTax`, `FloridaDistributorAllowance`, `FloridaBreakageDeduction` |
+| Slot machine revenue tax | s. 551.106(2)(a), F.S. (2026) | `FloridaSlotMachineTax`, `FloridaSlotMachineYearlyFees`, `FloridaSlotShortfallShare` |
+| Cardroom gross receipts tax | s. 849.086(13)(a), F.S. (2026) | `FloridaCardroomTax`, `FloridaCardroomAdmissionTax`, `FloridaCardroomTableFee` |
+| Petroleum storage tank registration fees | s. 376.303, F.S. (2026) | `FloridaStorageTankFee` |
 | Property tax: how the bill is computed | s. 192.001(6), F.S. (2026) | `FloridaPropertyLevy`, `FloridaTangiblePropertyTax` |
 | Assessment increase cap for non-homestead property | ss. 193.1554(3) and 193.1555(3), F.S. (2026) | `FloridaNonHomesteadAssessedValue` |
 | Tangible personal property tax: return and $25,000 exemption | s. 196.183(1), F.S. (2026) | `FloridaTangibleTaxableValue`, `FloridaTangiblePropertyTax` |
@@ -203,40 +226,17 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Tax or topic | Why |
 |---|---|
 | Accelerated (estimated) sales tax payment | A payment-timing rule for large dealers, with a free choice of method. |
-| Sales tax on fractional aircraft ownership interests | Rare transaction, not part of ordinary business. |
-| Annual use tax on dealer licence plates | Only motor vehicle dealers. |
-| Indexed use tax on contractor-made asphalt | Specialised industry. |
 | Main sales tax exemptions that matter to ordinary businesses | Classification of goods and buyers is a matter of fact, not arithmetic. The kernel should take "exempt" as an input. |
 | Back-to-school sales tax holiday | Depends on goods classification; the date and price test alone could be added later. |
-| Tax on perchloroethylene sold to dry-cleaners | Single industry. |
-| Motor vehicle warranty (lemon law) fee | Only vehicle dealers. |
 | Interest on tax refunds | A claim against the State, not a tax due. |
 | Time limits for assessment | Procedure, not a tax amount. |
 | Florida net operating loss carryover | Needs a loss history by year and federal figures. |
 | Florida differences from federal taxable income for 2026 | Needs a second federal computation and asset records. |
 | Miami-Dade discretionary surtax on deeds | Same function with another constant and one yes/no input. |
-| Communications services tax collection allowance | Only communications providers. |
 | Aviation fuel tax: repealed January 1, 2026 | No tax to compute. |
 | Natural gas fuel tax: deferred to 2030 | No tax to compute in 2026. |
-| Pollutants taxes | Importers and producers only; rate level depends on fund balances. |
-| Oil production tax | Single industry, not present in Miami-Dade in ordinary business. |
-| Gas and sulfur production taxes | Single industry. |
-| Solid minerals severance taxes | Mining only. |
-| Miami-Dade County Lake Belt mitigation fee | Mining only, though local to Miami-Dade. |
-| Everglades agricultural privilege tax | Land outside ordinary Miami-Dade business. |
-| Citrus box assessments | Citrus handlers only. |
-| Insurance premium tax | Insurers only; credits and retaliatory tax need judgement. |
-| State Fire Marshal assessment and surcharge | Insurers only, but the surcharge appears on commercial policies. |
-| Municipal fire and police pension premium taxes | Insurers only. |
-| Workers' compensation trust fund assessments | Paid by insurers and self-insurers. |
-| Cigarette tax and surcharge | Distributors only. |
-| Other tobacco products tax and surcharge | Distributors only. |
-| Beer, wine and liquor excise taxes | Manufacturers and distributors only. |
 | Annual alcoholic beverage licence fees, large counties | Licence classification. |
-| Slot machine revenue tax | A handful of licensees. |
-| Cardroom gross receipts tax | A handful of licensees. |
 | Pari-mutuel handle taxes and daily fees | A handful of licensees; rate depends on facts. |
-| Petroleum storage tank registration fees | Few businesses. |
 | Homestead exemption change (context only) | Does not apply to business property. |
 | Fees to form a company | One-time filing fee, not a yearly tax. |
 | Fictitious name registration | One-time filing fee. |
@@ -276,6 +276,7 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Local communications services tax, unincorporated county and each municipality | Fla. Dept. of Revenue, TIP 25A19-02, Local Communications Services Tax Rate Table January 2026 | `MiamiDadeLocalCommunicationsTax` |
 | Stormwater Utility Fee, unincorporated county and El Portal: $7.50 per month per ERU | Miami-Dade County Implementing Order 4-87 | `MiamiDadeStormwaterFee` |
 | Water and sewer connection charges (contribution to capacity) | Miami-Dade County Implementing Order 4-110 (effective October 1, 2026), water | `MiamiDadeWaterSewerConnectionCharge` |
+| City of Miami parking facility surcharge, 15% | Fla. Stat. s. 166.271(1) (2026) | `MiamiParkingSurcharge` |
 
 ### Without a rule
 
@@ -294,7 +295,6 @@ One line per research record. A record is a tax, a fee, a penalty or a piece of 
 | Disposal Facility Fee paid by private waste haulers, 15% | Concerns licensed waste haulers only, and the text does not say whether the 2.5% credit is taken from the 15% or from the fee. |
 | County solid waste collection and disposal fees | Charges for a service; most businesses contract with a private hauler instead. |
 | County impact fees: mobility, fire, police, school, parks | Due once at building permit; depends on context zone, land use, credits and possible independent studies. |
-| City of Miami parking facility surcharge, 15% | Applies only to parking operators in the City of Miami; the archived source gives only the 15% ceiling. |
 | Miami-Dade airport opportunity and concession fees | Contract charges for firms doing business at county airports. |
 | County environmental (DERM) and regulatory permit fees | Hundreds of permit-specific fees. |
 | County surtax on commercial rent (ended September 30, 2025) | No tax is due for 2026 occupancy; recorded so nobody adds it back. |

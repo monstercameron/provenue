@@ -2795,6 +2795,38 @@
     "why": "rules out sign errors and unit errors (dollars for cents, percent for fraction).",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "se_equals_both_halves",
+    "title": "A self-employed person pays both halves of FICA",
+    "says": "on the same base, the 12.4% and 2.9% taxes equal the employee and employer shares added together, to within one cent.",
+    "why": "ties two separate chapters of the Code together; a wrong rate in either would break it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "trustFund_correct",
+    "title": "Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share",
+    "says": "for a responsible person the penalty is withheld income tax plus the employees' share less what was paid over, never below zero; for anyone else it is zero. For one paycheck on which nothing was paid over, the penalty and the employer's own 6.2% and 1.45% together are exactly the whole payroll tax.",
+    "why": "owners who pay suppliers first often do not know that this debt follows them personally, even when the company is gone. The second part shows which half of Form 941 is at stake.",
+    "limits": "who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "railTier1_correct",
+    "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
+    "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
+    "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
+    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "household_correct",
+    "title": "Household workers: $2,999.99 costs nothing, $3,000 costs $459",
+    "says": "below $3,000 no wages are taxable; from $3,000 all of them are, from the first dollar. At $3,000 the Social Security and Medicare taxes of both sides are $459 together. FUTA applies exactly when the highest quarter of this year or last year reaches $1,000.",
+    "why": "a threshold like this is a cliff, not an exemption: the last cent of wages brings $459 of tax. A household that hires near the line should know before December.",
+    "limits": "pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -2823,6 +2855,38 @@
     "why": "Form 941 line 5a reports the combined 12.4%; a mismatch between the halves is a common reconciliation error.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "se_equals_both_halves",
+    "title": "A self-employed person pays both halves of FICA",
+    "says": "on the same base, the 12.4% and 2.9% taxes equal the employee and employer shares added together, to within one cent.",
+    "why": "ties two separate chapters of the Code together; a wrong rate in either would break it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "trustFund_correct",
+    "title": "Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share",
+    "says": "for a responsible person the penalty is withheld income tax plus the employees' share less what was paid over, never below zero; for anyone else it is zero. For one paycheck on which nothing was paid over, the penalty and the employer's own 6.2% and 1.45% together are exactly the whole payroll tax.",
+    "why": "owners who pay suppliers first often do not know that this debt follows them personally, even when the company is gone. The second part shows which half of Form 941 is at stake.",
+    "limits": "who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "railTier1_correct",
+    "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
+    "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
+    "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
+    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "household_correct",
+    "title": "Household workers: $2,999.99 costs nothing, $3,000 costs $459",
+    "says": "below $3,000 no wages are taxable; from $3,000 all of them are, from the first dollar. At $3,000 the Social Security and Medicare taxes of both sides are $459 together. FUTA applies exactly when the highest quarter of this year or last year reaches $1,000.",
+    "why": "a threshold like this is a cliff, not an exemption: the last cent of wages brings $459 of tax. A household that hires near the line should know before December.",
+    "limits": "pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -2867,6 +2931,38 @@
     "why": "rules out sign errors and unit errors (dollars for cents, percent for fraction).",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "se_equals_both_halves",
+    "title": "A self-employed person pays both halves of FICA",
+    "says": "on the same base, the 12.4% and 2.9% taxes equal the employee and employer shares added together, to within one cent.",
+    "why": "ties two separate chapters of the Code together; a wrong rate in either would break it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "trustFund_correct",
+    "title": "Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share",
+    "says": "for a responsible person the penalty is withheld income tax plus the employees' share less what was paid over, never below zero; for anyone else it is zero. For one paycheck on which nothing was paid over, the penalty and the employer's own 6.2% and 1.45% together are exactly the whole payroll tax.",
+    "why": "owners who pay suppliers first often do not know that this debt follows them personally, even when the company is gone. The second part shows which half of Form 941 is at stake.",
+    "limits": "who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "railTier1_correct",
+    "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
+    "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
+    "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
+    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "household_correct",
+    "title": "Household workers: $2,999.99 costs nothing, $3,000 costs $459",
+    "says": "below $3,000 no wages are taxable; from $3,000 all of them are, from the first dollar. At $3,000 the Social Security and Medicare taxes of both sides are $459 together. FUTA applies exactly when the highest quarter of this year or last year reaches $1,000.",
+    "why": "a threshold like this is a cliff, not an exemption: the last cent of wages brings $459 of tax. A household that hires near the line should know before December.",
+    "limits": "pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -2888,6 +2984,38 @@
     "why": "same reconciliation purpose as for Social Security.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "se_equals_both_halves",
+    "title": "A self-employed person pays both halves of FICA",
+    "says": "on the same base, the 12.4% and 2.9% taxes equal the employee and employer shares added together, to within one cent.",
+    "why": "ties two separate chapters of the Code together; a wrong rate in either would break it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "trustFund_correct",
+    "title": "Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share",
+    "says": "for a responsible person the penalty is withheld income tax plus the employees' share less what was paid over, never below zero; for anyone else it is zero. For one paycheck on which nothing was paid over, the penalty and the employer's own 6.2% and 1.45% together are exactly the whole payroll tax.",
+    "why": "owners who pay suppliers first often do not know that this debt follows them personally, even when the company is gone. The second part shows which half of Form 941 is at stake.",
+    "limits": "who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "railTier1_correct",
+    "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
+    "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
+    "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
+    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "household_correct",
+    "title": "Household workers: $2,999.99 costs nothing, $3,000 costs $459",
+    "says": "below $3,000 no wages are taxable; from $3,000 all of them are, from the first dollar. At $3,000 the Social Security and Medicare taxes of both sides are $459 together. FUTA applies exactly when the highest quarter of this year or last year reaches $1,000.",
+    "why": "a threshold like this is a cliff, not an exemption: the last cent of wages brings $459 of tax. A household that hires near the line should know before December.",
+    "limits": "pay to a spouse, a child under 21 and, in most cases, a parent or a worker under 18 is left out by law. The $3,000 is for each worker, the $1,000 for all workers together.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -2933,6 +3061,22 @@
     "why": "rules out sign errors and unit errors (dollars for cents, percent for fraction).",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "trustFund_correct",
+    "title": "Personal penalty for unpaid payroll tax: everything withheld, nothing of the employer's own share",
+    "says": "for a responsible person the penalty is withheld income tax plus the employees' share less what was paid over, never below zero; for anyone else it is zero. For one paycheck on which nothing was paid over, the penalty and the employer's own 6.2% and 1.45% together are exactly the whole payroll tax.",
+    "why": "owners who pay suppliers first often do not know that this debt follows them personally, even when the company is gone. The second part shows which half of Form 941 is at stake.",
+    "limits": "who was responsible and willful is a question of fact and an input. Several people can each be liable for the full amount, but the IRS collects it once.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "railTier1_correct",
+    "title": "Railroad tier 1 is Social Security and Medicare under another name, to within a cent",
+    "says": "for every paycheck, the employee's tier 1 tax differs by at most one cent from the sum of the three separately rounded FICA amounts, and the railroad's from the sum of its two. Each is the nearest cent to the exact sum.",
+    "why": "tier 1 is one tax with one rate, so it is rounded once; FICA is two or three taxes, each rounded. Payroll software that reuses its FICA code can therefore be a cent off per paycheck.",
+    "limits": "pay as defined by section 3231(e), which is not quite the same as FICA wages.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -2977,6 +3121,22 @@
     "why": "the $42 figure is well known to payroll staff, so it is an easy independent check of three constants at once.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "futa_creditReduction",
+    "title": "FUTA credit reduction: the extra tax is the reduction rate times the same first $7,000",
+    "says": "`FutaTax` with a reduction r differs from `FutaTax` without one by the nearest cent to r times the wages below $7,000, give or take one cent of rounding, and never falls as r grows. One yearly step is 5% of 6%, or 0.3 percentage points, and five steps are California's 1.5% for 2026.",
+    "why": "this proves that the existing rule already charges the credit reduction as the form does, on the same wages and with no second limit, so no separate rule is needed.",
+    "limits": "the further additions of 3302(c)(2)(B) and (C) are part of the rate the Labor Department publishes.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "futa_california",
+    "title": "The IRS example for California comes out to the cent",
+    "says": "three employees paid $20,000 each in a state with a 1.5% reduction: $315.00 of credit reduction on FUTA wages of $21,000. The FUTA tax rises from $42 to $147 for each employee.",
+    "why": "official worked example for the rate of 0.015.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -3121,6 +3281,14 @@
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
    },
    {
+    "name": "se_equals_both_halves",
+    "title": "A self-employed person pays both halves of FICA",
+    "says": "on the same base, the 12.4% and 2.9% taxes equal the employee and employer shares added together, to within one cent.",
+    "why": "ties two separate chapters of the Code together; a wrong rate in either would break it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
     "name": "seTax_lines",
     "title": "Filling in Schedule SE line by line gives the same tax to within one cent",
     "says": "rounding each of the three lines to the cent and adding differs from the exact tax by at most one cent, for every profit and any wages.",
@@ -3153,6 +3321,14 @@
     "title": "Medicare part of self-employment tax: 2.9% of all net earnings",
     "says": "exactly that, to the nearest cent.",
     "why": "correctness statement.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Payroll.lean"
+   },
+   {
+    "name": "se_equals_both_halves",
+    "title": "A self-employed person pays both halves of FICA",
+    "says": "on the same base, the 12.4% and 2.9% taxes equal the employee and employer shares added together, to within one cent.",
+    "why": "ties two separate chapters of the Code together; a wrong rate in either would break it.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Payroll.lean"
    },
@@ -3216,6 +3392,22 @@
     "why": "correctness statement. A negative tax on a loss would be a refund the law does not give.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
+   },
+   {
+    "name": "execPay_correct",
+    "title": "Pay over $1 million costs a charity what it costs a public company",
+    "says": "the tax is the nearest cent to 21% of pay above $1,000,000 plus the parachute part; it is zero at exactly $1,000,000 without a parachute; and it equals the corporate income tax on an additional income of the same amount.",
+    "why": "section 4960 names no rate of its own. If Congress changes section 11, this tax changes with it, and so does the code, because both use the same constant.",
+    "limits": "one covered employee and one year; pay counts when it is no longer at risk of forfeiture. Pay for medical services is left out.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "smallInsurer_correct",
+    "title": "Small insurers: premiums leave the tax base up to $2,900,000, and all of them come back one cent later",
+    "says": "with the election and premiums of at most $2,900,000 the tax is the corporate tax on investment income; in every other case it is the corporate tax on taxable income. A captive with $1.6 million of taxable income, $100,000 of it from investments, pays $21,000 at the limit and $336,000 one cent above.",
+    "why": "the limit is a cliff of up to 21% of the whole underwriting profit. The statute prints $2,200,000; the 2026 figure is indexed, so code that copies the statute shuts out companies that qualify.",
+    "limits": "diversification and the abuse rules for captives are for the caller. An underwriting loss is lost under the election.",
+    "file": "proofs/TaxKernel/Federal/Special.lean"
    }
   ],
   "constants": [
@@ -3369,38 +3561,6 @@
     "why": "the last sentence of the statute is easy to miss, and it only matters for loss years.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
-   },
-   {
-    "name": "interest_correct",
-    "title": "Interest: tax × days × published factor, to the nearest cent per period",
-    "says": "the interest is the nearest cent to tax × days × 0.000328767 for 2025 and × 0.000301370 from January 2026 to June 2027; it is zero for zero days and never falls with more days.",
-    "why": "correctness against the published factors, which are not constants of the rule but are computed inside it.",
-    "limits": "the law does not state the rounding of each period's product; the Department's examples round it to the cent.",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
-   },
-   {
-    "name": "interest_official",
-    "title": "All four official interest examples",
-    "says": "$2,000 for 21 days is $12.66; $4,000 for 11 days in 2025 and 97 days in 2026 is $14.47 + $116.93 = $131.40; $2,000 for 47 days is $28.33; $5,000 for 72 and 43 days is $118.36 + $64.79 = $183.15.",
-    "why": "checks the day count, the factor, the change of rate at New Year and the per-period rounding against the state's own arithmetic.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
-   },
-   {
-    "name": "interest_split",
-    "title": "Splitting a period at a date where the rate does not change moves the interest by at most a cent",
-    "says": "interest for d + e days differs from interest for d days plus interest for e days by no more than one cent.",
-    "why": "software may or may not split at July 1, 2026, since both halves have the same rate. Either is within a cent, so a one-cent difference from a Department bill is not an error.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
-   },
-   {
-    "name": "estimate_charges",
-    "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel offers both and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2026 and 2027 have 365.",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
   "constants": [
@@ -4332,6 +4492,14 @@
  },
  "FloridaSalesTax": {
   "theorems": [
+   {
+    "name": "fractionalAircraft_correct",
+    "title": "A share in an aircraft never bears more than $300, and the $5,000 surtax limit cannot matter",
+    "says": "the tax is the smaller of $300 and the ordinary sales tax. It is the same whether or not the county surtax stops at $5,000, because 6% of $5,000 is already $300. From $5,000 on it is exactly $300.",
+    "why": "it is not clear whether a share in an aircraft is a single item of tangible property, on which the surtax limit depends. The theorem shows that the question has no effect, so the rule does not ask it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
    {
     "name": "salesTax_correct",
     "title": "Sales tax: 6% on everything, county surtax on the first $5,000 of an item",
@@ -10152,14 +10320,6 @@
     "why": "one tire's tax is usually not a whole number of cents, so rounding per tire and then multiplying would be off by up to half a cent for every tire in the shipment.",
     "limits": "the Code does not say what happens to a part of 10 pounds; see `tires_part_step`.",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
-   },
-   {
-    "name": "itemFees_exact",
-    "title": "The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale",
-    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.",
-    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
   "constants": [
@@ -10408,7 +10568,7 @@
   "theorems": [
    {
     "name": "piece_taxes_exact",
-    "title": "Taxes per piece in whole cents are exact: air trips, arrow shafts, ship passengers, firearms",
+    "title": "Taxes per piece in whole cents are exact: air trips, arrow shafts, firearms",
     "says": "for n pieces the tax is n times the printed amount, with no rounding: $23.40 and $11.70 a trip, $0.65 a shaft, $200 or $0 a firearm, $1,000 or $500 a place of business.",
     "why": "these rates are stored in millionths of a dollar like all unit rates; this shows that the shared machinery adds no rounding error.",
     "limits": "",
@@ -10451,6 +10611,14 @@
  "AirCargoTax": {
   "theorems": [
    {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
     "name": "Flat.correct",
     "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
     "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
@@ -10487,6 +10655,14 @@
  },
  "LocalTelephoneTax": {
   "theorems": [
+   {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
    {
     "name": "Flat.correct",
     "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
@@ -10529,6 +10705,14 @@
     "title": "Tanning tax inside a price: price and tax always add up",
     "says": "the price less the tax is the nearest cent to price ÷ 1.10, the tax is never negative, and the regulation's example comes out at $1.36; with the tax added on top of $15.00 it is $1.50 (Example 1(i)).",
     "why": "taking 10% of the total instead would overpay the tax by a tenth.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    },
@@ -11127,6 +11311,14 @@
  "OzoneImportedProductTax": {
   "theorems": [
    {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
     "name": "Flat.correct",
     "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
     "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
@@ -11163,6 +11355,14 @@
  },
  "SportFishingArcheryTax": {
   "theorems": [
+   {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
    {
     "name": "Rated.correct",
     "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
@@ -11250,7 +11450,7 @@
   "theorems": [
    {
     "name": "piece_taxes_exact",
-    "title": "Taxes per piece in whole cents are exact: air trips, arrow shafts, ship passengers, firearms",
+    "title": "Taxes per piece in whole cents are exact: air trips, arrow shafts, firearms",
     "says": "for n pieces the tax is n times the printed amount, with no rounding: $23.40 and $11.70 a trip, $0.65 a shaft, $200 or $0 a firearm, $1,000 or $500 a place of business.",
     "why": "these rates are stored in millionths of a dollar like all unit rates; this shows that the shared machinery adds no rounding error.",
     "limits": "",
@@ -11285,6 +11485,14 @@
  },
  "FirearmsAmmunitionTax": {
   "theorems": [
+   {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
    {
     "name": "Rated.correct",
     "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
@@ -11323,7 +11531,7 @@
   "theorems": [
    {
     "name": "piece_taxes_exact",
-    "title": "Taxes per piece in whole cents are exact: air trips, arrow shafts, ship passengers, firearms",
+    "title": "Taxes per piece in whole cents are exact: air trips, arrow shafts, firearms",
     "says": "for n pieces the tax is n times the printed amount, with no rounding: $23.40 and $11.70 a trip, $0.65 a shaft, $200 or $0 a firearm, $1,000 or $500 a place of business.",
     "why": "these rates are stored in millionths of a dollar like all unit rates; this shows that the shared machinery adds no rounding error.",
     "limits": "",
@@ -11381,7 +11589,7 @@
   "theorems": [
    {
     "name": "piece_taxes_exact",
-    "title": "Taxes per piece in whole cents are exact: air trips, arrow shafts, ship passengers, firearms",
+    "title": "Taxes per piece in whole cents are exact: air trips, arrow shafts, firearms",
     "says": "for n pieces the tax is n times the printed amount, with no rounding: $23.40 and $11.70 a trip, $0.65 a shaft, $200 or $0 a firearm, $1,000 or $500 a place of business.",
     "why": "these rates are stored in millionths of a dollar like all unit rates; this shows that the shared machinery adds no rounding error.",
     "limits": "",
@@ -11431,6 +11639,14 @@
  "ShipPassengerTax": {
   "theorems": [
    {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
     "name": "PerUnit.correct",
     "title": "Every per-unit tax is its rate times the quantity, to the nearest cent",
     "says": "quantity times unit rate, rounded once, halves up. Rates are held in millionths of a dollar, so rates like 18.4 cents or $1.0725 are exact.",
@@ -11459,6 +11675,14 @@
  },
  "HarborMaintenanceTax": {
   "theorems": [
+   {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
    {
     "name": "Flat.correct",
     "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
@@ -11502,6 +11726,14 @@
     "says": "the tax is the rate (4 cents or 1 cent) times the number of dollars, where that number is the premium rounded up; it reproduces both examples of Publication 510: on $10.10, $0.44 for casualty and $0.11 for life insurance.",
     "why": "the Instructions for Form 720 only say \"Multiply the premiums paid by the rates listed on Form 720\". A plain 4% of $10.10 would be $0.40.",
     "limits": "the rounding applies to each premium payment; feed payments one by one, not as a quarterly total.",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
     "file": "proofs/TaxKernel/Federal/Excise.lean"
    }
   ],
@@ -11553,6 +11785,14 @@
  "RemittanceTransferTax": {
   "theorems": [
    {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
+   {
     "name": "Flat.correct",
     "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
     "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
@@ -11589,6 +11829,14 @@
  },
  "WageringTax": {
   "theorems": [
+   {
+    "name": "excise_rates",
+    "title": "Each single-rate excise uses the rate of its own law",
+    "says": "worked amounts, written from the words of the law and not from the constants: on $1,000.00 the tax is $62.50 for air freight, $30 for local telephone, $100 for tanning, $10 for imported ozone products and for cash remittances, $1.25 for cargo in a harbor; $100, $30, $30, $110 and $110 for fishing equipment, electric outboard motors, tackle boxes, bows and archery parts; $100 for pistols and $110 for other firearms and ammunition; $2.50 for lawful and $20 for unlawful wagers; $40, $10 and $10 for foreign casualty insurance, life insurance and reinsurance. 100 ship passengers owe $300.",
+    "why": "these rules share proofs that hold for any rate. Those proofs would accept the ship tax with the rate of crude oil. These amounts tie each tax to its own rate. The need was found by planting such faults (bench/mutation).",
+    "limits": "",
+    "file": "proofs/TaxKernel/Federal/Excise.lean"
+   },
    {
     "name": "Rated.correct",
     "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
@@ -13413,14 +13661,6 @@
  "FloridaNewTireFee": {
   "theorems": [
    {
-    "name": "tires_correct",
-    "title": "Tire tax: 9.45 cents (4.725) per 10 pounds of rated load above 3,500, for all tires together, to the nearest cent",
-    "says": "the tax is the nearest cent to tires × (rated load − 3,500) × rate ÷ 10; a tire rated 3,500 pounds or less is free.",
-    "why": "one tire's tax is usually not a whole number of cents, so rounding per tire and then multiplying would be off by up to half a cent for every tire in the shipment.",
-    "limits": "the Code does not say what happens to a part of 10 pounds; see `tires_part_step`.",
-    "file": "proofs/TaxKernel/Federal/Excise.lean"
-   },
-   {
     "name": "itemFees_exact",
     "title": "The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale",
     "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.",
@@ -15077,20 +15317,20 @@
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
    },
    {
+    "name": "communications_methods",
+    "title": "The three allowed ways of rounding the state part can differ by one cent, never more",
+    "says": "methods 2 and 3 are each within one cent of method 1, which the kernel uses. Both directions occur: on a charge of $0.31 the methods give 2, 3 and 3 cents, on $0.48 they give 4, 3 and 3.",
+    "why": "two correct phone bills for the same service can differ by a cent. An auditor comparing a carrier's bill with this kernel must allow for that.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Utilities.lean"
+   },
+   {
     "name": "localCommunications_correct",
     "title": "Local tax: its own rate, its own rounding",
     "says": "the local tax is the nearest cent to charge times local rate, never negative. Rounding one combined rate would be wrong: at a local rate of 5.72%, a charge of $0.48 bears 4 cents of state tax and 3 cents of local tax, but one combined rate of 13.16% gives 6 cents.",
     "why": "a single combined percentage is what most invoicing software stores. The law forbids it here.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Utilities.lean"
-   },
-   {
-    "name": "communications_rows",
-    "title": "Every row of the communications tax table adds up, and the rates run from 1.2% to 6.72%",
-    "says": "for each of the 35 places, the rate the rule uses (municipal rate + 0.500% surtax conversion) equals the total printed in the same row; the lowest is Indian Creek, 1.200%, the highest Medley, 6.720%.",
-    "why": "the conversion rate already contains the county sales surtax. Adding the 1% surtax again is a common mistake, and the printed totals rule it out.",
-    "limits": "",
-    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    },
    {
     "name": "Rated.correct",
@@ -15565,14 +15805,6 @@
   "theorems": [
    {
     "name": "interest_correct",
-    "title": "Interest limit: interest income, plus 30% of positive adjusted income, plus floor plan interest",
-    "says": "the deduction is the lesser of interest paid and that sum; a loss does not reduce it below interest income.",
-    "why": "the last sentence of the statute is easy to miss, and it only matters for loss years.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Federal/Income.lean"
-   },
-   {
-    "name": "interest_correct",
     "title": "Interest: tax × days × published factor, to the nearest cent per period",
     "says": "the interest is the nearest cent to tax × days × 0.000328767 for 2025 and × 0.000301370 from January 2026 to June 2027; it is zero for zero days and never falls with more days.",
     "why": "correctness against the published factors, which are not constants of the rule but are computed inside it.",
@@ -16042,22 +16274,6 @@
     "why": "two authors wrote this rule separately, one from the state statutes and one from the county's chart. The theorem shows that they read the law alike.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Combined.lean"
-   },
-   {
-    "name": "levy_correct",
-    "title": "One authority's tax is value times millage, to the nearest cent",
-    "says": "with the value in cents and the rate in ten-thousandths of a mill, the tax is the unique whole number of cents nearest to value x rate / 10,000,000, halves up; it is never negative and never falls when the value or the rate rises.",
-    "why": "unit mistakes (mills taken as percent, or a factor of ten in the fourth decimal) are the classic property tax error.",
-    "limits": "rounding to the nearest cent is an assumption; the law is silent.",
-    "file": "proofs/TaxKernel/MiamiDade/Property.lean"
-   },
-   {
-    "name": "total_rate_is_not_the_bill",
-    "title": "Counterexample: value times total millage is not the bill",
-    "says": "on a taxable value of $1,616,800 the separately rounded levies add up to $32,876.62 while value x total millage gives $32,876.66; on $1,395,015 they give $28,366.83 against $28,366.79. The shortcut is four cents too high in one case and four cents too low in the other.",
-    "why": "a program that multiplies once by the total rate will not reconcile with the lines of a tax bill, although it is within the bound of `bill_near_total_rate`.",
-    "limits": "which of the two the Tax Collector's system does was not confirmed; the bill prints one amount per authority.",
-    "file": "proofs/TaxKernel/MiamiDade/Property.lean"
    }
   ],
   "constants": []
@@ -16491,32 +16707,2066 @@
    }
   ]
  },
- "PropertyLevy": {
+ "FloridaPollutantsTax": {
   "theorems": [
    {
-    "name": "levy_correct",
-    "title": "One levy: value times millage per $1,000, to the nearest cent",
-    "says": "the tax is the nearest cent to value × mills ÷ 1,000, and grows with the value. One mill on $1,000.00 is $1.00; 4.5740 mills on $250,000 is $1,143.50.",
-    "why": "a millage has four decimals, and one misplaced decimal is a factor of ten on the largest local tax a business pays.",
-    "limits": "no statute or rule says how to round. The kernel rounds each authority's line to the nearest cent, as a tax bill lists them.",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
+    "name": "pollutants_correct",
+    "title": "Pollutants: the parts add up to 87 cents a barrel of petroleum and $5.059 a gallon of dry-cleaning fluid",
+    "says": "the rates of the six product lines are 87, 7 and 4 cents a barrel and 5.9 cents, 2.5 cents and $5.059 a gallon, and the tax is the nearest cent to quantity times that rate.",
+    "why": "which of the four taxes a product bears is the hard part of the return. Adding the wrong ones is the error this rules out: solvents do not bear the barrel taxes, and dry-cleaning fluid is taxed twice.",
+    "limits": "the rates are those the Department of Revenue lists as in force; they move with the balances of three trust funds.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
    {
-    "name": "levy_split",
-    "title": "Rounding every authority's line, instead of the total, moves the bill by at most a cent per extra line",
-    "says": "for two authorities on the same value, the sum of the two rounded levies differs from the levy at the combined millage by at most one cent. It can differ: $150 at 0.5 and 0.5 mills gives 8 + 8 = 16 cents, but 1 mill gives 15.",
-    "why": "bounds the only open question about the arithmetic of the bill. With ten authorities the two methods can be apart by a few cents, not more.",
+    "name": "perchloroethylene_correct",
+    "title": "Dry-cleaning fluid: exactly five cents for each hundredth of a gallon, and the return's two columns agree with one calculation to a cent",
+    "says": "the $5 tax is never rounded; adding it to the separately rounded 5.9 cent tax gives exactly the amount for both taxes together.",
+    "why": "the return keeps the two taxes in separate columns; this shows that nothing is lost between the columns and the total.",
     "limits": "",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
    {
-    "name": "tpp_exemption",
-    "title": "Equipment worth $25,000 or less bears no tax, and the exemption counts once per site",
-    "says": "the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
-    "why": "a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.",
-    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes it was claimed.",
-    "file": "proofs/TaxKernel/Florida/Filing.lean"
+    "name": "inland_monotone_and_columns",
+    "title": "A richer fund never means a higher inland tax, and the three fund columns add up to the combined tax within a cent",
+    "says": "for the same barrels the inland tax does not rise when the fund balance rises; with the fund at $50 million or less, coastal, water and inland tax on petroleum, each rounded, differ from the combined tax by at most one cent.",
+    "why": "the kernel rounds the sum once, the return rounds each column; this bounds the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
    },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flPollutantCoastal",
+    "shown": "2 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "Coastal Protection | 2 cents per barrel"
+   },
+   {
+    "name": "flPollutantWaterBarrel",
+    "shown": "5 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "5 cents per barrel of petroleum products, pesticides, and chlorine"
+   },
+   {
+    "name": "flPollutantInland80",
+    "shown": "80 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "Inland Protection | 80 cents per barrel"
+   },
+   {
+    "name": "flPollutantWaterAmmonia",
+    "shown": "2 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "2 cents per barrel of ammonia"
+   },
+   {
+    "name": "flPollutantWaterSolvent",
+    "shown": "5.9 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "5.9 cents per gallon of solvents (including perchloroethylene)"
+   },
+   {
+    "name": "flPollutantWaterMotorOil",
+    "shown": "2.5 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "2.5 cents per gallon of motor oil and other lubricants"
+   },
+   {
+    "name": "flPerchloroethyleneRate",
+    "shown": "$5",
+    "cite": "s. 376.75(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch376.txt",
+    "quote": "a tax of $5 per gallon is levied on the sale of perchloroethylene (tetrachloroethylene) in this state to a drycleaning facility located in this state"
+   }
+  ]
+ },
+ "FloridaWaterQualityTax": {
+  "theorems": [
+   {
+    "name": "perchloroethylene_correct",
+    "title": "Dry-cleaning fluid: exactly five cents for each hundredth of a gallon, and the return's two columns agree with one calculation to a cent",
+    "says": "the $5 tax is never rounded; adding it to the separately rounded 5.9 cent tax gives exactly the amount for both taxes together.",
+    "why": "the return keeps the two taxes in separate columns; this shows that nothing is lost between the columns and the total.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "waterQuality_levels",
+    "title": "Water quality tax: three levels, and the higher one is exactly two and a half times the lower, except for ammonia",
+    "says": "at the higher level the rates are 5.9 and 2.5 cents a gallon, 5 and 2 cents a barrel; at the lower level 2.36, 1, 2 and 2 cents; when discontinued the tax is zero. For the first three products 2 × higher = 5 × lower; ammonia pays the same at both levels.",
+    "why": "the constant ratio is a check on six numbers copied from the statute, and the exception for ammonia looks like a misprint until one sees it in both subparagraphs.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "inland_monotone_and_columns",
+    "title": "A richer fund never means a higher inland tax, and the three fund columns add up to the combined tax within a cent",
+    "says": "for the same barrels the inland tax does not rise when the fund balance rises; with the fund at $50 million or less, coastal, water and inland tax on petroleum, each rounded, differ from the combined tax by at most one cent.",
+    "why": "the kernel rounds the sum once, the return rounds each column; this bounds the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flPollutantWaterSolvent",
+    "shown": "5.9 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "5.9 cents per gallon of solvents (including perchloroethylene)"
+   },
+   {
+    "name": "flPollutantWaterMotorOil",
+    "shown": "2.5 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "2.5 cents per gallon of motor oil and other lubricants"
+   },
+   {
+    "name": "flPollutantWaterBarrel",
+    "shown": "5 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "5 cents per barrel of petroleum products, pesticides, and chlorine"
+   },
+   {
+    "name": "flPollutantWaterAmmonia",
+    "shown": "2 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "2 cents per barrel of ammonia"
+   },
+   {
+    "name": "flPollutantWaterSolventLow",
+    "shown": "2.36 cents",
+    "cite": "s. 206.9935(2)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch206.txt",
+    "quote": "the tax shall be 2.36 cents per gallon of solvents, 1 cent per gallon of motor oil or other lubricants, and 2 cents per barrel of petroleum products, pesticides, ammonia, and chlorine."
+   },
+   {
+    "name": "flPollutantWaterMotorOilLow",
+    "shown": "1 cent",
+    "cite": "s. 206.9935(2)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch206.txt",
+    "quote": "the tax shall be 2.36 cents per gallon of solvents, 1 cent per gallon of motor oil or other lubricants, and 2 cents per barrel of petroleum products, pesticides, ammonia, and chlorine."
+   },
+   {
+    "name": "flPollutantWaterBarrelLow",
+    "shown": "2 cents",
+    "cite": "s. 206.9935(2)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch206.txt",
+    "quote": "the tax shall be 2.36 cents per gallon of solvents, 1 cent per gallon of motor oil or other lubricants, and 2 cents per barrel of petroleum products, pesticides, ammonia, and chlorine."
+   }
+  ]
+ },
+ "FloridaInlandProtectionTax": {
+  "theorems": [
+   {
+    "name": "inland_correct",
+    "title": "Inland protection tax: 80, 60, 30 cents or nothing, with the edges where the statute puts them",
+    "says": "the tax is the nearest cent to barrels times the statutory rate for the balance; at $50,000,000.00 it is still 80 cents and one cent above it 60; at exactly $100,000,000 it is 30 cents, even after a pause.",
+    "why": "after a pause the tax stays off between $100 and $150 million although the same balance on the way up is taxed at 30 cents, so the balance alone does not determine the tax. That is why the pause is an input.",
+    "limits": "subparagraph 2. (a new rate lasts at least 6 months) is not modelled; the state announces the level.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "inland_monotone_and_columns",
+    "title": "A richer fund never means a higher inland tax, and the three fund columns add up to the combined tax within a cent",
+    "says": "for the same barrels the inland tax does not rise when the fund balance rises; with the fund at $50 million or less, coastal, water and inland tax on petroleum, each rounded, differ from the combined tax by at most one cent.",
+    "why": "the kernel rounds the sum once, the return rounds each column; this bounds the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flInlandFundLow",
+    "shown": "$50 million",
+    "cite": "s. 206.9935(3)(b)1.c., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch206.txt",
+    "quote": "Eighty cents if the unobligated balance of the fund is $50 million or less."
+   },
+   {
+    "name": "flPollutantInland80",
+    "shown": "80 cents",
+    "cite": "s. 206.9935, Fla. Stat. (2026); rates in force per the Department of Revenue rates page",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "Inland Protection | 80 cents per barrel"
+   },
+   {
+    "name": "flInlandFundMiddle",
+    "shown": "$100 million",
+    "cite": "s. 206.9935(3)(b)1.b., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch206.txt",
+    "quote": "Sixty cents if the unobligated balance of the fund is above $50 million, but below $100 million."
+   },
+   {
+    "name": "flPollutantInland30",
+    "shown": "30 cents",
+    "cite": "s. 206.9935(3)(b)1.a., Fla. Stat. (2026); Florida Tax Handbook 2026",
+    "source": "florida/pubs/taxhandbook2026.txt",
+    "quote": "to 30 cents per barrel of taxable pollutant if the unobligated balance of the trust fund falls between $100 million and $150 million"
+   },
+   {
+    "name": "flInlandFundHigh",
+    "shown": "$150 million",
+    "cite": "s. 206.9935(3)(b)3., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch206.txt",
+    "quote": "If the unobligated balance of the fund exceeds $150 million, the tax shall be discontinued until such time as the unobligated balance of the fund reaches $100 million."
+   },
+   {
+    "name": "flPollutantInland60",
+    "shown": "60 cents",
+    "cite": "s. 206.9935(3)(b)1.b., Fla. Stat. (2026); Florida Tax Handbook 2026",
+    "source": "florida/pubs/taxhandbook2026.txt",
+    "quote": "to 60 cents if the unobligated balance of the trust fund is above $50 million, but below $100 million"
+   }
+  ]
+ },
+ "FloridaPerchloroethyleneTax": {
+  "theorems": [
+   {
+    "name": "perchloroethylene_correct",
+    "title": "Dry-cleaning fluid: exactly five cents for each hundredth of a gallon, and the return's two columns agree with one calculation to a cent",
+    "says": "the $5 tax is never rounded; adding it to the separately rounded 5.9 cent tax gives exactly the amount for both taxes together.",
+    "why": "the return keeps the two taxes in separate columns; this shows that nothing is lost between the columns and the total.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flPerchloroethyleneRate",
+    "shown": "$5",
+    "cite": "s. 376.75(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch376.txt",
+    "quote": "a tax of $5 per gallon is levied on the sale of perchloroethylene (tetrachloroethylene) in this state to a drycleaning facility located in this state"
+   }
+  ]
+ },
+ "FloridaOilTax": {
+  "theorems": [
+   {
+    "name": "tieredOil_versus",
+    "title": "Being classed as tertiary oil helps up to $519.98 a barrel against ordinary oil, but only up to $129.99 against small well oil",
+    "says": "per barrel, the tiered tax before rounding is at most 8% of the price exactly when the price is at most $519.98, and at most 5% of it exactly when the price is at most $129.99; the rounded tax on one barrel follows the first comparison.",
+    "why": "oil from a small well in a mature field meets both descriptions, and the statute does not say which rate wins. The theorem gives the price at which the question changes sign.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "oilValue_correct",
+    "title": "Oil by value: 8%, 5% for small wells, 12.5% on top for escaped oil; the hundredth barrel a day costs 62% more tax",
+    "says": "the tax is the nearest cent to value times 8%, 5% or 12.5%. Thirty days at 99 barrels and $70 cost $10,395; at 100 barrels, $16,800.",
+    "why": "the limit works on the whole production of the well, not on the barrels above it: about 1% more oil brings 62% more tax.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flOilOrdinaryRate",
+    "shown": "8 percent",
+    "cite": "s. 211.02(1)(c), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch211.txt",
+    "quote": "All other oil, 8 percent of gross value."
+   },
+   {
+    "name": "flOilSmallWellRate",
+    "shown": "5 percent",
+    "cite": "s. 211.02(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch211.txt",
+    "quote": "Small well oil, 5 percent of gross value."
+   },
+   {
+    "name": "flOilEscapedRate",
+    "shown": "12.5 percent",
+    "cite": "s. 211.04(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch211.txt",
+    "quote": "an additional amount equal to 12.5 percent of the gross value of such escaped oil"
+   }
+  ]
+ },
+ "FloridaTieredOilTax": {
+  "theorems": [
+   {
+    "name": "tieredOil_correct",
+    "title": "Tiered oil: every cent of the price bears the rate of its place, and the official example comes out at $580.04",
+    "says": "the tax is the nearest cent to barrels times the sum over the cents of the price, each charged 1%, 7% or 9% by its number. 200 barrels at $90 cost $120.00 + $279.86 + $180.18 = $580.04, and at $50 they cost $100.",
+    "why": "\"below $80\" makes the second tier end at $79.99. The usual split 60 + 20 + 10 gives $580.00 for the same oil, which is not what the Department computes.",
+    "limits": "the price is in whole cents, as Form DR-145 requires.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "tieredOil_monotone",
+    "title": "Tiered oil never gets cheaper with more barrels or a higher price, and no tier edge makes a jump",
+    "says": "the tax is never negative and never falls when quantity or price rises; 1,000 barrels bear $600.00 at $60.00, $1,999.30 at $79.99 and $2,000.20 at $80.00.",
+    "why": "a program that applies the new rate to the whole price would jump from $1,999.30 to $7,200.00 at $80.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "tieredOil_versus",
+    "title": "Being classed as tertiary oil helps up to $519.98 a barrel against ordinary oil, but only up to $129.99 against small well oil",
+    "says": "per barrel, the tiered tax before rounding is at most 8% of the price exactly when the price is at most $519.98, and at most 5% of it exactly when the price is at most $129.99; the rounded tax on one barrel follows the first comparison.",
+    "why": "oil from a small well in a mature field meets both descriptions, and the statute does not say which rate wins. The theorem gives the price at which the question changes sign.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flOilTierLow",
+    "shown": "$60",
+    "cite": "s. 211.02(1)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch211.txt",
+    "quote": "One percent of the gross value of oil on the value of oil $60 and below"
+   },
+   {
+    "name": "flOilTierOneRate",
+    "shown": "1 percent",
+    "cite": "Rule 12B-7.004(1)(c)1., F.A.C.; s. 211.02(1)(b)1., Fla. Stat. (2026)",
+    "source": "florida/rules/12B-7.004.txt",
+    "quote": "1 percent of the gross value of oil $60 and below"
+   },
+   {
+    "name": "flOilTierHigh",
+    "shown": "$80",
+    "cite": "s. 211.02(1)(b)3., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch211.txt",
+    "quote": "Nine percent of the gross value of oil on the value of oil $80 and above."
+   },
+   {
+    "name": "flOilTierTwoRate",
+    "shown": "7 percent",
+    "cite": "Rule 12B-7.004(1)(c)2., F.A.C.; s. 211.02(1)(b)2., Fla. Stat. (2026)",
+    "source": "florida/rules/12B-7.004.txt",
+    "quote": "7 percent of the gross value of oil above $60 and below $80"
+   },
+   {
+    "name": "flOilTierThreeRate",
+    "shown": "9 percent",
+    "cite": "Rule 12B-7.004(1)(c)3., F.A.C.; s. 211.02(1)(b)3., Fla. Stat. (2026)",
+    "source": "florida/rules/12B-7.004.txt",
+    "quote": "9 percent of the gross value of oil $80 and above."
+   }
+  ]
+ },
+ "FloridaGasProductionTax": {
+  "theorems": [
+   {
+    "name": "gas_sulfur_correct",
+    "title": "Gas and sulfur: quantity times the published rate, and each published rate follows from the base and index printed beside it",
+    "says": "the tax is the nearest cent to quantity times the rate; $0.203 and $0.171 are the base times the adjustment to a tenth of a cent, $6.31 and $6.38 to the nearest cent.",
+    "why": "recomputing the four rates catches a misread digit, and shows that gas is rounded to a tenth of a cent and sulfur to a whole one.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flGasProductionRate2026",
+    "shown": "$0.203",
+    "cite": "s. 211.025, Fla. Stat. (2026); TIP 26B07-02",
+    "source": "florida/pubs/TIP_26B07-02.txt",
+    "quote": "Effective July 1, 2026 $0.203 per MCF"
+   },
+   {
+    "name": "flGasProductionRate2025",
+    "shown": "$0.171",
+    "cite": "s. 211.025, Fla. Stat. (2026); TIP 25B07-02",
+    "source": "florida/pubs/TIP_25B07-02.txt",
+    "quote": "Effective July 1, 2025 $0.171 per MCF"
+   }
+  ]
+ },
+ "FloridaSulfurProductionTax": {
+  "theorems": [
+   {
+    "name": "gas_sulfur_correct",
+    "title": "Gas and sulfur: quantity times the published rate, and each published rate follows from the base and index printed beside it",
+    "says": "the tax is the nearest cent to quantity times the rate; $0.203 and $0.171 are the base times the adjustment to a tenth of a cent, $6.31 and $6.38 to the nearest cent.",
+    "why": "recomputing the four rates catches a misread digit, and shows that gas is rounded to a tenth of a cent and sulfur to a whole one.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "sulfur_base_conflict",
+    "title": "The published sulfur rate does not follow from the statute's base rate, in either kind of ton",
+    "says": "with the 2026 index, $2.71 gives $7.03 per long ton, or $6.28 per ton of 2,000 pounds; the base $2.71 per long ton is $2.42 per 2,000 pounds, not $2.43. None of these is the published figure.",
+    "why": "a counterexample, and a finding: statute and notice disagree by 3 cents a short ton, or by 72 cents if the notice means long tons, as the Florida Tax Handbook says. The kernel uses the published rate, because that is what the return asks for.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flSulfurProductionRate2026",
+    "shown": "$6.31",
+    "cite": "s. 211.026, Fla. Stat. (2026); TIP 26B07-02",
+    "source": "florida/pubs/TIP_26B07-02.txt",
+    "quote": "Effective July 1, 2026 $6.31 per ton"
+   },
+   {
+    "name": "flSulfurProductionRate2025",
+    "shown": "$6.38",
+    "cite": "s. 211.026, Fla. Stat. (2026); TIP 25B07-02",
+    "source": "florida/pubs/TIP_25B07-02.txt",
+    "quote": "Effective July 1, 2025 $6.38 per ton"
+   }
+  ]
+ },
+ "FloridaSolidMineralsTax": {
+  "theorems": [
+   {
+    "name": "mining_correct",
+    "title": "Mining: value or tons times the rate in force, to the nearest cent, and the heavy minerals rate follows from its index",
+    "says": "each of the four amounts is the nearest cent to quantity times rate; $3.80 is $1.34 × 2.83490 to the cent; 20 tons of limerock carry exactly $1.00 of Lake Belt fee.",
+    "why": "a quarry in the Lake Belt owes both the 8% tax on value and the fee per ton, on two returns with two bases; each must be right by itself.",
+    "limits": "whether sales tax was paid on the stone, which removes the 8% tax, is for the business to determine.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Flat.correct",
+    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
+    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
+    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
+    "limits": "says nothing about what belongs in the amount.",
+    "file": "proofs/TaxKernel/Families.lean"
+   },
+   {
+    "name": "Flat.nonneg_mono",
+    "title": "Flat-rate taxes are never negative and grow with the amount",
+    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
+    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Families.lean"
+   },
+   {
+    "name": "Flat.split",
+    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
+    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
+    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Families.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flSolidMineralsRate",
+    "shown": "8 percent",
+    "cite": "s. 211.31(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch211.txt",
+    "quote": "Such tax shall be 8 percent of the value at the point of severance of the identifiable solid minerals severed."
+   }
+  ]
+ },
+ "FloridaMineralTonnageTax": {
+  "theorems": [
+   {
+    "name": "mining_correct",
+    "title": "Mining: value or tons times the rate in force, to the nearest cent, and the heavy minerals rate follows from its index",
+    "says": "each of the four amounts is the nearest cent to quantity times rate; $3.80 is $1.34 × 2.83490 to the cent; 20 tons of limerock carry exactly $1.00 of Lake Belt fee.",
+    "why": "a quarry in the Lake Belt owes both the 8% tax on value and the fee per ton, on two returns with two bases; each must be right by itself.",
+    "limits": "whether sales tax was paid on the stone, which removes the 8% tax, is for the business to determine.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flPhosphateRate",
+    "shown": "$1.61",
+    "cite": "s. 211.3103(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch211.txt",
+    "quote": "The tax rate shall be $1.61 per ton severed, except for the time period beginning January 1, 2015, until December 31, 2022"
+   },
+   {
+    "name": "flHeavyMineralsRate",
+    "shown": "$3.80",
+    "cite": "s. 211.3106, Fla. Stat. (2026); TIP 26B07-01",
+    "source": "florida/pubs/TIP_26B07-01.txt",
+    "quote": "$3.80 per ton (2026 Tax Rate)"
+   }
+  ]
+ },
+ "MiamiDadeLakeBeltFee": {
+  "theorems": [
+   {
+    "name": "mining_correct",
+    "title": "Mining: value or tons times the rate in force, to the nearest cent, and the heavy minerals rate follows from its index",
+    "says": "each of the four amounts is the nearest cent to quantity times rate; $3.80 is $1.34 × 2.83490 to the cent; 20 tons of limerock carry exactly $1.00 of Lake Belt fee.",
+    "why": "a quarry in the Lake Belt owes both the 8% tax on value and the fee per ton, on two returns with two bases; each must be right by itself.",
+    "limits": "whether sales tax was paid on the stone, which removes the 8% tax, is for the business to determine.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flLakeBeltRate",
+    "shown": "5 cents",
+    "cite": "s. 373.41492(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch373.txt",
+    "quote": "and 5 cents per ton beginning on January 1, 2018, and thereafter."
+   }
+  ]
+ },
+ "FloridaEvergladesFarmTax": {
+  "theorems": [
+   {
+    "name": "evergladesFarm_correct",
+    "title": "Everglades farm tax: a started acre counts in full, and the rate steps down from $25 to $10",
+    "says": "the tax is the number of started acres times $25, $20, $15 or $10; 40.01 acres cost as much as 41 ($1,025.00) and not $1,000.25. The C-139 tax, whose text has no such words, is the nearest cent to acres times $1.80.",
+    "why": "multiplying the surveyed area by the rate undercharges every parcel that is not a whole number of acres. The words that decide this are far from the rate in the statute.",
+    "limits": "\"or portion thereof\" was written for the first schedule of the tax; it is read as applying to the later one, which has no rule of its own.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flEvergladesFarm2026",
+    "shown": "$25",
+    "cite": "s. 373.4592(6)(c)6., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch373.txt",
+    "quote": "for the tax notices mailed in November 2014 through November 2026, $25 per acre; for the tax notices mailed in November 2027 through 2029, $20 per acre; for the tax notices mailed in November 2030 through 2035, $15 per acre"
+   },
+   {
+    "name": "flEvergladesFarm2027",
+    "shown": "$20",
+    "cite": "s. 373.4592(6)(c)6., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch373.txt",
+    "quote": "for the tax notices mailed in November 2014 through November 2026, $25 per acre; for the tax notices mailed in November 2027 through 2029, $20 per acre; for the tax notices mailed in November 2030 through 2035, $15 per acre"
+   },
+   {
+    "name": "flEvergladesFarm2030",
+    "shown": "$15",
+    "cite": "s. 373.4592(6)(c)6., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch373.txt",
+    "quote": "for the tax notices mailed in November 2014 through November 2026, $25 per acre; for the tax notices mailed in November 2027 through 2029, $20 per acre; for the tax notices mailed in November 2030 through 2035, $15 per acre"
+   },
+   {
+    "name": "flEvergladesFarm2036",
+    "shown": "$10",
+    "cite": "s. 373.4592(6)(c)6., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch373.txt",
+    "quote": "and for the tax notices mailed in November 2036 and thereafter, $10 per acre."
+   }
+  ]
+ },
+ "FloridaBasinFarmTax": {
+  "theorems": [
+   {
+    "name": "evergladesFarm_correct",
+    "title": "Everglades farm tax: a started acre counts in full, and the rate steps down from $25 to $10",
+    "says": "the tax is the number of started acres times $25, $20, $15 or $10; 40.01 acres cost as much as 41 ($1,025.00) and not $1,000.25. The C-139 tax, whose text has no such words, is the nearest cent to acres times $1.80.",
+    "why": "multiplying the surveyed area by the rate undercharges every parcel that is not a whole number of acres. The words that decide this are far from the rate in the statute.",
+    "limits": "\"or portion thereof\" was written for the first schedule of the tax; it is read as applying to the later one, which has no rule of its own.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flC139FarmRate",
+    "shown": "$1.80",
+    "cite": "s. 373.4592(7)(c)3., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch373.txt",
+    "quote": "The C-139 agricultural privilege taxes for the tax notices mailed in November 2014 and thereafter shall be $1.80 per acre."
+   }
+  ]
+ },
+ "FloridaCitrusAssessment": {
+  "theorems": [
+   {
+    "name": "citrus_correct",
+    "title": "Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum",
+    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.",
+    "why": "a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.",
+    "limits": "the 2026-27 column is headed \"Proposed\"; the order that sets the rates was not found. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCitrusOrangeFresh",
+    "shown": "5.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Orange Fresh 5.0 5.0 5.0 5.0 5.0 5.0 7.0"
+   },
+   {
+    "name": "flCitrusGrapefruitFresh",
+    "shown": "7.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Grapefruit Fresh 7.0 7.0 7.0 7.0 7.0 7.0 36.0"
+   },
+   {
+    "name": "flCitrusSpecialtyFresh",
+    "shown": "7.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Specialty Fresh 7.0 7.0 7.0 7.0 7.0 7.0 16.0"
+   },
+   {
+    "name": "flCitrusOrangeProcessed",
+    "shown": "12.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Processed 12.0 12.0 12.0 12.0 12.0 12.0 25.0"
+   },
+   {
+    "name": "flCitrusGrapefruitProcessed",
+    "shown": "7.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Processed 7.0 7.0 7.0 7.0 7.0 7.0 36.0"
+   },
+   {
+    "name": "flCitrusSpecialtyProcessed",
+    "shown": "7.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Processed 7.0 7.0 7.0 7.0 7.0 7.0 25.0"
+   }
+  ]
+ },
+ "FloridaCitrusAssessmentByWeight": {
+  "theorems": [
+   {
+    "name": "citrus_correct",
+    "title": "Citrus: whole boxes cost whole cents, by box or by weight, and no rate passes the statutory maximum",
+    "says": "n boxes of processed oranges cost 12n cents, fresh ones 5n, any other fruit 7n; the same fruit by weight (90, 85, 95 or 90 pounds a box) costs the same. Each set rate is at or below its maximum.",
+    "why": "a packer may count boxes and a processor weighs trucks; the two routes must agree. The comparison with the maximum checks figures that come from a budget table against the statute.",
+    "limits": "the 2026-27 column is headed \"Proposed\"; the order that sets the rates was not found. Under s. 601.15(3)(e) last year's equal rates continue if none is made. Imported citrus products (s. 601.155) are not covered.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCitrusOrangeFresh",
+    "shown": "5.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Orange Fresh 5.0 5.0 5.0 5.0 5.0 5.0 7.0"
+   },
+   {
+    "name": "flCitrusGrapefruitFresh",
+    "shown": "7.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Grapefruit Fresh 7.0 7.0 7.0 7.0 7.0 7.0 36.0"
+   },
+   {
+    "name": "flCitrusSpecialtyFresh",
+    "shown": "7.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Specialty Fresh 7.0 7.0 7.0 7.0 7.0 7.0 16.0"
+   },
+   {
+    "name": "flCitrusOrangeProcessed",
+    "shown": "12.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Processed 12.0 12.0 12.0 12.0 12.0 12.0 25.0"
+   },
+   {
+    "name": "flCitrusGrapefruitProcessed",
+    "shown": "7.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Processed 7.0 7.0 7.0 7.0 7.0 7.0 36.0"
+   },
+   {
+    "name": "flCitrusSpecialtyProcessed",
+    "shown": "7.0",
+    "cite": "s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of Tax Rates",
+    "source": "florida/pubs/citrus_budget_2026-27.txt",
+    "quote": "Processed 7.0 7.0 7.0 7.0 7.0 7.0 25.0"
+   },
+   {
+    "name": "flCitrusOrangeBoxPounds",
+    "shown": "90 pounds",
+    "cite": "s. 601.15(3)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch601.txt",
+    "quote": "Oranges, 90 pounds."
+   },
+   {
+    "name": "flCitrusGrapefruitBoxPounds",
+    "shown": "85 pounds",
+    "cite": "s. 601.15(3)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch601.txt",
+    "quote": "Grapefruit, 85 pounds."
+   },
+   {
+    "name": "flCitrusTangerineBoxPounds",
+    "shown": "95 pounds",
+    "cite": "s. 601.15(3)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch601.txt",
+    "quote": "Tangerines, 95 pounds."
+   },
+   {
+    "name": "flCitrusHybridBoxPounds",
+    "shown": "90 pounds",
+    "cite": "s. 601.15(3)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch601.txt",
+    "quote": "Citrus hybrids, 90 pounds."
+   }
+  ]
+ },
+ "FloridaInsurancePremiumTax": {
+  "theorems": [
+   {
+    "name": "premiumTax_correct",
+    "title": "Premium tax: 1.75%, 1% on annuities, 1.6% for self-insurance funds, to the nearest cent",
+    "says": "the tax on each kind of premium is the nearest cent to premiums times its rate; $1,000,000 of premiums cost $17,500, $10,000, $17,500 and $16,000.",
+    "why": "the four kinds are separate lines of the return, each with its own rate.",
+    "limits": "the annuity tax is not due where the saving is passed on to the holders (s. 624.509(8)(b)).",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "cityPremium_correct",
+    "title": "City premium taxes: a combined policy is split 70 to 30, so it costs 1.55% in all, less than the 1.75% state tax it is credited against",
+    "says": "each tax is the nearest cent to the exact sum of its parts (70% of 1.85% is 1.295%, 30% of 0.85% is 0.255%); together a combined premium bears 1.55%, to within a cent. On property premium alone the city tax, 1.85%, is higher than the state tax.",
+    "why": "the split is an exact share, so nothing of the premium is taxed twice or left out. The last fact is a finding: for a pure property insurer in participating cities the credit exceeds the state tax on the same premium.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flPremiumTaxRate",
+    "shown": "1.75 percent",
+    "cite": "s. 624.509(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch624.txt",
+    "quote": "An amount equal to 1.75 percent of the gross amount of such receipts on account of life and health insurance policies"
+   },
+   {
+    "name": "flPremiumTaxAnnuityRate",
+    "shown": "1 percent",
+    "cite": "s. 624.509(1)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch624.txt",
+    "quote": "An amount equal to 1 percent of the gross receipts on annuity policies or contracts paid by holders thereof in this state"
+   },
+   {
+    "name": "flPremiumTaxBailRate",
+    "shown": "1.75 percent",
+    "cite": "s. 624.509(1)(c), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch624.txt",
+    "quote": "An amount equal to 1.75 percent of the direct written premiums for bail bonds"
+   },
+   {
+    "name": "flPremiumTaxSelfInsuranceRate",
+    "shown": "1.6 percent",
+    "cite": "s. 624.475, Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule I, lines 5 to 7",
+    "source": "florida/statutes/txt/ch624.txt",
+    "quote": "except that the tax rate shall be 1.6 percent of the gross amount of such premiums, contributions, and assessments."
+   }
+  ]
+ },
+ "FloridaInsurerSalaryCredit": {
+  "theorems": [
+   {
+    "name": "salaryCredit_correct",
+    "title": "The salary credit is 15% of salaries but never more than the tax it is set against",
+    "says": "the credit is the smaller of the nearest cent to 15% of salaries and the tax left after city taxes and income tax, and never negative.",
+    "why": "the 65% limit is a second, separate limit. An insurer with many employees and little premium meets this one first.",
+    "limits": "an election under s. 624.509(5)(a)2. can reduce the credit further; it is not modelled.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flPremiumTaxSalaryCreditRate",
+    "shown": "15 percent",
+    "cite": "s. 624.509(5)(a)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch624.txt",
+    "quote": "a credit against the net tax imposed by this section equal to 15 percent of the amount paid by an insurer in salaries to employees"
+   }
+  ]
+ },
+ "FloridaPremiumTaxAfterCredits": {
+  "theorems": [
+   {
+    "name": "premiumNet_correct",
+    "title": "Income tax and salary credits can never take more than 65% of the premium tax that remains",
+    "says": "with R the tax left after assessments and city taxes, the result is between 35% of R (to half a cent) and R, and is never negative; when the credits fit under the limit they count in full; the result is the same as on Form DR-908, Schedule V, which takes the income tax credit first (line 11) and gives the salary credit what is left (line 12).",
+    "why": "the limit applies to the sum of two credits and to the reduced tax. Applying 65% to each credit, or to the tax before deductions, gives away money the insurer owes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flPremiumTaxCreditCeiling",
+    "shown": "65 percent",
+    "cite": "s. 624.509(6)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch624.txt",
+    "quote": "may not exceed 65 percent of the tax due under subsection (1) after deducting therefrom the taxes paid by the insurer under ss. 175.101 and 185.08 and any assessments pursuant to s. 440.51."
+   }
+  ]
+ },
+ "FloridaFirePremiumPart": {
+  "theorems": [
+   {
+    "name": "fireMarshal_correct",
+    "title": "Fire Marshal: 1% of the fire part of a premium, 0.1% of the whole premium on commercial property",
+    "says": "the fire part is the nearest cent to premium times the printed percentage and never exceeds the premium; assessment and surcharge are the nearest cent to 1% and 0.1%. $10,000 of commercial multiperil premium has a fire part of $1,500, an assessment of $15.00 and a surcharge of $10.00.",
+    "why": "the two charges have different bases. Taking 1% of the full multiperil premium would charge $100 instead of $15.",
+    "limits": "the percentages are those of the form for calendar year 2025, the latest archived.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flFireShareResidential",
+    "shown": "93%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "Fire - Residential 93%"
+   },
+   {
+    "name": "flFireShareCommercial",
+    "shown": "93%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "*Fire - Commercial * 93%"
+   },
+   {
+    "name": "flFireShareCommercialPeril",
+    "shown": "15%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "*Commercial Multiple Peril (1) * 15%"
+   },
+   {
+    "name": "flFireShareRentalCondo",
+    "shown": "25%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "Rental Condo Units (1) * 25%"
+   },
+   {
+    "name": "flFireShareFarmowners",
+    "shown": "15%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "*Farmowners Multiple Peril * 15%"
+   },
+   {
+    "name": "flFireShareCrop",
+    "shown": "0%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "*Crop * 0%"
+   },
+   {
+    "name": "flFireShareResidentialAllied",
+    "shown": "5%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "Residential Allied Lines 5%"
+   },
+   {
+    "name": "flFireShareCommercialAllied",
+    "shown": "5%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "*Commercial Allied Lines * 5%"
+   },
+   {
+    "name": "flFireShareHomeowners",
+    "shown": "25%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "Homeowners Multiple Peril 25%"
+   },
+   {
+    "name": "flFireShareOceanMarine",
+    "shown": "10%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "Ocean Marine 10%"
+   },
+   {
+    "name": "flFireShareInlandMarine",
+    "shown": "12%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "Inland Marine 12%"
+   },
+   {
+    "name": "flFireShareEarthquake",
+    "shown": "5%",
+    "cite": "s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908 (R. 01/26), Schedule X",
+    "source": "florida/pubs/dr908.txt",
+    "quote": "Earthquake 5%"
+   }
+  ]
+ },
+ "FloridaFireMarshalAssessment": {
+  "theorems": [
+   {
+    "name": "fireMarshal_correct",
+    "title": "Fire Marshal: 1% of the fire part of a premium, 0.1% of the whole premium on commercial property",
+    "says": "the fire part is the nearest cent to premium times the printed percentage and never exceeds the premium; assessment and surcharge are the nearest cent to 1% and 0.1%. $10,000 of commercial multiperil premium has a fire part of $1,500, an assessment of $15.00 and a surcharge of $10.00.",
+    "why": "the two charges have different bases. Taking 1% of the full multiperil premium would charge $100 instead of $15.",
+    "limits": "the percentages are those of the form for calendar year 2025, the latest archived.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Flat.correct",
+    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
+    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
+    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
+    "limits": "says nothing about what belongs in the amount.",
+    "file": "proofs/TaxKernel/Families.lean"
+   },
+   {
+    "name": "Flat.nonneg_mono",
+    "title": "Flat-rate taxes are never negative and grow with the amount",
+    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
+    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Families.lean"
+   },
+   {
+    "name": "Flat.split",
+    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
+    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
+    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Families.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flFireMarshalRate",
+    "shown": "1 percent",
+    "cite": "s. 624.515(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch624.txt",
+    "quote": "a regulatory assessment in an amount equal to 1 percent of the gross amount of premiums collected by each such insurer on policies of fire insurance"
+   }
+  ]
+ },
+ "FloridaCommercialFireSurcharge": {
+  "theorems": [
+   {
+    "name": "fireMarshal_correct",
+    "title": "Fire Marshal: 1% of the fire part of a premium, 0.1% of the whole premium on commercial property",
+    "says": "the fire part is the nearest cent to premium times the printed percentage and never exceeds the premium; assessment and surcharge are the nearest cent to 1% and 0.1%. $10,000 of commercial multiperil premium has a fire part of $1,500, an assessment of $15.00 and a surcharge of $10.00.",
+    "why": "the two charges have different bases. Taking 1% of the full multiperil premium would charge $100 instead of $15.",
+    "limits": "the percentages are those of the form for calendar year 2025, the latest archived.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Flat.correct",
+    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
+    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
+    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
+    "limits": "says nothing about what belongs in the amount.",
+    "file": "proofs/TaxKernel/Families.lean"
+   },
+   {
+    "name": "Flat.nonneg_mono",
+    "title": "Flat-rate taxes are never negative and grow with the amount",
+    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
+    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Families.lean"
+   },
+   {
+    "name": "Flat.split",
+    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
+    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
+    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Families.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flFireSurchargeRate",
+    "shown": ".1 percent",
+    "cite": "s. 624.515(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch624.txt",
+    "quote": "The surcharge shall be imposed at a rate of .1 percent on the gross direct premium written on commercial property located in this state."
+   }
+  ]
+ },
+ "FloridaFirefighterPremiumTax": {
+  "theorems": [
+   {
+    "name": "cityPremium_correct",
+    "title": "City premium taxes: a combined policy is split 70 to 30, so it costs 1.55% in all, less than the 1.75% state tax it is credited against",
+    "says": "each tax is the nearest cent to the exact sum of its parts (70% of 1.85% is 1.295%, 30% of 0.85% is 0.255%); together a combined premium bears 1.55%, to within a cent. On property premium alone the city tax, 1.85%, is higher than the state tax.",
+    "why": "the split is an exact share, so nothing of the premium is taxed twice or left out. The last fact is a finding: for a pure property insurer in participating cities the credit exceeds the state tax on the same premium.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCityFirePremiumRate",
+    "shown": "1.85 percent",
+    "cite": "s. 175.101(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch175.txt",
+    "quote": "amounting to 1.85 percent of the gross amount of receipts of premiums from policyholders on all premiums collected on property insurance policies"
+   },
+   {
+    "name": "flCityFirePerilShare",
+    "shown": "70 percent",
+    "cite": "s. 175.101(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch175.txt",
+    "quote": "70 percent of such premium shall be used as the basis for the 1.85-percent tax."
+   }
+  ]
+ },
+ "FloridaPolicePremiumTax": {
+  "theorems": [
+   {
+    "name": "cityPremium_correct",
+    "title": "City premium taxes: a combined policy is split 70 to 30, so it costs 1.55% in all, less than the 1.75% state tax it is credited against",
+    "says": "each tax is the nearest cent to the exact sum of its parts (70% of 1.85% is 1.295%, 30% of 0.85% is 0.255%); together a combined premium bears 1.55%, to within a cent. On property premium alone the city tax, 1.85%, is higher than the state tax.",
+    "why": "the split is an exact share, so nothing of the premium is taxed twice or left out. The last fact is a finding: for a pure property insurer in participating cities the credit exceeds the state tax on the same premium.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCityPolicePremiumRate",
+    "shown": ".85 percent",
+    "cite": "s. 185.08(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch185.txt",
+    "quote": "amounting to .85 percent of the gross amount of receipts of premiums from policyholders on all premiums collected on casualty insurance policies"
+   },
+   {
+    "name": "flCityPolicePerilShare",
+    "shown": "30 percent",
+    "cite": "s. 185.08(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch185.txt",
+    "quote": "30 percent of such premium shall be used as the basis for the .85-percent tax above."
+   }
+  ]
+ },
+ "FloridaCompAdministrationAssessment": {
+  "theorems": [
+   {
+    "name": "comp_correct",
+    "title": "Workers' compensation funds: 1.20% of premium in 2026 and 1.15% in 2027 where both bases are the same",
+    "says": "each assessment is the nearest cent to premium times its rate; on equal bases the two together are within a cent of 1.20% (2026) and 1.15% (2027); all four rates are below their statutory ceilings.",
+    "why": "the two funds have different bases (premiums collected with deductible credits added back, and premiums written), so one combined rate would be wrong for deductible policies. The kernel keeps them apart.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCompAdministration2026",
+    "shown": "0.90%",
+    "cite": "s. 440.51, Fla. Stat.; order DWC-02-2025",
+    "source": "florida/pubs/dwc-02-2025.txt",
+    "quote": "the assessment rate for the Workers' Compensation Administration Trust Fund is 0.90%."
+   },
+   {
+    "name": "flCompAdministration2027",
+    "shown": "0.90%",
+    "cite": "s. 440.51, Fla. Stat.; order DWC-02-2026",
+    "source": "florida/pubs/dwc-02-2026.txt",
+    "quote": "for calendar year 2027 requires an assessment rate of 0.90%."
+   }
+  ]
+ },
+ "FloridaSpecialDisabilityAssessment": {
+  "theorems": [
+   {
+    "name": "comp_correct",
+    "title": "Workers' compensation funds: 1.20% of premium in 2026 and 1.15% in 2027 where both bases are the same",
+    "says": "each assessment is the nearest cent to premium times its rate; on equal bases the two together are within a cent of 1.20% (2026) and 1.15% (2027); all four rates are below their statutory ceilings.",
+    "why": "the two funds have different bases (premiums collected with deductible credits added back, and premiums written), so one combined rate would be wrong for deductible policies. The kernel keeps them apart.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCompSpecialDisability2026",
+    "shown": "0.30%",
+    "cite": "s. 440.49(9), Fla. Stat.; order DWC-01-2025",
+    "source": "florida/pubs/dwc-01-2025.txt",
+    "quote": "Fund for the calendar year 2026 requires an assessment rate of 0.30%."
+   },
+   {
+    "name": "flCompSpecialDisability2027",
+    "shown": "0.25%",
+    "cite": "s. 440.49(9), Fla. Stat.; order DWC-01-2026",
+    "source": "florida/pubs/dwc-01-2026.txt",
+    "quote": "Fund for the calendar year 2027 requires an assessment rate of 0.25%."
+   }
+  ]
+ },
+ "FloridaCigaretteTax": {
+  "theorems": [
+   {
+    "name": "cigarettes_correct",
+    "title": "Cigarettes: $1.339 for an ordinary pack of 20, and the statute's rates per cigarette agree with its rates per pack",
+    "says": "for each class the total is the nearest cent to packs × cigarettes counted × (tax + surcharge); a carton of ten ordinary packs costs $13.39; ten and twenty times the rate per cigarette are exactly the twelve amounts the statute prints per pack (in hundred-thousandths of a cent).",
+    "why": "the statute states every rate twice. Agreement of the two versions is a check on all the constants, and rounding on the total avoids losing a tenth of a cent on every pack.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "cigarettes_packs",
+    "title": "A pack of 11 is taxed like a pack of 20, and \"other\" sizes are taxed less than ordinary ones",
+    "says": "100 packs of 11 cost $133.90, the same as 100 packs of 20 and twice as much as 100 packs of 10; adding cigarettes to a pack never lowers the tax; 100 packs of 20 in the \"other\" class cost $112.20.",
+    "why": "tax per cigarette is therefore not constant and not even falling with pack size: it doubles between 10 and 11. The lower rate for non-standard sizes is a finding: the three standard classes already cover every weight and length, so read literally the last class is empty, and claiming it to save 21.7 cents a pack would be a mistake.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "stampDiscount_correct",
+    "title": "The stamp discount is 0.48 cents a pack, not 2% of the stamp",
+    "says": "the discount is the nearest cent to packs × 0.48 cents. On 100,000 packs it is $480.00, where 2% of the full $133,900 would be $2,678.00.",
+    "why": "the basis is an old tax rate that stayed in the law when the tax rose. Using the present rate overstates the discount more than five times.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCigarettePackSmall",
+    "shown": "10 cigarettes",
+    "cite": "s. 210.02(3)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "Packages containing 10 cigarettes or less require a 16.95-cent tax."
+   },
+   {
+    "name": "flCigarettePackFull",
+    "shown": "20 cigarettes",
+    "cite": "s. 210.02(3)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "Packages containing more than 10 but not more than 20 cigarettes require a 33.9-cent tax."
+   },
+   {
+    "name": "flCigaretteTaxSmall",
+    "shown": "16.95 mills",
+    "cite": "s. 210.02(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "Upon all cigarettes weighing not more than 3 pounds per thousand, 16.95 mills on each cigarette."
+   },
+   {
+    "name": "flCigaretteTaxLarge",
+    "shown": "33.9 mills",
+    "cite": "s. 210.02(1)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "Upon all cigarettes weighing more than 3 pounds per thousand and not more than 6 inches long, 33.9 mills on each cigarette."
+   },
+   {
+    "name": "flCigaretteTaxLong",
+    "shown": "67.8 mills",
+    "cite": "s. 210.02(1)(c), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "Upon all cigarettes weighing more than 3 pounds per thousand and more than 6 inches long, 67.8 mills on each cigarette."
+   },
+   {
+    "name": "flCigaretteTaxOther",
+    "shown": "1.41 cents",
+    "cite": "s. 210.02(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "the same shall be taxed at the rate of 1.41 cents on each such cigarette."
+   },
+   {
+    "name": "flCigaretteSurchargeSmall",
+    "shown": "5 cents",
+    "cite": "s. 210.011(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "Upon all cigarettes weighing not more than 3 pounds per thousand, 5 cents on each cigarette."
+   },
+   {
+    "name": "flCigaretteSurchargeLarge",
+    "shown": "10 cents",
+    "cite": "s. 210.011(1)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "Upon all cigarettes weighing more than 3 pounds per thousand and not more than 6 inches long, 10 cents on each cigarette."
+   },
+   {
+    "name": "flCigaretteSurchargeLong",
+    "shown": "20 cents",
+    "cite": "s. 210.011(1)(c), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "Upon all cigarettes weighing more than 3 pounds per thousand and more than 6 inches long, 20 cents on each cigarette."
+   },
+   {
+    "name": "flCigaretteSurchargeOther",
+    "shown": "4.2 cents",
+    "cite": "s. 210.011(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "the cigarette is subject to a surcharge at the rate of 4.2 cents on each cigarette."
+   }
+  ]
+ },
+ "FloridaCigaretteStampDiscount": {
+  "theorems": [
+   {
+    "name": "stampDiscount_correct",
+    "title": "The stamp discount is 0.48 cents a pack, not 2% of the stamp",
+    "says": "the discount is the nearest cent to packs × 0.48 cents. On 100,000 packs it is $480.00, where 2% of the full $133,900 would be $2,678.00.",
+    "why": "the basis is an old tax rate that stayed in the law when the tax rose. Using the present rate overstates the discount more than five times.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCigaretteStampDiscountBasis",
+    "shown": "24 cents",
+    "cite": "s. 210.05(3)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "a discount of 2 percent of the par value of any amount of stamps purchased during any fiscal year from July 1 through June 30 of the following year, provided the discount shall be computed on the basis of 24 cents per pack."
+   },
+   {
+    "name": "flCigaretteStampDiscountRate",
+    "shown": "2 percent",
+    "cite": "s. 210.05(3)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "a discount of 2 percent of the par value of any amount of stamps purchased during any fiscal year from July 1 through June 30 of the following year, provided the discount shall be computed on the basis of 24 cents per pack."
+   }
+  ]
+ },
+ "FloridaTobaccoProductsTax": {
+  "theorems": [
+   {
+    "name": "tobaccoProducts_correct",
+    "title": "Other tobacco: 85% of the wholesale price, whether tax and surcharge are rounded together or apart, to a cent",
+    "says": "the total is the nearest cent to 85% of the price; tax and surcharge rounded separately differ from it by at most one cent; it never falls as the price rises.",
+    "why": "the federal tax is part of the base, so a rise of $1 in federal tax raises the Florida bill by 85 cents. Leaving it out of the price is the expensive mistake here.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flTobaccoProductsRate",
+    "shown": "25 percent",
+    "cite": "s. 210.30(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "at the rate of 25 percent of the wholesale sales price of such tobacco products."
+   },
+   {
+    "name": "flTobaccoProductsSurcharge",
+    "shown": "60 percent",
+    "cite": "s. 210.276(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "upon any person engaged in business as a distributor of tobacco products at the rate of 60 percent of the wholesale sales price."
+   }
+  ]
+ },
+ "FloridaBeverageTax": {
+  "theorems": [
+   {
+    "name": "beverages_correct",
+    "title": "Florida drinks tax: gallons times the rate for kind and strength, with each strength limit on the side the statute puts it",
+    "says": "the tax is the nearest cent to quantity × rate, in gallons or in litres × 0.26417. 100 gallons of liquor cost $225.00 at 17.258%, $650.00 at 17.259%, still $650.00 at 55.780% and $953.00 at 55.781%. A nine-litre case of 40% liquor costs $15.45 and a case of table wine $5.35.",
+    "why": "three limits, two of them inclusive on opposite sides. The Florida Tax Handbook prints the last one as \"55.780% or more\", which the statute does not say; the theorem follows the statute.",
+    "limits": "rounding happens once, on the total entered.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "beverages_monotone",
+    "title": "A stronger drink of the same kind, or more of it, never costs less Florida tax",
+    "says": "for each kind, in gallons or litres, the tax does not fall when quantity or strength rises.",
+    "why": "a limit coded the wrong way round, or two rates exchanged, would show up as a drop.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flStrengthFortified",
+    "shown": "17.259 percent",
+    "cite": "s. 564.06(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch564.txt",
+    "quote": "As to all wines, except natural sparkling wines, containing 17.259 percent or more alcohol by volume"
+   },
+   {
+    "name": "flWineStrongRate",
+    "shown": "$3.00",
+    "cite": "s. 564.06(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch564.txt",
+    "quote": "containing 17.259 percent or more alcohol by volume, there shall be paid by manufacturers and distributors a tax at the rate of $3.00 per gallon."
+   },
+   {
+    "name": "flWineRate",
+    "shown": "$2.25",
+    "cite": "s. 564.06(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch564.txt",
+    "quote": "less than 17.259 percent alcohol by volume, there shall be paid by all manufacturers and distributors a tax at the rate of $2.25 per gallon."
+   },
+   {
+    "name": "flStrengthCider",
+    "shown": "7 percent",
+    "cite": "s. 564.06(4), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch564.txt",
+    "quote": "not less than one-half of 1 percent of alcohol by volume and not more than 7 percent of alcohol by volume"
+   },
+   {
+    "name": "flCiderRate",
+    "shown": "$.89",
+    "cite": "s. 564.06(4), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch564.txt",
+    "quote": "there shall be paid by all manufacturers and distributors a tax at the rate of $.89 per gallon."
+   },
+   {
+    "name": "flStrengthHighProof",
+    "shown": "55.780 percent",
+    "cite": "s. 565.12(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch565.txt",
+    "quote": "As to beverages containing more than 55.780 percent of alcohol by volume"
+   },
+   {
+    "name": "flLiquorRate",
+    "shown": "$6.50",
+    "cite": "s. 565.12(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch565.txt",
+    "quote": "except wines, there shall be paid by every manufacturer and distributor a tax at the rate of $6.50 per gallon."
+   },
+   {
+    "name": "flLiquorStrongRate",
+    "shown": "$9.53",
+    "cite": "s. 565.12(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch565.txt",
+    "quote": "there shall be paid by every manufacturer and distributor a tax at the rate of $9.53 per gallon."
+   },
+   {
+    "name": "flWineSparklingRate",
+    "shown": "$3.50",
+    "cite": "s. 564.06(3), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch564.txt",
+    "quote": "As to natural sparkling wines, there shall be paid by all manufacturers and distributors a tax at the rate of $3.50 per gallon."
+   },
+   {
+    "name": "flBeerBulkRate",
+    "shown": "48 cents",
+    "cite": "s. 563.05, Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch563.txt",
+    "quote": "a tax of 48 cents per gallon upon all such beverages in bulk or in kegs or barrels"
+   },
+   {
+    "name": "flGallonsPerLitre",
+    "shown": "0.26417",
+    "cite": "s. 561.50(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch561.txt",
+    "quote": "the conversion factor of 1 liter being the equivalent of 0.26417 gallons shall be used in determining the applicable tax."
+   }
+  ]
+ },
+ "FloridaBeerContainerTax": {
+  "theorems": [
+   {
+    "name": "beerContainer_correct",
+    "title": "Beer in cans and bottles: every started pint of every container counts, so a case of 24 twelve-ounce cans costs $1.44, not $1.08",
+    "says": "the tax is containers × started pints × 6 cents. It is never below the bulk rate for the same beer and equals it when every container holds whole pints. A half-litre bottle has 1.06 pints and pays for two.",
+    "why": "6 cents a pint is 48 cents a gallon, so the two rates look like one. They differ by a third for the most common can size, because a part of a pint is charged in full.",
+    "limits": "the federal beer tax works on barrels and has no such rounding; it is a separate rule.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flBeerPintRate",
+    "shown": "6 cents",
+    "cite": "s. 563.05, Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch563.txt",
+    "quote": "the tax will be 6 cents on each pint or fraction thereof in the container."
+   }
+  ]
+ },
+ "FloridaBeerMetricContainerTax": {
+  "theorems": [
+   {
+    "name": "beerContainer_correct",
+    "title": "Beer in cans and bottles: every started pint of every container counts, so a case of 24 twelve-ounce cans costs $1.44, not $1.08",
+    "says": "the tax is containers × started pints × 6 cents. It is never below the bulk rate for the same beer and equals it when every container holds whole pints. A half-litre bottle has 1.06 pints and pays for two.",
+    "why": "6 cents a pint is 48 cents a gallon, so the two rates look like one. They differ by a third for the most common can size, because a part of a pint is charged in full.",
+    "limits": "the federal beer tax works on barrels and has no such rounding; it is a separate rule.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flGallonsPerLitre",
+    "shown": "0.26417",
+    "cite": "s. 561.50(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch561.txt",
+    "quote": "the conversion factor of 1 liter being the equivalent of 0.26417 gallons shall be used in determining the applicable tax."
+   },
+   {
+    "name": "flBeerPintRate",
+    "shown": "6 cents",
+    "cite": "s. 563.05, Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch563.txt",
+    "quote": "the tax will be 6 cents on each pint or fraction thereof in the container."
+   }
+  ]
+ },
+ "FloridaDistributorAllowance": {
+  "theorems": [
+   {
+    "name": "distributor_correct",
+    "title": "What a distributor may keep: a small percentage by product, never more than the tax itself",
+    "says": "each amount is the nearest cent to tax × rate for its product, and allowance and breakage deduction together never exceed the tax.",
+    "why": "seven percentages that differ by product are easily exchanged, and the rates run in the opposite order to the tax: liquor, taxed most, earns least.",
+    "limits": "whether the allowance is computed on the tax before or after the breakage deduction is not stated in the text read; the caller chooses the amount.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flBeerAllowanceRate",
+    "shown": "2.5 percent",
+    "cite": "s. 563.07, Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch563.txt",
+    "quote": "such licensed distributors shall be allowed 2.5 percent of the amount of the tax due, accounted for, and remitted to the division"
+   },
+   {
+    "name": "flWineAllowanceRate",
+    "shown": "1.9 percent",
+    "cite": "s. 564.06(7), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch564.txt",
+    "quote": "less 1.9 percent of the tax due, which shall be withheld by the distributor for keeping prescribed records"
+   },
+   {
+    "name": "flLiquorAllowanceRate",
+    "shown": "1.0 percent",
+    "cite": "s. 565.13, Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch565.txt",
+    "quote": "less 1.0 percent of the tax due, which shall be withheld by the distributor for keeping prescribed records"
+   },
+   {
+    "name": "flTobaccoAllowanceRate",
+    "shown": "1 percent",
+    "cite": "s. 210.55(7), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch210.txt",
+    "quote": "the distributor shall be allowed 1 percent of the amount of the tax due and accounted for and remitted to the division"
+   }
+  ]
+ },
+ "FloridaBreakageDeduction": {
+  "theorems": [
+   {
+    "name": "distributor_correct",
+    "title": "What a distributor may keep: a small percentage by product, never more than the tax itself",
+    "says": "each amount is the nearest cent to tax × rate for its product, and allowance and breakage deduction together never exceed the tax.",
+    "why": "seven percentages that differ by product are easily exchanged, and the rates run in the opposite order to the tax: liquor, taxed most, earns least.",
+    "limits": "whether the allowance is computed on the tax before or after the breakage deduction is not stated in the text read; the caller chooses the amount.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flWineBreakageRate",
+    "shown": "0.49 percent",
+    "cite": "s. 561.1215(1)(a)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch561.txt",
+    "quote": "For vinous beverage sales, 0.49 percent of gross tax."
+   },
+   {
+    "name": "flLiquorBreakageRate",
+    "shown": "0.15 percent",
+    "cite": "s. 561.1215(1)(a)2., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch561.txt",
+    "quote": "For spirituous beverage sales, 0.15 percent of gross tax."
+   },
+   {
+    "name": "flBeerBreakageRate",
+    "shown": "0.20 percent",
+    "cite": "s. 561.1215(1)(a)3., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch561.txt",
+    "quote": "For malt beverage sales, 0.20 percent of gross tax or the actual breakage or spoliation."
+   }
+  ]
+ },
+ "FloridaSlotMachineTax": {
+  "theorems": [
+   {
+    "name": "gaming_correct",
+    "title": "Slot machines 34% and cardrooms 5% since July 1, 2026, down from 35% and 8%",
+    "says": "each tax is the nearest cent to the month's amount times the rate of its period, and the new rates never give a higher tax. On $1,000,000 the slot tax fell from $350,000 to $340,000 and the cardroom tax from $80,000 to $50,000.",
+    "why": "in the plain text of the act the new and the struck number stand side by side, \"34 35 percent\" and \"5 8 percent\", without marks. Read as a rise, the rates would be exchanged. The act's title (\"revising downward\"), the codified text and the Florida Tax Handbook settle the direction.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flSlotRate",
+    "shown": "34 percent",
+    "cite": "s. 551.106(2)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch551.txt",
+    "quote": "The tax rate on slot machine revenues at each facility shall be 34 percent."
+   },
+   {
+    "name": "flSlotRateBeforeJuly2026",
+    "shown": "35 percent",
+    "cite": "s. 551.106(2)(a), Fla. Stat. (2025); ch. 2026-239, s. 36, Laws of Fla. (35 struck out)",
+    "source": "florida/sessionlaws/ch2026-239.txt",
+    "quote": "The tax rate on slot machine revenues at each facility shall be 34 35 percent."
+   }
+  ]
+ },
+ "FloridaSlotMachineYearlyFees": {
+  "theorems": [
+   {
+    "name": "gamingFees_correct",
+    "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
+    "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
+    "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
+    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flSlotLicenceFee",
+    "shown": "$2 million",
+    "cite": "s. 551.106(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch551.txt",
+    "quote": "The licensee must pay the commission a nonrefundable license fee of $2 million for the succeeding 12 months of licensure."
+   },
+   {
+    "name": "flSlotGamblingProgrammeFee",
+    "shown": "$250,000",
+    "cite": "s. 551.118(3), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch551.txt",
+    "quote": "shall be funded from an annual nonrefundable regulatory fee of $250,000 paid by the licensee to the commission."
+   }
+  ]
+ },
+ "FloridaSlotShortfallShare": {
+  "theorems": [
+   {
+    "name": "gamingFees_correct",
+    "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
+    "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
+    "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
+    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": []
+ },
+ "FloridaCardroomTax": {
+  "theorems": [
+   {
+    "name": "gaming_correct",
+    "title": "Slot machines 34% and cardrooms 5% since July 1, 2026, down from 35% and 8%",
+    "says": "each tax is the nearest cent to the month's amount times the rate of its period, and the new rates never give a higher tax. On $1,000,000 the slot tax fell from $350,000 to $340,000 and the cardroom tax from $80,000 to $50,000.",
+    "why": "in the plain text of the act the new and the struck number stand side by side, \"34 35 percent\" and \"5 8 percent\", without marks. Read as a rise, the rates would be exchanged. The act's title (\"revising downward\"), the codified text and the Florida Tax Handbook settle the direction.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCardroomRate",
+    "shown": "5 percent",
+    "cite": "s. 849.086(13)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch849.txt",
+    "quote": "shall pay a tax to the state of 5 percent of the cardroom operation’s monthly gross receipts."
+   },
+   {
+    "name": "flCardroomRateBeforeJuly2026",
+    "shown": "8 percent",
+    "cite": "s. 849.086(13)(a), Fla. Stat. (2025); ch. 2026-239, s. 40, Laws of Fla. (8 struck out)",
+    "source": "florida/sessionlaws/ch2026-239.txt",
+    "quote": "Each cardroom operator shall pay a tax to the state of 5 8 percent of the cardroom operation’s monthly gross receipts."
+   }
+  ]
+ },
+ "FloridaCardroomAdmissionTax": {
+  "theorems": [
+   {
+    "name": "cardroomAdmission_correct",
+    "title": "Cardroom admission: 15% a head, at least a dime, and nothing without a charge",
+    "says": "for any charge above zero the tax per person is the larger of 10 cents and the nearest cent to 15%; the dime decides up to a charge of 69 cents, and at 70 cents the tax is 11 cents. With no charge the tax is zero.",
+    "why": "a free cardroom owes nothing while one that charges a cent owes a dime a head. The usual max(15%, 10 cents), without that test, would bill every cardroom that lets people in free.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCardroomAdmissionRate",
+    "shown": "15 percent",
+    "cite": "s. 849.086(13)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch849.txt",
+    "quote": "An admission tax equal to 15 percent of the admission charge for entrance to the licensee’s cardroom facility, or 10 cents, whichever is greater"
+   },
+   {
+    "name": "flCardroomAdmissionLeast",
+    "shown": "10 cents",
+    "cite": "s. 849.086(13)(b), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch849.txt",
+    "quote": "An admission tax equal to 15 percent of the admission charge for entrance to the licensee’s cardroom facility, or 10 cents, whichever is greater"
+   }
+  ]
+ },
+ "FloridaCardroomTableFee": {
+  "theorems": [
+   {
+    "name": "gamingFees_correct",
+    "title": "Gaming fees: $2,250,000 a year for slots, $1,000 a card table, and equal shares of any shortfall",
+    "says": "the yearly slot fees are $2,250,000, or $250,000 when the licence fee is waived. The shortfall share is the nearest cent to shortfall ÷ facilities and zero when there is no shortfall; all shares together differ from the shortfall by at most half a cent per facility.",
+    "why": "a share is by head and not by revenue, so a small casino pays as much of the surcharge as a large one.",
+    "limits": "the statute also prints \"$3 million\" in the sentence before, about the first application; the $2 million follows the Florida Tax Handbook. The amount for 2008-2009 is not in the archive and is an input.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCardroomTableFee",
+    "shown": "$1,000",
+    "cite": "s. 849.086(5)(e), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch849.txt",
+    "quote": "The annual cardroom license fee for each facility shall be $1,000 for each table to be operated at the cardroom."
+   }
+  ]
+ },
+ "FloridaVehicleWarrantyFee": {
+  "theorems": [
+   {
+    "name": "vehicleDealer_correct",
+    "title": "Vehicle dealers: $2 a vehicle and $27 a plate, exactly",
+    "says": "500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.",
+    "why": "both are plain counts, so what matters is the unit and that returns for parts of a year add up.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flVehicleWarrantyFee",
+    "shown": "$2",
+    "cite": "s. 681.117(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch681.txt",
+    "quote": "A $2 fee shall be collected by a motor vehicle dealer, or by a person engaged in the business of leasing motor vehicles"
+   }
+  ]
+ },
+ "FloridaDealerPlateTax": {
+  "theorems": [
+   {
+    "name": "vehicleDealer_correct",
+    "title": "Vehicle dealers: $2 a vehicle and $27 a plate, exactly",
+    "says": "500 vehicles cost $1,000 and 10 plates $270; counts of two periods can be added before or after the calculation.",
+    "why": "both are plain counts, so what matters is the unit and that returns for parts of a year add up.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flDealerPlateTax",
+    "shown": "$27",
+    "cite": "s. 212.0601(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "shall pay an annual use tax of $27 for each dealer license plate purchased under that subsection"
+   }
+  ]
+ },
+ "FloridaFractionalAircraftTax": {
+  "theorems": [
+   {
+    "name": "fractionalAircraft_correct",
+    "title": "A share in an aircraft never bears more than $300, and the $5,000 surtax limit cannot matter",
+    "says": "the tax is the smaller of $300 and the ordinary sales tax. It is the same whether or not the county surtax stops at $5,000, because 6% of $5,000 is already $300. From $5,000 on it is exactly $300.",
+    "why": "it is not clear whether a share in an aircraft is a single item of tangible property, on which the surtax limit depends. The theorem shows that the question has no effect, so the rule does not ask it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flFractionalAircraftCap",
+    "shown": "$300",
+    "cite": "s. 212.0597, Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "is limited to $300 on the sale or use in this state of a fractional ownership interest in aircraft pursuant to a fractional aircraft ownership program."
+   },
+   {
+    "name": "flSurtaxItemLimit",
+    "shown": "$5,000",
+    "cite": "s. 212.054(2)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "The sales amount above $5,000 on any item of tangible personal property shall not be subject to the surtax."
+   },
+   {
+    "name": "flSalesTaxRate",
+    "shown": "6 percent",
+    "cite": "s. 212.05(1)(a)1.a., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state"
+   }
+  ]
+ },
+ "FloridaAsphaltTax": {
+  "theorems": [
+   {
+    "name": "asphalt_correct",
+    "title": "Asphalt: 6% and surtax on what goes in, $1.19 a ton on what comes out, rounded once",
+    "says": "the tax is the nearest cent to (ingredients + transport) × (6% + surtax) + tons × $1.19, or × $1.16 before July 2026, without the last part for public works. In Miami-Dade, $20,000 of ingredients, $1,000 of transport and 500 tons cost $1,470 + $595 = $2,065.",
+    "why": "the exemption for public works covers only the amount per ton. Treating the whole tax as exempt is the natural misreading.",
+    "limits": "no $5,000 surtax limit is applied, because the Department's instruction applies the surtax to the whole cost.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flAsphaltIndex2026",
+    "shown": "$1.19",
+    "cite": "s. 212.06(1)(c)1., Fla. Stat. (2026); TIP 26A01-02",
+    "source": "florida/pubs/TIP_26A01-02.txt",
+    "quote": "will increase from $1.16 per ton to $1.19 per ton."
+   },
+   {
+    "name": "flAsphaltIndex2025",
+    "shown": "$1.16",
+    "cite": "s. 212.06(1)(c)1., Fla. Stat. (2026); TIP 26A01-02",
+    "source": "florida/pubs/TIP_26A01-02.txt",
+    "quote": "will increase from $1.16 per ton to $1.19 per ton."
+   },
+   {
+    "name": "flSalesTaxRate",
+    "shown": "6 percent",
+    "cite": "s. 212.05(1)(a)1.a., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch212.txt",
+    "quote": "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state"
+   }
+  ]
+ },
+ "FloridaCommunicationsAllowance": {
+  "theorems": [
+   {
+    "name": "dealerAllowance_correct",
+    "title": "Communications dealers keep 0.75% of the tax, or a third of that without an approved address method",
+    "says": "each allowance is the nearest cent to tax × rate, and the full rate is exactly three times the reduced one. On $100,000 of tax they are $750 and $250.",
+    "why": "a dealer who uses both methods applies each rate to its part, so the rule takes one part at a time.",
+    "limits": "unlike the sales tax allowance it has no $30 ceiling; a late or incomplete return can lose it.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   },
+   {
+    "name": "Rated.correct",
+    "title": "Table-rate taxes: the chosen line's rate times the amount, to the nearest cent",
+    "says": "for category number n, the tax is the unique whole number of cents nearest to amount times the rate of line n, where that rate is the sum of its cited parts.",
+    "why": "the two things that can go wrong with a rate table are reading the wrong line and rounding the parts separately. Both are excluded for every table at once.",
+    "limits": "that the business picked the right category is outside the kernel.",
+    "file": "proofs/TaxKernel/Tables.lean"
+   },
+   {
+    "name": "Rated.nonneg_mono",
+    "title": "Table-rate taxes are never negative and grow with the amount",
+    "says": "in any category, a non-negative amount gives a non-negative tax and a larger amount never gives a smaller one.",
+    "why": "as for flat-rate taxes.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Tables.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flCommunicationsAllowance",
+    "shown": "0.75 percent",
+    "cite": "s. 202.28(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch202.txt",
+    "quote": "shall be allowed to deduct 0.75 percent of the amount of the tax due and accounted for and remitted to the department."
+   },
+   {
+    "name": "flCommunicationsAllowanceReduced",
+    "shown": "0.25 percent",
+    "cite": "s. 202.22(6)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch202.txt",
+    "quote": "shall be 0.25 percent of that portion of the tax due and accounted for and remitted to the department"
+   }
+  ]
+ },
+ "FloridaStorageTankFee": {
+  "theorems": [
+   {
+    "name": "storageTanks_correct",
+    "title": "Storage tanks: $50 new, $25 replaced, $25 a year and $20 more when late",
+    "says": "the total is the exact sum of the four; a station with four tanks pays $200 to register and $100 a year, or $180 if the renewal is late.",
+    "why": "being late costs 80% of the yearly fee, a flat sum per tank and not interest.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flTankRegistrationFee",
+    "shown": "$50",
+    "cite": "s. 376.303(1)(b)2.a., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch376.txt",
+    "quote": "For new facilities, an initial registration fee of $50 per tank is due and payable within 30 days after receipt of notification by the department."
+   },
+   {
+    "name": "flTankReplacementFee",
+    "shown": "$25",
+    "cite": "s. 376.303(1)(b)2.b., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch376.txt",
+    "quote": "a tank replacement fee of $25 per tank is due and payable within 30 days after receipt of notification by the department."
+   },
+   {
+    "name": "flTankRenewalFee",
+    "shown": "$25",
+    "cite": "s. 376.303(1)(b)2.c., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch376.txt",
+    "quote": "An annual renewal fee of $25 per tank is due and payable by July 1 of each year"
+   },
+   {
+    "name": "flTankLateFee",
+    "shown": "$20",
+    "cite": "s. 376.303(1)(b)2.d., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch376.txt",
+    "quote": "the registrant must pay an additional fee of $20 for each tank with respect to which any payment is delinquent."
+   }
+  ]
+ },
+ "MiamiParkingSurcharge": {
+  "theorems": [
+   {
+    "name": "miamiParking_correct",
+    "title": "City parking surcharge: the city's rate, but never more than the state's 15%",
+    "says": "up to 15% the surcharge is the nearest cent to charge × city rate; above, it is what 15% gives. A $20 space at 15% bears $3.00.",
+    "why": "the archive holds the state ceiling but not the city ordinance, so the rate is an input and only the ceiling is a constant. A wrong entry cannot produce an unlawful surcharge.",
+    "limits": "that Miami levies the surcharge, and at which rate, must be read in the city code; airports, seaports and county buildings are outside it.",
+    "file": "proofs/TaxKernel/Florida/Industry.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flParkingSurchargeCeiling",
+    "shown": "15 percent",
+    "cite": "s. 166.271(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch166.txt",
+    "quote": "a discretionary per vehicle surcharge of up to 15 percent of the amount charged for the sale, lease, or rental of space at parking facilities within the municipality"
+   }
+  ]
+ },
+ "PropertyLevy": {
+  "theorems": [
    {
     "name": "levies_agree",
     "title": "The state's and the county's description of a property levy are the same function",
@@ -20060,6 +22310,14 @@
     "why": "the second 10% is on the tax, not on tax plus the first penalty, and paying on the 30th day itself still avoids it.",
     "limits": "rounding each penalty separately is an assumption (the codes are silent). Interest and the fraud penalty are separate rules.",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "balHarbour_second_fee",
+    "title": "Finding: Bal Harbour's 2027 fee schedule can be read as charging 1% of the tax more",
+    "says": "if the second fee were 10% of (tax + first penalty), it would exceed the amount used here by 1% of the tax, to within one cent; on $10,000 of tax, $1,100 instead of $1,000.",
+    "why": "puts a price on an ambiguous line. The rule follows the longer 2023 text, which matches Surfside's code.",
+    "limits": "the village code itself could not be read.",
+    "file": "proofs/TaxKernel/MiamiDade/Local.lean"
    }
   ],
   "constants": [
@@ -21963,30 +24221,6 @@
  },
  "MiamiDadeLocalCommunicationsTax": {
   "theorems": [
-   {
-    "name": "communications_rates",
-    "title": "The published communications rates, 7.44% and 11.44%, are the sums of their statutory parts",
-    "says": "4.92 + 0.15 + 2.37 = 7.44, as printed in guide GT-300015; 9.07 + 2.37 = 11.44, as printed in form DR-700019; and a home landline bears 2.37% only.",
-    "why": "the parts sit in two chapters. The 0.15% does not apply to satellite, which is easy to miss because the 2.37% does.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Florida/Utilities.lean"
-   },
-   {
-    "name": "communications_correct",
-    "title": "State communications tax: the printed total rate times the charge, to the nearest cent",
-    "says": "for the three kinds of service the tax is the nearest cent to 7.44%, 2.37% and 11.44% of the charge.",
-    "why": "correctness against the published totals. The statute's rounding wording is the sales tax one, already proved equal to half-up rounding (`statutory_rounding`).",
-    "limits": "",
-    "file": "proofs/TaxKernel/Florida/Utilities.lean"
-   },
-   {
-    "name": "localCommunications_correct",
-    "title": "Local tax: its own rate, its own rounding",
-    "says": "the local tax is the nearest cent to charge times local rate, never negative. Rounding one combined rate would be wrong: at a local rate of 5.72%, a charge of $0.48 bears 4 cents of state tax and 3 cents of local tax, but one combined rate of 13.16% gives 6 cents.",
-    "why": "a single combined percentage is what most invoicing software stores. The law forbids it here.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Florida/Utilities.lean"
-   },
    {
     "name": "communications_rows",
     "title": "Every row of the communications tax table adds up, and the rates run from 1.2% to 6.72%",

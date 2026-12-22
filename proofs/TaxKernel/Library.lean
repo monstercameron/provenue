@@ -15,6 +15,7 @@ import TaxKernel.Federal.Penalties
 import TaxKernel.Florida.SalesMore
 import TaxKernel.Florida.Utilities
 import TaxKernel.Florida.Filing
+import TaxKernel.Florida.Industry
 import TaxKernel.MiamiDade.Property
 import TaxKernel.MiamiDade.Local
 import TaxKernel.MiamiDade.BusinessTax
@@ -27,7 +28,7 @@ namespace TaxKernel
 def Params : List Param :=
   [rateScale, ucentsPerCent, ucentsPerCentHundredths, hundredDollars] ++ Federal.withholdingParams ++ Federal.payrollParams ++ Federal.incomeParams ++
   Florida.salesParams ++ Florida.corporateParams ++ Florida.employmentParams ++ Florida.documentParams ++ Composite.compositeParams ++
-  Federal.businessParams ++ Federal.penaltyParams ++ Federal.exciseParams ++ Federal.alcoholTobaccoParams ++ Florida.salesMoreParams ++ Florida.utilityParams ++ Florida.filingParams ++
+  Federal.businessParams ++ Federal.penaltyParams ++ Federal.exciseParams ++ Federal.alcoholTobaccoParams ++ Florida.salesMoreParams ++ Florida.utilityParams ++ Florida.filingParams ++ Florida.industryParams ++
   MiamiDade.propertyParams ++ MiamiDade.localParams ++ MiamiDade.businessTaxParams
 
 /-- Numbers printed on official forms that appear only in theorems. They are checked against the archived law like all others but are not constants of the Go code. -/
@@ -36,7 +37,7 @@ def CrossChecks : List Param := Federal.exciseCrossChecks
 def Rules : List Rule :=
   [halfUp, ceilDiv] ++ Federal.withholdingRules ++ Federal.payrollRules ++ Federal.incomeRules ++
   Florida.salesRules ++ Florida.corporateRules ++ Florida.employmentRules ++ Florida.documentRules ++ Composite.compositeRules ++
-  Federal.businessRules ++ Federal.penaltyRules ++ Federal.exciseRules ++ Federal.alcoholTobaccoRules ++ Florida.salesMoreRules ++ Florida.utilityRules ++ Florida.filingRules ++
+  Federal.businessRules ++ Federal.penaltyRules ++ Federal.exciseRules ++ Federal.alcoholTobaccoRules ++ Florida.salesMoreRules ++ Florida.utilityRules ++ Florida.filingRules ++ Florida.industryRules ++
   MiamiDade.propertyRules ++ MiamiDade.localRules ++ MiamiDade.businessTaxRules ++ MiamiDade.combinedRules
 
 /-- **No rule can overflow, divide by zero or leave its declared range.**

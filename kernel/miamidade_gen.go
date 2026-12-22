@@ -4,6 +4,25 @@ package kernel
 
 // Miami-Dade County taxes.
 
+// MiamiParkingSurcharge computes the surcharge a city may add to what a public parking facility
+// charges for one vehicle. Enter the rate the city ordinance sets; state law allows at most 15%, and
+// the rule never goes above that.
+//
+// Law: s. 166.271, Fla. Stat. (2026)
+func MiamiParkingSurcharge(charge, cityRate int64) (int64, error) {
+	if charge < 0 || charge > 1_000_000_000_000 {
+		return 0, &RangeError{"MiamiParkingSurcharge", "charge", charge, 0, 1_000_000_000_000}
+	}
+	if cityRate < 0 || cityRate > 100_000 {
+		return 0, &RangeError{"MiamiParkingSurcharge", "cityRate", cityRate, 0, 100_000}
+	}
+	return miamiParkingSurcharge(charge, cityRate), nil
+}
+
+func miamiParkingSurcharge(charge, cityRate int64) int64 {
+	return halfUp(charge*min(cityRate, flParkingSurchargeCeiling), rateScale)
+}
+
 // PropertyLevy computes one authority's property tax: taxable value times its millage, rounded to the
 // nearest cent. The millage is given in ten-thousandths of a mill, so 4.5740 mills is 45740.
 //

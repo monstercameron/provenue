@@ -2138,3 +2138,1297 @@ func floridaAnnualReportFee(entity, late int64) int64 {
 	}
 	return filing + flAnnualReportSupplement + late*flAnnualReportLateCharge
 }
+
+// FloridaPollutantsTax computes the coastal protection, water quality and inland protection taxes on a
+// pollutant produced in or imported into Florida, at the rates in force. Exports are left out of the
+// quantity.
+//
+// Law: ss. 206.9935, 206.9941 and 376.75, Fla. Stat. (2026); Form DR-904
+func FloridaPollutantsTax(quantity, product int64) (int64, error) {
+	if quantity < 0 || quantity > 100_000_000_000 {
+		return 0, &RangeError{"FloridaPollutantsTax", "quantity", quantity, 0, 100_000_000_000}
+	}
+	if product < 0 || product > 5 {
+		return 0, &RangeError{"FloridaPollutantsTax", "product", product, 0, 5}
+	}
+	return floridaPollutantsTax(quantity, product), nil
+}
+
+func floridaPollutantsTax(quantity, product int64) int64 {
+	var unitRate int64
+	if product == 0 {
+		unitRate = flPollutantCoastal + flPollutantWaterBarrel + flPollutantInland80
+	} else {
+		if product == 1 {
+			unitRate = flPollutantCoastal + flPollutantWaterBarrel
+		} else {
+			if product == 2 {
+				unitRate = flPollutantCoastal + flPollutantWaterAmmonia
+			} else {
+				if product == 3 {
+					unitRate = flPollutantWaterSolvent
+				} else {
+					if product == 4 {
+						unitRate = flPollutantWaterMotorOil
+					} else {
+						unitRate = flPollutantWaterSolvent + flPerchloroethyleneRate
+					}
+				}
+			}
+		}
+	}
+	return halfUp(quantity*unitRate, microsPerCentHundredths)
+}
+
+// FloridaWaterQualityTax computes the water quality part of the pollutants tax. The Department of
+// Environmental Protection announces which of the three levels applies, from the balance of the Water
+// Quality Assurance Trust Fund; in 2026 it is the higher one.
+//
+// Law: s. 206.9935(2), Fla. Stat. (2026)
+func FloridaWaterQualityTax(quantity, product, level int64) (int64, error) {
+	if quantity < 0 || quantity > 100_000_000_000 {
+		return 0, &RangeError{"FloridaWaterQualityTax", "quantity", quantity, 0, 100_000_000_000}
+	}
+	if product < 0 || product > 3 {
+		return 0, &RangeError{"FloridaWaterQualityTax", "product", product, 0, 3}
+	}
+	if level < 0 || level > 2 {
+		return 0, &RangeError{"FloridaWaterQualityTax", "level", level, 0, 2}
+	}
+	return floridaWaterQualityTax(quantity, product, level), nil
+}
+
+func floridaWaterQualityTax(quantity, product, level int64) int64 {
+	var higher int64
+	if product == 0 {
+		higher = flPollutantWaterSolvent
+	} else {
+		if product == 1 {
+			higher = flPollutantWaterMotorOil
+		} else {
+			if product == 2 {
+				higher = flPollutantWaterBarrel
+			} else {
+				higher = flPollutantWaterAmmonia
+			}
+		}
+	}
+	var lower int64
+	if product == 0 {
+		lower = flPollutantWaterSolventLow
+	} else {
+		if product == 1 {
+			lower = flPollutantWaterMotorOilLow
+		} else {
+			if product == 2 {
+				lower = flPollutantWaterBarrelLow
+			} else {
+				lower = flPollutantWaterBarrelLow
+			}
+		}
+	}
+	var unitRate int64
+	if level == 0 {
+		unitRate = higher
+	} else {
+		if level == 1 {
+			unitRate = lower
+		} else {
+			unitRate = 0
+		}
+	}
+	return halfUp(quantity*unitRate, microsPerCentHundredths)
+}
+
+// FloridaInlandProtectionTax computes the inland protection part of the pollutants tax. The rate per
+// barrel is 80, 60 or 30 cents or nothing, depending on the unobligated balance of the Inland
+// Protection Trust Fund that the state last announced.
+//
+// Law: s. 206.9935(3)(b), Fla. Stat. (2026)
+func FloridaInlandProtectionTax(barrels, fundBalance, discontinued int64) (int64, error) {
+	if barrels < 0 || barrels > 100_000_000_000 {
+		return 0, &RangeError{"FloridaInlandProtectionTax", "barrels", barrels, 0, 100_000_000_000}
+	}
+	if fundBalance < 0 || fundBalance > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaInlandProtectionTax", "fundBalance", fundBalance, 0, 1_000_000_000_000}
+	}
+	if discontinued < 0 || discontinued > 1 {
+		return 0, &RangeError{"FloridaInlandProtectionTax", "discontinued", discontinued, 0, 1}
+	}
+	return floridaInlandProtectionTax(barrels, fundBalance, discontinued), nil
+}
+
+func floridaInlandProtectionTax(barrels, fundBalance, discontinued int64) int64 {
+	var unitRate int64
+	if fundBalance <= flInlandFundLow {
+		unitRate = flPollutantInland80
+	} else {
+		if flInlandFundMiddle <= fundBalance {
+			if fundBalance <= flInlandFundMiddle {
+				unitRate = flPollutantInland30
+			} else {
+				if fundBalance <= flInlandFundHigh {
+					if discontinued == 1 {
+						unitRate = 0
+					} else {
+						unitRate = flPollutantInland30
+					}
+				} else {
+					unitRate = 0
+				}
+			}
+		} else {
+			unitRate = flPollutantInland60
+		}
+	}
+	return halfUp(barrels*unitRate, microsPerCentHundredths)
+}
+
+// FloridaPerchloroethyleneTax computes the $5 a gallon tax on perchloroethylene sold to, or imported
+// by, a dry-cleaning facility in Florida. The water quality tax of 5.9 cents on solvents is due as
+// well.
+//
+// Law: s. 376.75, Fla. Stat. (2026)
+func FloridaPerchloroethyleneTax(gallons int64) (int64, error) {
+	if gallons < 0 || gallons > 100_000_000_000 {
+		return 0, &RangeError{"FloridaPerchloroethyleneTax", "gallons", gallons, 0, 100_000_000_000}
+	}
+	return floridaPerchloroethyleneTax(gallons), nil
+}
+
+func floridaPerchloroethyleneTax(gallons int64) int64 {
+	return halfUp(gallons*flPerchloroethyleneRate, microsPerCentHundredths)
+}
+
+// FloridaOilTax computes the monthly tax on oil taken from Florida wells, as a percentage of its gross
+// value at the well. A small well yields less than 100 barrels on the days it produces. Escaped oil
+// that was recovered bears its rate in addition.
+//
+// Law: ss. 211.02(1)(a), (c) and 211.04, Fla. Stat. (2026); Form DR-145, Schedules I, II and IV
+func FloridaOilTax(grossValue, oil int64) (int64, error) {
+	if grossValue < 0 || grossValue > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaOilTax", "grossValue", grossValue, 0, 1_000_000_000_000}
+	}
+	if oil < 0 || oil > 2 {
+		return 0, &RangeError{"FloridaOilTax", "oil", oil, 0, 2}
+	}
+	return floridaOilTax(grossValue, oil), nil
+}
+
+func floridaOilTax(grossValue, oil int64) int64 {
+	var unitRate int64
+	if oil == 0 {
+		unitRate = flOilOrdinaryRate
+	} else {
+		if oil == 1 {
+			unitRate = flOilSmallWellRate
+		} else {
+			unitRate = flOilEscapedRate
+		}
+	}
+	return halfUp(grossValue*unitRate, rateScale)
+}
+
+// FloridaTieredOilTax computes the monthly tax on the extra barrels won by tertiary recovery, and on
+// oil from wells begun after July 1, 2012 in fields found before 1981: 1% of the first $60 of the
+// price of a barrel, 7% of the part above $60 and below $80 (at most $19.99) and 9% of the rest.
+//
+// Law: s. 211.02(1)(b), Fla. Stat. (2026); Rule 12B-7.004(1)(c), F.A.C.; Form DR-145, Schedule III
+func FloridaTieredOilTax(barrels, price int64) (int64, error) {
+	if barrels < 0 || barrels > 100_000_000 {
+		return 0, &RangeError{"FloridaTieredOilTax", "barrels", barrels, 0, 100_000_000}
+	}
+	if price < 0 || price > 1_000_000 {
+		return 0, &RangeError{"FloridaTieredOilTax", "price", price, 0, 1_000_000}
+	}
+	return floridaTieredOilTax(barrels, price), nil
+}
+
+func floridaTieredOilTax(barrels, price int64) int64 {
+	return halfUp(barrels*(min(price, flOilTierLow)*flOilTierOneRate+min(max(0, price-flOilTierLow), flOilTierHigh-1-flOilTierLow)*flOilTierTwoRate+max(0, price-(flOilTierHigh-1))*flOilTierThreeRate), 100*rateScale)
+}
+
+// FloridaGasProductionTax computes the tax on natural gas taken from Florida wells, per 1,000 cubic
+// feet, at the rate set each July 1.
+//
+// Law: s. 211.025, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02
+func FloridaGasProductionTax(mcf, period int64) (int64, error) {
+	if mcf < 0 || mcf > 100_000_000_000 {
+		return 0, &RangeError{"FloridaGasProductionTax", "mcf", mcf, 0, 100_000_000_000}
+	}
+	if period < 0 || period > 1 {
+		return 0, &RangeError{"FloridaGasProductionTax", "period", period, 0, 1}
+	}
+	return floridaGasProductionTax(mcf, period), nil
+}
+
+func floridaGasProductionTax(mcf, period int64) int64 {
+	var unitRate int64
+	if period == 0 {
+		unitRate = flGasProductionRate2026
+	} else {
+		unitRate = flGasProductionRate2025
+	}
+	return halfUp(mcf*unitRate, microsPerCentHundredths)
+}
+
+// FloridaSulfurProductionTax computes the tax on sulfur recovered from Florida oil and gas wells, per
+// ton as printed on the Department of Revenue's rate notice, at the rate set each July 1.
+//
+// Law: s. 211.026, Fla. Stat. (2026); TIPs 25B07-02 and 26B07-02
+func FloridaSulfurProductionTax(tons, period int64) (int64, error) {
+	if tons < 0 || tons > 100_000_000_000 {
+		return 0, &RangeError{"FloridaSulfurProductionTax", "tons", tons, 0, 100_000_000_000}
+	}
+	if period < 0 || period > 1 {
+		return 0, &RangeError{"FloridaSulfurProductionTax", "period", period, 0, 1}
+	}
+	return floridaSulfurProductionTax(tons, period), nil
+}
+
+func floridaSulfurProductionTax(tons, period int64) int64 {
+	var unitRate int64
+	if period == 0 {
+		unitRate = flSulfurProductionRate2026
+	} else {
+		unitRate = flSulfurProductionRate2025
+	}
+	return halfUp(tons*unitRate, microsPerCentHundredths)
+}
+
+// FloridaSolidMineralsTax computes the yearly tax on limestone, sand, clay and other solid minerals
+// taken for commercial use, 8% of their value where they leave the ground. Leave out sales to Florida
+// governments, minerals on which sales tax is paid, material used to improve an approved reclamation
+// site, and material spread on farm land.
+//
+// Law: ss. 211.31(1) and 211.3108, Fla. Stat. (2026); Form DR-142, Schedule III
+func FloridaSolidMineralsTax(value int64) (int64, error) {
+	if value < 0 || value > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaSolidMineralsTax", "value", value, 0, 1_000_000_000_000}
+	}
+	return floridaSolidMineralsTax(value), nil
+}
+
+func floridaSolidMineralsTax(value int64) int64 {
+	return halfUp(value*flSolidMineralsRate, rateScale)
+}
+
+// FloridaMineralTonnageTax computes the 2026 tax on phosphate rock and heavy minerals, per ton
+// measured bone-dry.
+//
+// Law: ss. 211.3103 and 211.3106, Fla. Stat. (2026); TIP 26B07-01
+func FloridaMineralTonnageTax(tons, mineral int64) (int64, error) {
+	if tons < 0 || tons > 100_000_000_000 {
+		return 0, &RangeError{"FloridaMineralTonnageTax", "tons", tons, 0, 100_000_000_000}
+	}
+	if mineral < 0 || mineral > 1 {
+		return 0, &RangeError{"FloridaMineralTonnageTax", "mineral", mineral, 0, 1}
+	}
+	return floridaMineralTonnageTax(tons, mineral), nil
+}
+
+func floridaMineralTonnageTax(tons, mineral int64) int64 {
+	var unitRate int64
+	if mineral == 0 {
+		unitRate = flPhosphateRate
+	} else {
+		unitRate = flHeavyMineralsRate
+	}
+	return halfUp(tons*unitRate, microsPerCentHundredths)
+}
+
+// MiamiDadeLakeBeltFee computes the fee on limerock and sand mined in the Miami-Dade County Lake Belt
+// area and sold, 5 cents a ton. Material used inside the same mine is exempt.
+//
+// Law: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
+func MiamiDadeLakeBeltFee(tons int64) (int64, error) {
+	if tons < 0 || tons > 100_000_000_000 {
+		return 0, &RangeError{"MiamiDadeLakeBeltFee", "tons", tons, 0, 100_000_000_000}
+	}
+	return miamiDadeLakeBeltFee(tons), nil
+}
+
+func miamiDadeLakeBeltFee(tons int64) int64 {
+	return halfUp(tons*flLakeBeltRate, microsPerCentHundredths)
+}
+
+// FloridaEvergladesFarmTax computes the yearly tax on farming land in the Everglades Agricultural
+// Area, per acre. A part of an acre counts as a whole one. It is on the property tax notice mailed in
+// November.
+//
+// Law: s. 373.4592(6), Fla. Stat. (2026)
+func FloridaEvergladesFarmTax(acres, notice int64) (int64, error) {
+	if acres < 0 || acres > 100_000_000 {
+		return 0, &RangeError{"FloridaEvergladesFarmTax", "acres", acres, 0, 100_000_000}
+	}
+	if notice < 0 || notice > 3 {
+		return 0, &RangeError{"FloridaEvergladesFarmTax", "notice", notice, 0, 3}
+	}
+	return floridaEvergladesFarmTax(acres, notice), nil
+}
+
+func floridaEvergladesFarmTax(acres, notice int64) int64 {
+	var perAcre int64
+	if notice == 0 {
+		perAcre = flEvergladesFarm2026
+	} else {
+		if notice == 1 {
+			perAcre = flEvergladesFarm2027
+		} else {
+			if notice == 2 {
+				perAcre = flEvergladesFarm2030
+			} else {
+				perAcre = flEvergladesFarm2036
+			}
+		}
+	}
+	return ceilDiv(acres, 100) * perAcre
+}
+
+// FloridaBasinFarmTax computes the yearly tax on farming land in the C-139 Basin west of the
+// Everglades Agricultural Area, $1.80 an acre.
+//
+// Law: s. 373.4592(7), Fla. Stat. (2026)
+func FloridaBasinFarmTax(acres int64) (int64, error) {
+	if acres < 0 || acres > 100_000_000 {
+		return 0, &RangeError{"FloridaBasinFarmTax", "acres", acres, 0, 100_000_000}
+	}
+	return floridaBasinFarmTax(acres), nil
+}
+
+func floridaBasinFarmTax(acres int64) int64 {
+	return halfUp(acres*flC139FarmRate, microsPerCentHundredths)
+}
+
+// FloridaCitrusAssessment computes the assessment on Florida citrus fruit first handled in the season
+// from August 2026 to July 2027, per standard box of 1 3/5 bushels. The rates of the season before
+// were the same.
+//
+// Law: s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of
+// Tax Rates
+func FloridaCitrusAssessment(boxes, fruit, use int64) (int64, error) {
+	if boxes < 0 || boxes > 100_000_000_000 {
+		return 0, &RangeError{"FloridaCitrusAssessment", "boxes", boxes, 0, 100_000_000_000}
+	}
+	if fruit < 0 || fruit > 3 {
+		return 0, &RangeError{"FloridaCitrusAssessment", "fruit", fruit, 0, 3}
+	}
+	if use < 0 || use > 1 {
+		return 0, &RangeError{"FloridaCitrusAssessment", "use", use, 0, 1}
+	}
+	return floridaCitrusAssessment(boxes, fruit, use), nil
+}
+
+func floridaCitrusAssessment(boxes, fruit, use int64) int64 {
+	var fresh int64
+	if fruit == 0 {
+		fresh = flCitrusOrangeFresh
+	} else {
+		if fruit == 1 {
+			fresh = flCitrusGrapefruitFresh
+		} else {
+			if fruit == 2 {
+				fresh = flCitrusSpecialtyFresh
+			} else {
+				fresh = flCitrusSpecialtyFresh
+			}
+		}
+	}
+	var processed int64
+	if fruit == 0 {
+		processed = flCitrusOrangeProcessed
+	} else {
+		if fruit == 1 {
+			processed = flCitrusGrapefruitProcessed
+		} else {
+			if fruit == 2 {
+				processed = flCitrusSpecialtyProcessed
+			} else {
+				processed = flCitrusSpecialtyProcessed
+			}
+		}
+	}
+	var perBox int64
+	if use == 0 {
+		perBox = fresh
+	} else {
+		perBox = processed
+	}
+	return halfUp(boxes*perBox, 100)
+}
+
+// FloridaCitrusAssessmentByWeight computes the citrus assessment when fruit is bought or handled by
+// weight. The law counts 90 pounds of oranges or hybrids, 85 of grapefruit and 95 of tangerines as one
+// box.
+//
+// Law: s. 601.15(3), Fla. Stat. (2026); Department of Citrus, 2026-27 operating budget, Schedule of
+// Tax Rates
+func FloridaCitrusAssessmentByWeight(pounds, fruit, use int64) (int64, error) {
+	if pounds < 0 || pounds > 100_000_000_000 {
+		return 0, &RangeError{"FloridaCitrusAssessmentByWeight", "pounds", pounds, 0, 100_000_000_000}
+	}
+	if fruit < 0 || fruit > 3 {
+		return 0, &RangeError{"FloridaCitrusAssessmentByWeight", "fruit", fruit, 0, 3}
+	}
+	if use < 0 || use > 1 {
+		return 0, &RangeError{"FloridaCitrusAssessmentByWeight", "use", use, 0, 1}
+	}
+	return floridaCitrusAssessmentByWeight(pounds, fruit, use), nil
+}
+
+func floridaCitrusAssessmentByWeight(pounds, fruit, use int64) int64 {
+	var fresh int64
+	if fruit == 0 {
+		fresh = flCitrusOrangeFresh
+	} else {
+		if fruit == 1 {
+			fresh = flCitrusGrapefruitFresh
+		} else {
+			if fruit == 2 {
+				fresh = flCitrusSpecialtyFresh
+			} else {
+				fresh = flCitrusSpecialtyFresh
+			}
+		}
+	}
+	var processed int64
+	if fruit == 0 {
+		processed = flCitrusOrangeProcessed
+	} else {
+		if fruit == 1 {
+			processed = flCitrusGrapefruitProcessed
+		} else {
+			if fruit == 2 {
+				processed = flCitrusSpecialtyProcessed
+			} else {
+				processed = flCitrusSpecialtyProcessed
+			}
+		}
+	}
+	var perBox int64
+	if use == 0 {
+		perBox = fresh
+	} else {
+		perBox = processed
+	}
+	var poundsPerBox int64
+	if fruit == 0 {
+		poundsPerBox = flCitrusOrangeBoxPounds
+	} else {
+		if fruit == 1 {
+			poundsPerBox = flCitrusGrapefruitBoxPounds
+		} else {
+			if fruit == 2 {
+				poundsPerBox = flCitrusTangerineBoxPounds
+			} else {
+				poundsPerBox = flCitrusHybridBoxPounds
+			}
+		}
+	}
+	return halfUp(pounds*perBox, poundsPerBox)
+}
+
+// FloridaInsurancePremiumTax computes the yearly tax an insurer pays on premiums for Florida persons
+// and property, before credits. Leave out reinsurance accepted and returned premiums.
+//
+// Law: s. 624.509(1), Fla. Stat. (2026); Form DR-908, Schedules I and II
+func FloridaInsurancePremiumTax(premiums, line int64) (int64, error) {
+	if premiums < 0 || premiums > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaInsurancePremiumTax", "premiums", premiums, 0, 1_000_000_000_000}
+	}
+	if line < 0 || line > 3 {
+		return 0, &RangeError{"FloridaInsurancePremiumTax", "line", line, 0, 3}
+	}
+	return floridaInsurancePremiumTax(premiums, line), nil
+}
+
+func floridaInsurancePremiumTax(premiums, line int64) int64 {
+	var unitRate int64
+	if line == 0 {
+		unitRate = flPremiumTaxRate
+	} else {
+		if line == 1 {
+			unitRate = flPremiumTaxAnnuityRate
+		} else {
+			if line == 2 {
+				unitRate = flPremiumTaxBailRate
+			} else {
+				unitRate = flPremiumTaxSelfInsuranceRate
+			}
+		}
+	}
+	return halfUp(premiums*unitRate, rateScale)
+}
+
+// FloridaInsurerSalaryCredit computes 15% of the salaries of an insurer's Florida employees, at most
+// the premium tax left after the city fire and police premium taxes and the Florida corporate income
+// tax. A further limit applies when the credit is used.
+//
+// Law: s. 624.509(5), Fla. Stat. (2026); Form DR-908, Schedule IV
+func FloridaInsurerSalaryCredit(salaries, premiumTax, cityTaxes, incomeTax int64) (int64, error) {
+	if salaries < 0 || salaries > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaInsurerSalaryCredit", "salaries", salaries, 0, 1_000_000_000_000}
+	}
+	if premiumTax < 0 || premiumTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaInsurerSalaryCredit", "premiumTax", premiumTax, 0, 1_000_000_000_000}
+	}
+	if cityTaxes < 0 || cityTaxes > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaInsurerSalaryCredit", "cityTaxes", cityTaxes, 0, 1_000_000_000_000}
+	}
+	if incomeTax < 0 || incomeTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaInsurerSalaryCredit", "incomeTax", incomeTax, 0, 1_000_000_000_000}
+	}
+	return floridaInsurerSalaryCredit(salaries, premiumTax, cityTaxes, incomeTax), nil
+}
+
+func floridaInsurerSalaryCredit(salaries, premiumTax, cityTaxes, incomeTax int64) int64 {
+	return min(halfUp(salaries*flPremiumTaxSalaryCreditRate, rateScale), max(0, premiumTax-cityTaxes-incomeTax))
+}
+
+// FloridaPremiumTaxAfterCredits computes the premium tax left after workers' compensation assessments,
+// city fire and police premium taxes, corporate income tax and the salary credit. The last two
+// together may take at most 65% of what remains after the first two. Other credits, and the
+// retaliatory tax, come afterwards.
+//
+// Law: s. 624.509(4) to (7), Fla. Stat. (2026); Form DR-908, Schedules III and V
+func FloridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit int64) (int64, error) {
+	if premiumTax < 0 || premiumTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPremiumTaxAfterCredits", "premiumTax", premiumTax, 0, 1_000_000_000_000}
+	}
+	if compAssessments < 0 || compAssessments > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPremiumTaxAfterCredits", "compAssessments", compAssessments, 0, 1_000_000_000_000}
+	}
+	if cityTaxes < 0 || cityTaxes > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPremiumTaxAfterCredits", "cityTaxes", cityTaxes, 0, 1_000_000_000_000}
+	}
+	if incomeTax < 0 || incomeTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPremiumTaxAfterCredits", "incomeTax", incomeTax, 0, 1_000_000_000_000}
+	}
+	if salaryCredit < 0 || salaryCredit > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPremiumTaxAfterCredits", "salaryCredit", salaryCredit, 0, 1_000_000_000_000}
+	}
+	return floridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit), nil
+}
+
+func floridaPremiumTaxAfterCredits(premiumTax, compAssessments, cityTaxes, incomeTax, salaryCredit int64) int64 {
+	remaining := max(0, premiumTax-compAssessments-cityTaxes)
+	ceiling := halfUp(remaining*flPremiumTaxCreditCeiling, rateScale)
+	return remaining - min(ceiling, incomeTax+salaryCredit)
+}
+
+// FloridaFirePremiumPart computes the part of a premium that counts as fire insurance for the State
+// Fire Marshal assessment, by the percentages the Department of Revenue prints for each line of
+// business.
+//
+// Law: s. 624.515(1)(b), Fla. Stat. (2026); Form DR-908, Schedule X
+func FloridaFirePremiumPart(premiums, line int64) (int64, error) {
+	if premiums < 0 || premiums > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaFirePremiumPart", "premiums", premiums, 0, 1_000_000_000_000}
+	}
+	if line < 0 || line > 11 {
+		return 0, &RangeError{"FloridaFirePremiumPart", "line", line, 0, 11}
+	}
+	return floridaFirePremiumPart(premiums, line), nil
+}
+
+func floridaFirePremiumPart(premiums, line int64) int64 {
+	var unitRate int64
+	if line == 0 {
+		unitRate = flFireShareResidential
+	} else {
+		if line == 1 {
+			unitRate = flFireShareCommercial
+		} else {
+			if line == 2 {
+				unitRate = flFireShareCommercialPeril
+			} else {
+				if line == 3 {
+					unitRate = flFireShareRentalCondo
+				} else {
+					if line == 4 {
+						unitRate = flFireShareFarmowners
+					} else {
+						if line == 5 {
+							unitRate = flFireShareCrop
+						} else {
+							if line == 6 {
+								unitRate = flFireShareResidentialAllied
+							} else {
+								if line == 7 {
+									unitRate = flFireShareCommercialAllied
+								} else {
+									if line == 8 {
+										unitRate = flFireShareHomeowners
+									} else {
+										if line == 9 {
+											unitRate = flFireShareOceanMarine
+										} else {
+											if line == 10 {
+												unitRate = flFireShareInlandMarine
+											} else {
+												unitRate = flFireShareEarthquake
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return halfUp(premiums*unitRate, rateScale)
+}
+
+// FloridaFireMarshalAssessment computes the assessment an insurer pays on fire insurance of Florida
+// property, 1% of the fire part of its premiums.
+//
+// Law: s. 624.515(1), Fla. Stat. (2026)
+func FloridaFireMarshalAssessment(firePremiums int64) (int64, error) {
+	if firePremiums < 0 || firePremiums > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaFireMarshalAssessment", "firePremiums", firePremiums, 0, 1_000_000_000_000}
+	}
+	return floridaFireMarshalAssessment(firePremiums), nil
+}
+
+func floridaFireMarshalAssessment(firePremiums int64) int64 {
+	return halfUp(firePremiums*flFireMarshalRate, rateScale)
+}
+
+// FloridaCommercialFireSurcharge computes the surcharge an insurer collects from the holder of a fire,
+// allied lines or multiperil policy on commercial property, 0.1% of the whole premium.
+//
+// Law: s. 624.515(2), Fla. Stat. (2026)
+func FloridaCommercialFireSurcharge(premium int64) (int64, error) {
+	if premium < 0 || premium > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaCommercialFireSurcharge", "premium", premium, 0, 1_000_000_000_000}
+	}
+	return floridaCommercialFireSurcharge(premium), nil
+}
+
+func floridaCommercialFireSurcharge(premium int64) int64 {
+	return halfUp(premium*flFireSurchargeRate, rateScale)
+}
+
+// FloridaFirefighterPremiumTax computes the tax an insurer pays for the firefighters' pension fund of
+// a participating city or fire district: 1.85% of property insurance premiums and of 70% of combined
+// premiums. It is credited against the state premium tax.
+//
+// Law: s. 175.101, Fla. Stat. (2026)
+func FloridaFirefighterPremiumTax(property, multiPeril int64) (int64, error) {
+	if property < 0 || property > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaFirefighterPremiumTax", "property", property, 0, 1_000_000_000_000}
+	}
+	if multiPeril < 0 || multiPeril > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaFirefighterPremiumTax", "multiPeril", multiPeril, 0, 1_000_000_000_000}
+	}
+	return floridaFirefighterPremiumTax(property, multiPeril), nil
+}
+
+func floridaFirefighterPremiumTax(property, multiPeril int64) int64 {
+	return halfUp(property*flCityFirePremiumRate+multiPeril*(flCityFirePremiumRate*flCityFirePerilShare/rateScale), rateScale)
+}
+
+// FloridaPolicePremiumTax computes the tax an insurer pays for the police officers' pension fund of a
+// participating city: 0.85% of casualty insurance premiums and of 30% of combined premiums. It is
+// credited against the state premium tax.
+//
+// Law: s. 185.08, Fla. Stat. (2026)
+func FloridaPolicePremiumTax(casualty, multiPeril int64) (int64, error) {
+	if casualty < 0 || casualty > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPolicePremiumTax", "casualty", casualty, 0, 1_000_000_000_000}
+	}
+	if multiPeril < 0 || multiPeril > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaPolicePremiumTax", "multiPeril", multiPeril, 0, 1_000_000_000_000}
+	}
+	return floridaPolicePremiumTax(casualty, multiPeril), nil
+}
+
+func floridaPolicePremiumTax(casualty, multiPeril int64) int64 {
+	return halfUp(casualty*flCityPolicePremiumRate+multiPeril*(flCityPolicePremiumRate*flCityPolicePerilShare/rateScale), rateScale)
+}
+
+// FloridaCompAdministrationAssessment computes the quarterly assessment for the Workers' Compensation
+// Administration Trust Fund, paid by insurers and self-insured employers. Premiums count before
+// deductible discounts are taken off.
+//
+// Law: s. 440.51, Fla. Stat. (2026); orders DWC-02-2025 and DWC-02-2026
+func FloridaCompAdministrationAssessment(premiums, year int64) (int64, error) {
+	if premiums < 0 || premiums > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaCompAdministrationAssessment", "premiums", premiums, 0, 1_000_000_000_000}
+	}
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"FloridaCompAdministrationAssessment", "year", year, 0, 1}
+	}
+	return floridaCompAdministrationAssessment(premiums, year), nil
+}
+
+func floridaCompAdministrationAssessment(premiums, year int64) int64 {
+	var unitRate int64
+	if year == 0 {
+		unitRate = flCompAdministration2026
+	} else {
+		unitRate = flCompAdministration2027
+	}
+	return halfUp(premiums*unitRate, rateScale)
+}
+
+// FloridaSpecialDisabilityAssessment computes the quarterly assessment for the Special Disability
+// Trust Fund, paid by workers' compensation insurers and self-insured employers.
+//
+// Law: s. 440.49(9), Fla. Stat. (2026); orders DWC-01-2025 and DWC-01-2026
+func FloridaSpecialDisabilityAssessment(premiums, year int64) (int64, error) {
+	if premiums < 0 || premiums > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaSpecialDisabilityAssessment", "premiums", premiums, 0, 1_000_000_000_000}
+	}
+	if year < 0 || year > 1 {
+		return 0, &RangeError{"FloridaSpecialDisabilityAssessment", "year", year, 0, 1}
+	}
+	return floridaSpecialDisabilityAssessment(premiums, year), nil
+}
+
+func floridaSpecialDisabilityAssessment(premiums, year int64) int64 {
+	var unitRate int64
+	if year == 0 {
+		unitRate = flCompSpecialDisability2026
+	} else {
+		unitRate = flCompSpecialDisability2027
+	}
+	return halfUp(premiums*unitRate, rateScale)
+}
+
+// FloridaCigaretteTax computes the Florida tax and surcharge on cigarettes, paid with stamps. For an
+// ordinary pack of 20 it is 33.9 cents plus $1. A pack of 11 to 19 is taxed as 20, a smaller one as
+// 10. The federal tax is separate.
+//
+// Law: ss. 210.011 and 210.02, Fla. Stat. (2026)
+func FloridaCigaretteTax(packs, perPack, kind int64) (int64, error) {
+	if packs < 0 || packs > 1_000_000_000 {
+		return 0, &RangeError{"FloridaCigaretteTax", "packs", packs, 0, 1_000_000_000}
+	}
+	if perPack < 1 || perPack > 1_000 {
+		return 0, &RangeError{"FloridaCigaretteTax", "perPack", perPack, 1, 1_000}
+	}
+	if kind < 0 || kind > 3 {
+		return 0, &RangeError{"FloridaCigaretteTax", "kind", kind, 0, 3}
+	}
+	return floridaCigaretteTax(packs, perPack, kind), nil
+}
+
+func floridaCigaretteTax(packs, perPack, kind int64) int64 {
+	var counted int64
+	if kind == 3 {
+		counted = perPack
+	} else {
+		if perPack <= flCigarettePackSmall {
+			counted = flCigarettePackSmall
+		} else {
+			if perPack <= flCigarettePackFull {
+				counted = flCigarettePackFull
+			} else {
+				counted = perPack
+			}
+		}
+	}
+	var tax int64
+	if kind == 0 {
+		tax = flCigaretteTaxSmall
+	} else {
+		if kind == 1 {
+			tax = flCigaretteTaxLarge
+		} else {
+			if kind == 2 {
+				tax = flCigaretteTaxLong
+			} else {
+				tax = flCigaretteTaxOther * 10
+			}
+		}
+	}
+	var surcharge int64
+	if kind == 0 {
+		surcharge = flCigaretteSurchargeSmall
+	} else {
+		if kind == 1 {
+			surcharge = flCigaretteSurchargeLarge
+		} else {
+			if kind == 2 {
+				surcharge = flCigaretteSurchargeLong
+			} else {
+				surcharge = flCigaretteSurchargeOther
+			}
+		}
+	}
+	return halfUp(packs*counted*(tax+surcharge*10), rateScale)
+}
+
+// FloridaCigaretteStampDiscount computes what an agent or wholesaler keeps for affixing Florida
+// cigarette stamps: 2% of 24 cents for each pack, whatever the stamp costs.
+//
+// Law: s. 210.05(3)(a), Fla. Stat. (2026)
+func FloridaCigaretteStampDiscount(packs int64) (int64, error) {
+	if packs < 0 || packs > 1_000_000_000 {
+		return 0, &RangeError{"FloridaCigaretteStampDiscount", "packs", packs, 0, 1_000_000_000}
+	}
+	return floridaCigaretteStampDiscount(packs), nil
+}
+
+func floridaCigaretteStampDiscount(packs int64) int64 {
+	return halfUp(packs*flCigaretteStampDiscountBasis*flCigaretteStampDiscountRate, rateScale)
+}
+
+// FloridaTobaccoProductsTax computes the Florida tax (25%) and surcharge (60%) a distributor pays on
+// snuff, chewing, pipe and loose tobacco. Cigarettes and cigars are not included. The wholesale price
+// contains the federal tax.
+//
+// Law: ss. 210.276 and 210.30, Fla. Stat. (2026)
+func FloridaTobaccoProductsTax(wholesalePrice int64) (int64, error) {
+	if wholesalePrice < 0 || wholesalePrice > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaTobaccoProductsTax", "wholesalePrice", wholesalePrice, 0, 1_000_000_000_000}
+	}
+	return floridaTobaccoProductsTax(wholesalePrice), nil
+}
+
+func floridaTobaccoProductsTax(wholesalePrice int64) int64 {
+	return halfUp(wholesalePrice*(flTobaccoProductsRate+flTobaccoProductsSurcharge), rateScale)
+}
+
+// FloridaBeverageTax computes the Florida tax a distributor pays per gallon on wine, cider, liquor and
+// beer in kegs. Litres are turned into gallons with the factor the statute fixes. The federal tax is
+// separate.
+//
+// Law: ss. 561.50(2), 563.05, 564.06 and 565.12, Fla. Stat. (2026)
+func FloridaBeverageTax(quantity, measure, kind, strength int64) (int64, error) {
+	if quantity < 0 || quantity > 10_000_000_000 {
+		return 0, &RangeError{"FloridaBeverageTax", "quantity", quantity, 0, 10_000_000_000}
+	}
+	if measure < 0 || measure > 1 {
+		return 0, &RangeError{"FloridaBeverageTax", "measure", measure, 0, 1}
+	}
+	if kind < 0 || kind > 4 {
+		return 0, &RangeError{"FloridaBeverageTax", "kind", kind, 0, 4}
+	}
+	if strength < 500 || strength > 100_000 {
+		return 0, &RangeError{"FloridaBeverageTax", "strength", strength, 500, 100_000}
+	}
+	return floridaBeverageTax(quantity, measure, kind, strength), nil
+}
+
+func floridaBeverageTax(quantity, measure, kind, strength int64) int64 {
+	var wine int64
+	if flStrengthFortified <= strength {
+		wine = flWineStrongRate
+	} else {
+		wine = flWineRate
+	}
+	var cider int64
+	if strength <= flStrengthCider {
+		cider = flCiderRate
+	} else {
+		cider = wine
+	}
+	var liquor int64
+	if flStrengthFortified <= strength {
+		if strength <= flStrengthHighProof {
+			liquor = flLiquorRate
+		} else {
+			liquor = flLiquorStrongRate
+		}
+	} else {
+		liquor = flWineRate
+	}
+	var perGallon int64
+	if kind == 0 {
+		perGallon = wine
+	} else {
+		if kind == 1 {
+			perGallon = flWineSparklingRate
+		} else {
+			if kind == 2 {
+				perGallon = cider
+			} else {
+				if kind == 3 {
+					perGallon = liquor
+				} else {
+					perGallon = flBeerBulkRate
+				}
+			}
+		}
+	}
+	var gallonFactor int64
+	if measure == 1 {
+		gallonFactor = flGallonsPerLitre
+	} else {
+		gallonFactor = rateScale
+	}
+	return halfUp(quantity*perGallon*gallonFactor, 100*rateScale)
+}
+
+// FloridaBeerContainerTax computes the Florida tax on beer in containers of less than one gallon: 6
+// cents for each pint or part of a pint in each container.
+//
+// Law: s. 563.05, Fla. Stat. (2026)
+func FloridaBeerContainerTax(containers, ounces int64) (int64, error) {
+	if containers < 0 || containers > 1_000_000_000 {
+		return 0, &RangeError{"FloridaBeerContainerTax", "containers", containers, 0, 1_000_000_000}
+	}
+	if ounces < 0 || ounces > 12_799 {
+		return 0, &RangeError{"FloridaBeerContainerTax", "ounces", ounces, 0, 12_799}
+	}
+	return floridaBeerContainerTax(containers, ounces), nil
+}
+
+func floridaBeerContainerTax(containers, ounces int64) int64 {
+	return containers * ceilDiv(ounces, 1_600) * flBeerPintRate
+}
+
+// FloridaBeerMetricContainerTax computes the Florida tax on beer in metric containers of less than one
+// gallon: 6 cents for each pint or part of a pint, with a litre counted as 0.26417 gallons.
+//
+// Law: ss. 561.50(2) and 563.05, Fla. Stat. (2026)
+func FloridaBeerMetricContainerTax(containers, millilitres int64) (int64, error) {
+	if containers < 0 || containers > 1_000_000_000 {
+		return 0, &RangeError{"FloridaBeerMetricContainerTax", "containers", containers, 0, 1_000_000_000}
+	}
+	if millilitres < 0 || millilitres > 3_785 {
+		return 0, &RangeError{"FloridaBeerMetricContainerTax", "millilitres", millilitres, 0, 3_785}
+	}
+	return floridaBeerMetricContainerTax(containers, millilitres), nil
+}
+
+func floridaBeerMetricContainerTax(containers, millilitres int64) int64 {
+	return containers * ceilDiv(millilitres*8*flGallonsPerLitre, 1_000*rateScale) * flBeerPintRate
+}
+
+// FloridaDistributorAllowance computes the part of the tax a distributor keeps for keeping records and
+// paying on time. A late payment loses it.
+//
+// Law: ss. 210.55(7), 563.07, 564.06(7) and 565.13, Fla. Stat. (2026)
+func FloridaDistributorAllowance(taxDue, product int64) (int64, error) {
+	if taxDue < 0 || taxDue > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaDistributorAllowance", "taxDue", taxDue, 0, 1_000_000_000_000}
+	}
+	if product < 0 || product > 3 {
+		return 0, &RangeError{"FloridaDistributorAllowance", "product", product, 0, 3}
+	}
+	return floridaDistributorAllowance(taxDue, product), nil
+}
+
+func floridaDistributorAllowance(taxDue, product int64) int64 {
+	var unitRate int64
+	if product == 0 {
+		unitRate = flBeerAllowanceRate
+	} else {
+		if product == 1 {
+			unitRate = flWineAllowanceRate
+		} else {
+			if product == 2 {
+				unitRate = flLiquorAllowanceRate
+			} else {
+				unitRate = flTobaccoAllowanceRate
+			}
+		}
+	}
+	return halfUp(taxDue*unitRate, rateScale)
+}
+
+// FloridaBreakageDeduction computes the flat deduction from a distributor's monthly drinks tax for
+// breakage, spoilage, evaporation and expiry. A beer distributor may choose the actual loss instead,
+// for a calendar year at a time.
+//
+// Law: s. 561.1215, Fla. Stat. (2026)
+func FloridaBreakageDeduction(grossTax, product int64) (int64, error) {
+	if grossTax < 0 || grossTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaBreakageDeduction", "grossTax", grossTax, 0, 1_000_000_000_000}
+	}
+	if product < 0 || product > 2 {
+		return 0, &RangeError{"FloridaBreakageDeduction", "product", product, 0, 2}
+	}
+	return floridaBreakageDeduction(grossTax, product), nil
+}
+
+func floridaBreakageDeduction(grossTax, product int64) int64 {
+	var unitRate int64
+	if product == 0 {
+		unitRate = flWineBreakageRate
+	} else {
+		if product == 1 {
+			unitRate = flLiquorBreakageRate
+		} else {
+			unitRate = flBeerBreakageRate
+		}
+	}
+	return halfUp(grossTax*unitRate, rateScale)
+}
+
+// FloridaSlotMachineTax computes the monthly tax a licensed pari-mutuel facility in Miami-Dade or
+// Broward pays on slot machine revenue: 34% from July 1, 2026 and 35% before.
+//
+// Law: s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws of Fla.
+func FloridaSlotMachineTax(revenue, period int64) (int64, error) {
+	if revenue < 0 || revenue > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaSlotMachineTax", "revenue", revenue, 0, 1_000_000_000_000}
+	}
+	if period < 0 || period > 1 {
+		return 0, &RangeError{"FloridaSlotMachineTax", "period", period, 0, 1}
+	}
+	return floridaSlotMachineTax(revenue, period), nil
+}
+
+func floridaSlotMachineTax(revenue, period int64) int64 {
+	var unitRate int64
+	if period == 0 {
+		unitRate = flSlotRate
+	} else {
+		unitRate = flSlotRateBeforeJuly2026
+	}
+	return halfUp(revenue*unitRate, rateScale)
+}
+
+// FloridaSlotMachineYearlyFees computes the $2 million yearly licence fee of a slot machine facility
+// and the $250,000 fee for the compulsive gambling programme. Thoroughbred permitholders in
+// compliance, and some others from July 2026, are free of the licence fee.
+//
+// Law: ss. 551.106(1)(a) and 551.118(3), Fla. Stat. (2026)
+func FloridaSlotMachineYearlyFees(exempt int64) (int64, error) {
+	if exempt < 0 || exempt > 1 {
+		return 0, &RangeError{"FloridaSlotMachineYearlyFees", "exempt", exempt, 0, 1}
+	}
+	return floridaSlotMachineYearlyFees(exempt), nil
+}
+
+func floridaSlotMachineYearlyFees(exempt int64) int64 {
+	var licence int64
+	if exempt == 1 {
+		licence = 0
+	} else {
+		licence = flSlotLicenceFee
+	}
+	return licence + flSlotGamblingProgrammeFee
+}
+
+// FloridaSlotShortfallShare computes the surcharge each slot machine licensee owes when all licensees
+// together paid less tax in a state fiscal year than in 2008-2009: the shortfall divided by the number
+// of licensed facilities.
+//
+// Law: s. 551.106(2)(a), Fla. Stat. (2026)
+func FloridaSlotShortfallShare(baseTax, yearTax, facilities int64) (int64, error) {
+	if baseTax < 0 || baseTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaSlotShortfallShare", "baseTax", baseTax, 0, 1_000_000_000_000}
+	}
+	if yearTax < 0 || yearTax > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaSlotShortfallShare", "yearTax", yearTax, 0, 1_000_000_000_000}
+	}
+	if facilities < 1 || facilities > 100 {
+		return 0, &RangeError{"FloridaSlotShortfallShare", "facilities", facilities, 1, 100}
+	}
+	return floridaSlotShortfallShare(baseTax, yearTax, facilities), nil
+}
+
+func floridaSlotShortfallShare(baseTax, yearTax, facilities int64) int64 {
+	return halfUp(max(0, baseTax-yearTax), facilities)
+}
+
+// FloridaCardroomTax computes the monthly tax a cardroom operator pays on gross receipts: 5% from July
+// 1, 2026 and 8% before.
+//
+// Law: s. 849.086(13)(a), Fla. Stat. (2026); ch. 2026-239, s. 40, Laws of Fla.
+func FloridaCardroomTax(receipts, period int64) (int64, error) {
+	if receipts < 0 || receipts > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaCardroomTax", "receipts", receipts, 0, 1_000_000_000_000}
+	}
+	if period < 0 || period > 1 {
+		return 0, &RangeError{"FloridaCardroomTax", "period", period, 0, 1}
+	}
+	return floridaCardroomTax(receipts, period), nil
+}
+
+func floridaCardroomTax(receipts, period int64) int64 {
+	var unitRate int64
+	if period == 0 {
+		unitRate = flCardroomRate
+	} else {
+		unitRate = flCardroomRateBeforeJuly2026
+	}
+	return halfUp(receipts*unitRate, rateScale)
+}
+
+// FloridaCardroomAdmissionTax computes the tax on each person who enters a cardroom that charges a
+// separate admission: 15% of the charge, at least 10 cents. Guests with free passes count at the
+// regular charge; without a separate charge there is no tax.
+//
+// Law: s. 849.086(13)(b), Fla. Stat. (2026)
+func FloridaCardroomAdmissionTax(people, charge int64) (int64, error) {
+	if people < 0 || people > 100_000_000 {
+		return 0, &RangeError{"FloridaCardroomAdmissionTax", "people", people, 0, 100_000_000}
+	}
+	if charge < 0 || charge > 10_000_000 {
+		return 0, &RangeError{"FloridaCardroomAdmissionTax", "charge", charge, 0, 10_000_000}
+	}
+	return floridaCardroomAdmissionTax(people, charge), nil
+}
+
+func floridaCardroomAdmissionTax(people, charge int64) int64 {
+	var perPerson int64
+	if charge == 0 {
+		perPerson = 0
+	} else {
+		perPerson = max(halfUp(charge*flCardroomAdmissionRate, rateScale), flCardroomAdmissionLeast)
+	}
+	return people * perPerson
+}
+
+// FloridaCardroomTableFee computes the yearly licence fee of a cardroom, $1,000 for each table.
+//
+// Law: s. 849.086(5)(e), Fla. Stat. (2026)
+func FloridaCardroomTableFee(tables int64) (int64, error) {
+	if tables < 0 || tables > 10_000 {
+		return 0, &RangeError{"FloridaCardroomTableFee", "tables", tables, 0, 10_000}
+	}
+	return floridaCardroomTableFee(tables), nil
+}
+
+func floridaCardroomTableFee(tables int64) int64 {
+	return tables * flCardroomTableFee
+}
+
+// FloridaVehicleWarrantyFee computes the $2 fee a dealer or leasing company collects from the consumer
+// on each motor vehicle sold or leased.
+//
+// Law: s. 681.117(1), Fla. Stat. (2026)
+func FloridaVehicleWarrantyFee(vehicles int64) (int64, error) {
+	if vehicles < 0 || vehicles > 1_000_000_000 {
+		return 0, &RangeError{"FloridaVehicleWarrantyFee", "vehicles", vehicles, 0, 1_000_000_000}
+	}
+	return floridaVehicleWarrantyFee(vehicles), nil
+}
+
+func floridaVehicleWarrantyFee(vehicles int64) int64 {
+	return vehicles * flVehicleWarrantyFee
+}
+
+// FloridaDealerPlateTax computes the yearly $27 use tax a motor vehicle dealer pays for each dealer
+// licence plate, on top of the licence tax.
+//
+// Law: s. 212.0601(1), Fla. Stat. (2026)
+func FloridaDealerPlateTax(plates int64) (int64, error) {
+	if plates < 0 || plates > 1_000_000_000 {
+		return 0, &RangeError{"FloridaDealerPlateTax", "plates", plates, 0, 1_000_000_000}
+	}
+	return floridaDealerPlateTax(plates), nil
+}
+
+func floridaDealerPlateTax(plates int64) int64 {
+	return plates * flDealerPlateTax
+}
+
+// FloridaFractionalAircraftTax computes sales or use tax, with county surtax, on a share in an
+// aircraft under a fractional ownership programme. It is never more than $300.
+//
+// Law: s. 212.0597, Fla. Stat. (2026)
+func FloridaFractionalAircraftTax(price, surtaxRate int64) (int64, error) {
+	if price < 0 || price > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaFractionalAircraftTax", "price", price, 0, 1_000_000_000_000}
+	}
+	if surtaxRate < 0 || surtaxRate > 2_500 {
+		return 0, &RangeError{"FloridaFractionalAircraftTax", "surtaxRate", surtaxRate, 0, 2_500}
+	}
+	return floridaFractionalAircraftTax(price, surtaxRate), nil
+}
+
+func floridaFractionalAircraftTax(price, surtaxRate int64) int64 {
+	return min(floridaSalesTax(price, surtaxRate, 0), flFractionalAircraftCap)
+}
+
+// FloridaAsphaltTax computes use tax on asphalt a contractor makes for its own jobs: 6% and the county
+// surtax on ingredients and their transport to the plant, plus an indexed amount per ton. Public works
+// for a government do not bear the indexed amount.
+//
+// Law: s. 212.06(1)(c), Fla. Stat. (2026); TIP 26A01-02
+func FloridaAsphaltTax(ingredients, transport, surtaxRate, tons, period, publicWorks int64) (int64, error) {
+	if ingredients < 0 || ingredients > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaAsphaltTax", "ingredients", ingredients, 0, 1_000_000_000_000}
+	}
+	if transport < 0 || transport > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaAsphaltTax", "transport", transport, 0, 1_000_000_000_000}
+	}
+	if surtaxRate < 0 || surtaxRate > 2_500 {
+		return 0, &RangeError{"FloridaAsphaltTax", "surtaxRate", surtaxRate, 0, 2_500}
+	}
+	if tons < 0 || tons > 1_000_000_000 {
+		return 0, &RangeError{"FloridaAsphaltTax", "tons", tons, 0, 1_000_000_000}
+	}
+	if period < 0 || period > 1 {
+		return 0, &RangeError{"FloridaAsphaltTax", "period", period, 0, 1}
+	}
+	if publicWorks < 0 || publicWorks > 1 {
+		return 0, &RangeError{"FloridaAsphaltTax", "publicWorks", publicWorks, 0, 1}
+	}
+	return floridaAsphaltTax(ingredients, transport, surtaxRate, tons, period, publicWorks), nil
+}
+
+func floridaAsphaltTax(ingredients, transport, surtaxRate, tons, period, publicWorks int64) int64 {
+	var index int64
+	if period == 0 {
+		index = flAsphaltIndex2026
+	} else {
+		index = flAsphaltIndex2025
+	}
+	var perTon int64
+	if publicWorks == 1 {
+		perTon = 0
+	} else {
+		perTon = index
+	}
+	return halfUp((ingredients+transport)*(flSalesTaxRate+surtaxRate)+tons*perTon*1_000, rateScale)
+}
+
+// FloridaCommunicationsAllowance computes the part of the communications services tax a dealer keeps
+// when it files and pays on time. The full allowance needs one of the address databases the statute
+// approves.
+//
+// Law: ss. 202.22(6)(b) and 202.28(1), Fla. Stat. (2026)
+func FloridaCommunicationsAllowance(taxDue, method int64) (int64, error) {
+	if taxDue < 0 || taxDue > 1_000_000_000_000 {
+		return 0, &RangeError{"FloridaCommunicationsAllowance", "taxDue", taxDue, 0, 1_000_000_000_000}
+	}
+	if method < 0 || method > 1 {
+		return 0, &RangeError{"FloridaCommunicationsAllowance", "method", method, 0, 1}
+	}
+	return floridaCommunicationsAllowance(taxDue, method), nil
+}
+
+func floridaCommunicationsAllowance(taxDue, method int64) int64 {
+	var unitRate int64
+	if method == 0 {
+		unitRate = flCommunicationsAllowance
+	} else {
+		unitRate = flCommunicationsAllowanceReduced
+	}
+	return halfUp(taxDue*unitRate, rateScale)
+}
+
+// FloridaStorageTankFee computes state registration fees for petroleum and chemical storage tanks.
+// Tanks of 110 gallons or less away from homes and farm tanks of 550 gallons or less owe no renewal
+// fee. Bulk product facilities have their own fee and are not covered.
+//
+// Law: s. 376.303(1)(b)2., Fla. Stat. (2026)
+func FloridaStorageTankFee(newTanks, replacedTanks, renewedTanks, lateTanks int64) (int64, error) {
+	if newTanks < 0 || newTanks > 1_000_000 {
+		return 0, &RangeError{"FloridaStorageTankFee", "newTanks", newTanks, 0, 1_000_000}
+	}
+	if replacedTanks < 0 || replacedTanks > 1_000_000 {
+		return 0, &RangeError{"FloridaStorageTankFee", "replacedTanks", replacedTanks, 0, 1_000_000}
+	}
+	if renewedTanks < 0 || renewedTanks > 1_000_000 {
+		return 0, &RangeError{"FloridaStorageTankFee", "renewedTanks", renewedTanks, 0, 1_000_000}
+	}
+	if lateTanks < 0 || lateTanks > 1_000_000 {
+		return 0, &RangeError{"FloridaStorageTankFee", "lateTanks", lateTanks, 0, 1_000_000}
+	}
+	return floridaStorageTankFee(newTanks, replacedTanks, renewedTanks, lateTanks), nil
+}
+
+func floridaStorageTankFee(newTanks, replacedTanks, renewedTanks, lateTanks int64) int64 {
+	return newTanks*flTankRegistrationFee + replacedTanks*flTankReplacementFee + renewedTanks*flTankRenewalFee + lateTanks*flTankLateFee
+}

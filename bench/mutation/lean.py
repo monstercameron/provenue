@@ -172,6 +172,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("-j", type=int, default=10)
     ap.add_argument("-only")
+    ap.add_argument("-op", help="only this kind of fault, for example 'wrong constant'")
     ap.add_argument("-resume", action="store_true", help="keep the files already in the result")
     ap.add_argument("-points", type=int, default=600)
     ap.add_argument("-max", type=int, default=0, help="at most this many mutants per file (0: all)")
@@ -189,6 +190,7 @@ def main():
             continue
         t0 = time.time()
         src, decls, muts = mutants(path)
+        muts = [m for m in muts if args.op in (None, m["op"])]
         if args.max and len(muts) > args.max:
             muts = sorted(random.Random(1).sample(muts, args.max), key=lambda x: x["a"])
         rules = rule_list(src)
