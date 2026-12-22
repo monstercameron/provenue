@@ -37,20 +37,23 @@ def employerTaxes : Rule :=
       ⟨"futaCreditReduction", "rate", 0, 5400, "FUTA credit reduction per 100,000; zero for Florida in 2026"⟩, ⟨"reemploymentRate", "rate", 100, 6400, "Florida reemployment tax rate per 100,000: 2700 for a new employer"⟩]
     body := ssEmployer.app [v 0, v 1] + medicareEmployer.app [v 0] + futa.app [v 0, v 1, v 2] + Florida.reemployment.app [v 0, v 1, v 3] }
 
+/-- Florida's tax for a full year with the whole exemption and without nonbusiness income. -/
+def floridaYear : Expr := Florida.corporateTax.app [v 0, v 1, 0, 0, 0]
+
 /-- Florida first, then federal: Florida's tax is deductible for the federal tax and added back for its own. -/
 def corporateFederal : Rule :=
   { fn := "FederalCorporateTaxAfterFlorida", title := "Federal corporate tax after deducting Florida tax", jur := "combined", cat := "income"
     records := ["fed-corporate-income-tax", "fl-corporate-income-tax"], cite := "IRC 11(b), 164(a)(3); s. 220.13(1)(a)1., Fla. Stat. (2026)"
-    doc := "the 21% federal corporate income tax on income left after deducting the Florida corporate income tax."
-    inputs := Florida.corporateTax.inputs
-    body := corporate.app [v 0 - Florida.corporateTax.app [v 0, v 1]] }
+    doc := "the 21% federal corporate income tax on income left after deducting the Florida corporate income tax, for a full year with the whole $50,000 Florida exemption and no nonbusiness income."
+    inputs := Florida.corporateTax.inputs.take 2
+    body := corporate.app [v 0 - floridaYear] }
 
 def corporateBoth : Rule :=
   { fn := "CorporateIncomeTaxesCombined", title := "Federal and Florida corporate income taxes together", jur := "combined", cat := "income"
     records := corporateFederal.records, cite := corporateFederal.cite
     doc := "Florida corporate income tax plus the federal tax on what remains after it."
-    inputs := Florida.corporateTax.inputs
-    body := Florida.corporateTax.app [v 0, v 1] + corporateFederal.app [v 0, v 1] }
+    inputs := corporateFederal.inputs
+    body := floridaYear + corporateFederal.app [v 0, v 1] }
 
 /-- Computed on the exact net earnings and rounded once. The profit limit of $100 million keeps the exact product inside 64 bits. -/
 def seTax : Rule :=
@@ -149,9 +152,9 @@ the District of Columbia or any state of the United States which is deductible f
 Says: federal tax is the nearest cent to 21% of (income - Florida tax), where Florida tax depends only on income and the apportionment fraction. There is no circular computation.
 Why: the two bases refer to each other, and spreadsheets often solve this by iteration or ignore the deduction. The add-back removes the circle. -/
 theorem corporate_order (i a : Int) :
-    Nearest (corporateFederal.run [i, a]) (max 0 (i - Florida.corporateTax.run [i, a]) * 21000) 100000 ∧
-    corporateBoth.run [i, a] = Florida.corporateTax.run [i, a] + corporateFederal.run [i, a] :=
-  ⟨(corporate_correct (i - Florida.corporateTax.run [i, a])).1, rfl⟩
+    Nearest (corporateFederal.run [i, a]) (max 0 (i - Florida.corporateTax.run [i, a, 0, 0, 0]) * 21000) 100000 ∧
+    corporateBoth.run [i, a] = Florida.corporateTax.run [i, a, 0, 0, 0] + corporateFederal.run [i, a] :=
+  ⟨(corporate_correct (i - Florida.corporateTax.run [i, a, 0, 0, 0])).1, rfl⟩
 
 /-- **For a Florida-only corporation, earning more always leaves at least as much after tax.**
 Law: IRC 11(b); ss. 220.11, 220.14.
@@ -160,8 +163,8 @@ Why: rules out a cliff, including at the $50,000 exemption, and gives the true c
 theorem corporate_no_cliff (x y : Int) (hx : 0 ≤ x) (h : x ≤ y) :
     x - corporateBoth.run [x, 1000000] ≤ y - corporateBoth.run [y, 1000000] ∧
     100000 * corporateBoth.run [x, 1000000] ≤ 25345 * x + 100000 := by
-  have e : ∀ z, corporateBoth.run [z, 1000000] = Florida.corporateTax.run [z, 1000000] +
-      (max 0 (z - Florida.corporateTax.run [z, 1000000]) * 21000 + 100000 / 2) / 100000 := fun _ => rfl
+  have e : ∀ z, corporateBoth.run [z, 1000000] = Florida.corporateTax.run [z, 1000000, 0, 0, 0] +
+      (max 0 (z - Florida.corporateTax.run [z, 1000000, 0, 0, 0]) * 21000 + 100000 / 2) / 100000 := fun _ => rfl
   rw [e, e, Florida.corporateTax_eval, Florida.corporateTax_eval]; omega
 
 theorem seTax_eval (p w : Int) : seTax.run [p, w] = if 40000 * 200000 ≤ p * 184700 then

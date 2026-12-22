@@ -150,8 +150,8 @@ def closingPlan : Plan := B.plan "Closing" "the taxes when real property in Miam
   let onDeed := fun id label gov form t args conds => line id label gov .business form recorded .document t args conds
   step_ (onDeed "deedTax" "State stamp tax on the deed" .florida "Form DR-219" tDeedState [price] [])
   step_ (onDeed "deedSurtax" "County surtax on the deed" .miamiDade "Form DR-219" tDeedSurtax [price] [is home 0])
-  step_ (onDeed "mortgageTax" "Stamp tax on the mortgage" .florida clerk tMortgage [debt] [isNot debt 0])
-  step_ (onDeed "intangibleTax" "Intangible tax on the mortgage" .florida clerk tIntangible [debt] [isNot debt 0])
+  step_ (onDeed "mortgageTax" "Stamp tax on the mortgage" .florida clerk tMortgage [debt, 0] [isNot debt 0])
+  step_ (onDeed "intangibleTax" "Intangible tax on the mortgage" .florida clerk tIntangible [debt, 0, debt, 0] [isNot debt 0])
   step_ (line "sellerTax" "Withheld from the foreign seller" .federal .seller "Forms 8288 and 8288-A" "The 20th day after the transfer" .document tFirpta [price, livesThere] [is foreign_ 1]
     "The buyer keeps this part of the price and pays it to the IRS. It is an advance on the seller's own tax.")
   step_ (result "total" "Total" .document (← linesSoFar (byPayer .business)))
@@ -247,8 +247,8 @@ def payrollPlan : Plan := B.plan "PayrollYear" "the payroll taxes of one year fo
 def signedYear : Option Ival := some ⟨-maxAmt, maxAmt⟩
 
 def corporationSteps (profit : Expr) (factors : List Expr) (multi : Expr) (corp : Cond) : B Unit := do
-  let fraction ← step (hidden "fraction" .year (.tax tFraction factors) [corp])
-  let state ← step (line "floridaCorporate" "Florida corporate income tax" .florida .business "Form F-1120" "May 1, 2027" .year tFloridaCorporate [profit, fraction] [corp]
+  let fraction ← step (hidden "fraction" .year (.tax tFraction (factors ++ [0, 0, 0])) [corp])
+  let state ← step (line "floridaCorporate" "Florida corporate income tax" .florida .business "Form F-1120" "May 1, 2027" .year tFloridaCorporate [profit, fraction, 0, 0, 0] [corp]
     "Computed first, because the federal tax allows a deduction for it.")
   step_ (income "lessFlorida" "Florida corporate income tax" (0 - state) [corp] "Deductible for the federal tax, but not for Florida's own.")
   step_ { income "federalTaxable" "Federal taxable income" (profit - state) [corp] with shown := .result }
@@ -319,7 +319,7 @@ def yearPlan : Plan := B.plan "BusinessYear" "the taxes of a business in Miami-D
   let ownerWages ← input (amt "ownerWages" "The part of it that is wages")
   let service ← input (yesNo "serviceBusiness" "Is it a specified service business (health, law, accounting, consulting, finance and similar)?")
   let multi ← input (yesNo "multiState" "Is the corporation also taxable in another state?")
-  let factors ← Florida.apportionment.inputs.mapM input
+  let factors ← (Florida.apportionment.inputs.take 6).mapM input
   let t ← staff
   -- Payroll
   payrollSteps t rate

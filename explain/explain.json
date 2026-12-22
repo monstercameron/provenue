@@ -4765,8 +4765,16 @@
    {
     "name": "apportionment_correct",
     "title": "The apportionment fraction uses the statutory weights, including the special cases",
-    "says": "for all eight combinations of missing factors, the rule gives the sum of the weighted factors, each rounded half up.",
-    "why": "the reweighting cases are rarely tested in practice because few taxpayers hit them; a proof covers them at no extra cost. The one-third weights are used exactly, not as 0.33.",
+    "says": "for all eight combinations of missing factors, the rule gives the sum of the weighted factors, each rounded half up. A factor that the Department has set aside is treated like one that does not exist, whatever its amounts.",
+    "why": "the reweighting cases are rarely tested in practice because few taxpayers hit them; a proof covers them at no extra cost. The one-third weights are used exactly, not as 0.33. An earlier version knew only denominators of zero and was false about the law: with $1 of property that the Department ignores it gave 0.500000 instead of 0.666667.",
+    "limits": "with no factor left the rule answers 100%. The law says so only for a business that is not taxed outside Florida; for another one it is silent.",
+    "file": "proofs/TaxKernel/Florida/Corporate.lean"
+   },
+   {
+    "name": "apportionment_set_aside",
+    "title": "A property factor that the Department ignores leaves two thirds for sales",
+    "says": "with $1 million of sales, all in Florida, and $1 of property and $100,000 of payroll, all elsewhere, the fraction is 0.666667 if the Department has found the property insignificant, and 0.500000 if it has not.",
+    "why": "a worked case from the standing check of theorems against the law. It was wrong in the earlier version.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Corporate.lean"
    },
@@ -4815,16 +4823,24 @@
   "theorems": [
    {
     "name": "corporateTax_correct",
-    "title": "Florida corporate tax: 5.5% of apportioned income above $50,000, rounded once",
-    "says": "the tax is the nearest cent to 5.5% of (income x fraction - $50,000), computed on exact fractions of a cent; zero when that is negative.",
-    "why": "the order matters. The exemption comes off after apportionment, so a multistate taxpayer keeps the full $50,000. An earlier version rounded the apportioned income first; comparison with the control group showed one-cent differences in about 1 of 700 random cases, so the rule now follows the round-once policy.",
-    "limits": "a full taxable year. The exemption is prorated for a short year, and losses carried forward, credits and nonbusiness income are not covered.",
+    "title": "Florida corporate tax: 5.5% of Florida income above the exemption this corporation may use",
+    "says": "if other members of a controlled group have the part o of the $50,000 exemption, there is one allowed exemption E, the nearest cent to ($50,000 - o) x days / 365 (a full year counts as 365 days), and the tax is the nearest cent to 5.5% of (income x fraction + nonbusiness income - E), computed on exact fractions of a cent; zero when that is negative. A loss on either side reduces the other.",
+    "why": "the order matters. The exemption comes off after apportionment, so a multistate taxpayer keeps the full $50,000. An earlier version rounded the apportioned income first; comparison with the control group showed one-cent differences in about 1 of 700 random cases, so the rule now follows the round-once policy. An earlier version always took off $50,000 and was false about the law for a group and for a short year.",
+    "limits": "the law does not say how to round a short year's exemption; the rule rounds it to the cent. Losses carried forward and credits are not covered.",
+    "file": "proofs/TaxKernel/Florida/Corporate.lean"
+   },
+   {
+    "name": "corporateTax_cases",
+    "title": "A group shares one exemption, a short year has part of it, and nonbusiness income is added",
+    "says": "two members of a controlled group with $50,000 of income each and half of the exemption owe $1,375.00 each, not zero. A tax year of 73 days has an exemption of $10,000, so $50,000 of income owes $2,200.00. A loss of $100,000 of which half belongs to Florida, with $120,000 of nonbusiness income allocated to Florida, leaves $20,000 after the exemption and owes $1,100.00.",
+    "why": "one worked case for each input that the earlier version did not have. The first comes from the standing check of theorems against the law.",
+    "limits": "",
     "file": "proofs/TaxKernel/Florida/Corporate.lean"
    },
    {
     "name": "corporateTax_exemption",
-    "title": "A Florida-only corporation earning $50,000 or less owes nothing; above that, the tax starts from zero",
-    "says": "with fraction 100%, tax is zero up to $50,000 (and for losses), and 5.5% of the excess beyond, to the nearest cent. There is no jump at $50,000.",
+    "title": "A Florida-only corporation with the whole exemption and $50,000 or less owes nothing; above that, the tax starts from zero",
+    "says": "with fraction 100%, the whole exemption, a full year and no nonbusiness income, tax is zero up to $50,000 (and for losses), and 5.5% of the excess beyond, to the nearest cent. There is no jump at $50,000.",
     "why": "an exemption (first $50,000 free) is often confused with a threshold (everything taxed once you pass it). This settles which one was coded.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Corporate.lean"
@@ -4847,6 +4863,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "flCorporateFullYearDays",
+    "shown": "365",
+    "cite": "s. 220.14(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the exemption allowed by this section shall be prorated on the basis of the number of days in such year to 365."
+   },
    {
     "name": "flCorporateExemption",
     "shown": "$50,000",
@@ -4957,9 +4980,9 @@
    {
     "name": "document_rates",
     "title": "Each document tax uses the rate of its own law",
-    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a $100,000.00 mortgage owes $350.00 stamp tax and $200.00 intangible tax.",
+    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a new $100,000.00 mortgage owes $350.00 stamp tax, and $200.00 intangible tax if it is secured only by Florida real property worth at least as much. If that property is worth $80,000, the intangible tax is $160.00.",
     "why": "deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).",
-    "limits": "",
+    "limits": "the whole price is taxable consideration, and the debt was not taxed before.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -5008,6 +5031,14 @@
  "FloridaMortgageStampTax": {
   "theorems": [
    {
+    "name": "mortgage_correct",
+    "title": "A recorded mortgage: 35 cents per started $100 of debt that was not taxed before, without a maximum",
+    "says": "the tax is 35 cents times the number of started hundreds of the untaxed part, and zero if everything was taxed before. A mortgage of $100,000 that renews $60,000 of taxed debt owes $140.00, not $350.00.",
+    "why": "a business that renews or increases a loan would otherwise pay twice on the old part.",
+    "limits": "whether the earlier tax counts for this mortgage is decided before calling the rule.",
+    "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
     "name": "note_le_mortgage",
     "title": "A note never costs more than a mortgage for the same amount",
     "says": "capped tax is at most uncapped tax, and equal up to $700,000.",
@@ -5018,34 +5049,18 @@
    {
     "name": "document_rates",
     "title": "Each document tax uses the rate of its own law",
-    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a $100,000.00 mortgage owes $350.00 stamp tax and $200.00 intangible tax.",
+    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a new $100,000.00 mortgage owes $350.00 stamp tax, and $200.00 intangible tax if it is secured only by Florida real property worth at least as much. If that property is worth $80,000, the intangible tax is $160.00.",
     "why": "deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).",
-    "limits": "",
+    "limits": "the whole price is taxable consideration, and the debt was not taxed before.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
-   },
-   {
-    "name": "PerHundred.correct",
-    "title": "\"On each $100 or fraction thereof\": a started hundred counts in full",
-    "says": "the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.",
-    "why": "multiplying by a percentage instead (0.7% rather than 70 cents per started $100) is the standard mistake with stamp taxes; it undercharges by up to one unit rate.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "PerHundred.bounds",
-    "title": "The rounding-up in \"$100 or fraction thereof\" costs less than one unit rate",
-    "says": "the tax is at least rate × amount / $100 and exceeds it by less than one unit rate.",
-    "why": "bounds the difference between the stamp-tax wording and a plain percentage.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
@@ -5079,29 +5094,37 @@
   ],
   "constants": [
    {
-    "name": "flNoteCap",
-    "shown": "$2,450",
-    "cite": "s. 201.08(1)(a), Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch201.txt",
-    "quote": "The tax on any document described in this paragraph [note 1]may not exceed $2,450."
-   },
-   {
     "name": "flNoteRate",
     "shown": "35 cents",
     "cite": "s. 201.08(1)(a), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch201.txt",
     "quote": "the tax shall be 35 cents on each $100 or fraction thereof of the indebtedness or obligation evidenced thereby"
+   },
+   {
+    "name": "flNoteCap",
+    "shown": "$2,450",
+    "cite": "s. 201.08(1)(a), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch201.txt",
+    "quote": "The tax on any document described in this paragraph [note 1]may not exceed $2,450."
    }
   ]
  },
  "FloridaIntangibleTax": {
   "theorems": [
    {
+    "name": "intangible_correct",
+    "title": "The intangible tax follows the Florida share of the security and stops at the value of the Florida property",
+    "says": "let s be the value of the Florida real property divided by the value of all security, to six decimals, and p the nearest cent to the new debt times s. Without other security s is exactly 1. The tax is the nearest cent to 0.2% of the smaller of p and the value of the Florida property.",
+    "why": "the earlier version taxed the whole loan. The first three worked cases are the state's own: $151,250 of debt bears $300.00 if the property is worth $150,000, and $151.25 if half of the security is in Florida; $1,000,000 bears $500.00 if $250,000 of $1,000,000 of security is Florida real property. $100,000 on property worth $80,000 bears $160.00, and $100,000 that refinances $60,000 bears $80.00.",
+    "limits": "if all security is Florida real property and personal property, the owner may choose another split. How the value limit works together with an old balance is not said; the rule applies it to the new part.",
+    "file": "proofs/TaxKernel/Florida/Documents.lean"
+   },
+   {
     "name": "document_rates",
     "title": "Each document tax uses the rate of its own law",
-    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a $100,000.00 mortgage owes $350.00 stamp tax and $200.00 intangible tax.",
+    "says": "worked amounts, written from the words of the law and not from the constants: a $100,000.00 deed owes $700.00, and one cent more of price owes $700.70; a new $100,000.00 mortgage owes $350.00 stamp tax, and $200.00 intangible tax if it is secured only by Florida real property worth at least as much. If that property is worth $80,000, the intangible tax is $160.00.",
     "why": "deed and mortgage share a proof that holds for any rate per $100. It would accept a deed taxed at the mortgage rate, half of what is owed. The need was found by planting that fault (bench/mutation).",
-    "limits": "",
+    "limits": "the whole price is taxable consideration, and the debt was not taxed before.",
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
@@ -5115,34 +5138,10 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
-   },
-   {
-    "name": "Flat.correct",
-    "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
-    "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
-    "why": "one proof covers every present and future member, so the only thing left to check for a new flat tax is its citation.",
-    "limits": "says nothing about what belongs in the amount.",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.nonneg_mono",
-    "title": "Flat-rate taxes are never negative and grow with the amount",
-    "says": "a non-negative amount gives a non-negative tax, and a larger amount never gives a smaller tax.",
-    "why": "these are the two properties published studies of tax software test for (\"metamorphic\" properties); here they are proved for all inputs.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "Flat.split",
-    "title": "Splitting an invoice moves a flat-rate tax by at most one cent",
-    "says": "tax on a + b differs from tax on a plus tax on b by no more than one cent.",
-    "why": "shows that splitting transactions is not a way to avoid (or be overcharged) tax, and quantifies the choice that Florida law leaves open.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
@@ -5184,7 +5183,7 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -7160,6 +7159,13 @@
     "quote": "The amount of the tax imposed by subsection (a) shall be 21 percent of taxable income."
    },
    {
+    "name": "flCorporateFullYearDays",
+    "shown": "365",
+    "cite": "s. 220.14(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the exemption allowed by this section shall be prorated on the basis of the number of days in such year to 365."
+   },
+   {
     "name": "flCorporateExemption",
     "shown": "$50,000",
     "cite": "s. 220.14(1), Fla. Stat. (2026)",
@@ -7195,6 +7201,13 @@
    }
   ],
   "constants": [
+   {
+    "name": "flCorporateFullYearDays",
+    "shown": "365",
+    "cite": "s. 220.14(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the exemption allowed by this section shall be prorated on the basis of the number of days in such year to 365."
+   },
    {
     "name": "flCorporateExemption",
     "shown": "$50,000",
@@ -7336,9 +7349,9 @@
    {
     "name": "tpp_exemption",
     "title": "Equipment worth $25,000 or less bears no tax, and the exemption counts once per site",
-    "says": "the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
+    "says": "with a return on time or waived, the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Without it, the tax is the levy on the whole value: at 10 mills, equipment worth $50,000 owes $500.00 instead of $250.00. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
     "why": "a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.",
-    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes it was claimed.",
+    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. The rule assumes that the return claimed it.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
@@ -9301,7 +9314,7 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"
@@ -15968,7 +15981,7 @@
     "title": "A late sales tax return costs $50 or 10%, whichever is more; the $50 governs up to $500.04 of tax",
     "says": "the penalty is the larger of $50 and the nearest cent to 10% of the tax, and it is exactly $50 when the tax is $500.04 or less.",
     "why": "the minimum applies to a return that shows no tax. A dormant business that forgets twelve monthly returns owes $600 in penalties on zero tax.",
-    "limits": "",
+    "limits": "before any reduction by the Department, which is a condition of the rule.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    },
    {
@@ -16955,10 +16968,10 @@
   "theorems": [
    {
     "name": "remoteSeller_correct",
-    "title": "The remote seller duty starts one cent above $100,000",
-    "says": "the answer is 1 exactly when sales are above $100,000.00, and 0 otherwise.",
-    "why": "\"exceeded\" and \"at least\" differ by one cent, and a threshold test is the easiest place to write the wrong comparison.",
-    "limits": "",
+    "title": "The remote seller duty starts one cent above $100,000, and at once with a place in Florida",
+    "says": "the answer is 1 exactly when the seller has a physical presence or its sales are above $100,000.00, and 0 otherwise. With a warehouse in Florida and $50,000 of sales the answer is 1.",
+    "why": "\"exceeded\" and \"at least\" differ by one cent, and a threshold test is the easiest place to write the wrong comparison. The earlier version told a seller with a Florida warehouse that it need not register.",
+    "limits": "what counts as a physical presence is for the user to judge.",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -16988,6 +17001,14 @@
     "says": "under 24 hours the surcharge is $1; from 24 hours it is $2 for each started day, and it is always at least what a peer-to-peer rental would pay. The 30-day limit is not in subsection (4), so a member's 31-day use costs $62.00 where a rental company's customer pays $60.00.",
     "why": "the step at 24 hours doubles or quadruples the charge, and the missing limit is easy to add by habit.",
     "limits": "subsection (4) says \"as provided in subsection (2)\", which could be read to bring in the 30-day limit. The rule follows Rule 12A-16.002(4)(b), which states no limit.",
+    "file": "proofs/TaxKernel/Florida/SalesMore.lean"
+   },
+   {
+    "name": "carSurcharge_airport",
+    "title": "A car-sharing member pays no surcharge at an airport; everybody else does",
+    "says": "for a member the surcharge at an airport location is zero for every length of use, for example two hours. The surcharge of a rental company and of a peer-to-peer program is the same at an airport as elsewhere.",
+    "why": "the exception says \"under this subsection\", which is the one about car-sharing members. The earlier version charged the member $1.00.",
+    "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -17041,8 +17062,8 @@
    {
     "name": "itemFees_exact",
     "title": "The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale",
-    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.",
-    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded.",
+    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total. A battery that bore the pollutants tax before is not counted: s. 403.7185(1), \"the fee shall not be imposed on any battery which has previously been taxed pursuant to s. 206.9935(2)\". One such battery owes nothing.",
+    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded. The earlier version charged $1.50 again on a battery taxed before.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    },
@@ -17078,26 +17099,10 @@
    {
     "name": "itemFees_exact",
     "title": "The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale",
-    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.",
-    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded.",
+    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total. A battery that bore the pollutants tax before is not counted: s. 403.7185(1), \"the fee shall not be imposed on any battery which has previously been taxed pursuant to s. 206.9935(2)\". One such battery owes nothing.",
+    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded. The earlier version charged $1.50 again on a battery taxed before.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
-   },
-   {
-    "name": "PerUnit.correct",
-    "title": "Every per-unit tax is its rate times the quantity, to the nearest cent",
-    "says": "quantity times unit rate, rounded once, halves up. Rates are held in millionths of a dollar, so rates like 18.4 cents or $1.0725 are exact.",
-    "why": "rounding the unit rate itself to cents (for example 18 cents for 18.4) is a real source of error in fuel and excise software.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
-   },
-   {
-    "name": "PerUnit.nonneg_mono",
-    "title": "Per-unit taxes are never negative and grow with the quantity",
-    "says": "as for flat-rate taxes.",
-    "why": "as for flat-rate taxes.",
-    "limits": "",
-    "file": "proofs/TaxKernel/Families.lean"
    }
   ],
   "constants": [
@@ -17115,8 +17120,8 @@
    {
     "name": "itemFees_exact",
     "title": "The three per-item fees are exact: $1.00 a tire, $1.50 a battery, 40 cents a prepaid sale",
-    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total.",
-    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded.",
+    "says": "for every count the fee is the count times 100, 150 or 40 cents, with no rounding, so charging per sale or per month gives the same total. A battery that bore the pollutants tax before is not counted: s. 403.7185(1), \"the fee shall not be imposed on any battery which has previously been taxed pursuant to s. 206.9935(2)\". One such battery owes nothing.",
+    "why": "the general per-unit theorem only promises the nearest cent. Here nothing is ever rounded. The earlier version charged $1.50 again on a battery taxed before.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    },
@@ -17205,9 +17210,9 @@
    {
     "name": "leaseholdTax_cliff",
     "title": "The $60 minimum is a cliff: $59.99 of tax is forgiven, $60.00 is due in full",
-    "says": "the tax is either zero or at least $60.00, and it is the full 0.5 mill of the value whenever that reaches $60.00, which happens at a value of $119,990.00.",
-    "why": "it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60.",
-    "limits": "",
+    "says": "let k be the months of the lease in the year if this is its last one, and 12 otherwise. The tax is the nearest cent to 0.5 mill of the value times k / 12 if that reaches $60.00, and otherwise zero. For a whole year that happens at a value of $119,990.00. A rent of $400,000 with six months left bears $95.47, not $190.94; a rent of $200,000 with six months left would bear $47.74, so nothing is due.",
+    "why": "it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60. The earlier version charged a whole year for a lease that ends in June.",
+    "limits": "two readings are assumptions. The $60 test is applied to the tax for the months, and to the tax rounded to the cent: at a value of $119,990.43 the exact tax is $59.9952, and the rule charges $60.00. The text says only \"the tax due\".",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -17919,9 +17924,9 @@
    {
     "name": "leaseholdTax_cliff",
     "title": "The $60 minimum is a cliff: $59.99 of tax is forgiven, $60.00 is due in full",
-    "says": "the tax is either zero or at least $60.00, and it is the full 0.5 mill of the value whenever that reaches $60.00, which happens at a value of $119,990.00.",
-    "why": "it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60.",
-    "limits": "",
+    "says": "let k be the months of the lease in the year if this is its last one, and 12 otherwise. The tax is the nearest cent to 0.5 mill of the value times k / 12 if that reaches $60.00, and otherwise zero. For a whole year that happens at a value of $119,990.00. A rent of $400,000 with six months left bears $95.47, not $190.94; a rent of $200,000 with six months left would bear $47.74, so nothing is due.",
+    "why": "it is a threshold, not an exemption. One more dollar of rent can turn a zero bill into $60. The earlier version charged a whole year for a lease that ends in June.",
+    "limits": "two readings are assumptions. The $60 test is applied to the tax for the months, and to the tax rounded to the cent: at a value of $119,990.43 the exact tax is $59.9952, and the rule charges $60.00. The text says only \"the tax due\".",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
    }
   ],
@@ -18647,7 +18652,7 @@
    {
     "name": "leaseholdPayment_correct",
     "title": "Paying the lease tax early saves 4, 3, 2, 1 or 0 percent, and waiting never saves money",
-    "says": "the amount to pay is the tax less the nearest cent to 4, 3, 2, 1 or 0 percent of it, and it never falls from one period to the next.",
+    "says": "the amount to pay is the tax less the nearest cent to 4, 3, 2, 1 or 0 percent of it, by the later of the two months, and it never falls from one period to the next. $100.00 paid in May with a return filed in June has no discount.",
     "why": "the discount comes off the tax after the $60 test, which the rule makes \"before discount\". A tax of $60.00 paid in January is $57.60 and still due.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/SalesMore.lean"
@@ -19240,9 +19245,9 @@
    {
     "name": "estimate_charges",
     "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel offers both and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2026 and 2027 have 365.",
+    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
+    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
+    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -19382,27 +19387,41 @@
   "theorems": [
    {
     "name": "underpayment_correct",
-    "title": "Paying 22.5% of the final tax by each date is always enough",
-    "says": "the shortfall is zero exactly when the payment reaches the nearest cent to a quarter of 90% of the tax, and otherwise payment plus shortfall equals that amount.",
-    "why": "the safe share is 90%, not 100%, so a business that estimates 10% too low owes nothing extra.",
-    "limits": "the other escape, paying what last year's income would give at this year's rates, is not modelled.",
+    "title": "Paying an equal part of 90% of the final tax by each date is always enough",
+    "says": "the shortfall is zero exactly when the payment reaches the nearest cent to 90% of the tax divided by the number of instalments, and otherwise payment plus shortfall equals that amount. On $10,000 of tax an instalment must reach $2,250, $3,000, $4,500 or $9,000 for a company that first expects the tax in month 1 to 3, 4 or 5, 6 to 8, or later.",
+    "why": "the safe share is 90%, not 100%, so a business that estimates 10% too low owes nothing extra. An earlier version always divided by four and found no shortfall where a company that started late had paid too little.",
+    "limits": "the other escape, paying what last year's income would give at this year's rates, is a condition of the penalty and interest rules.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
   "constants": [
-   {
-    "name": "flEstimatedTaxRequiredShare",
-    "shown": "90 percent",
-    "cite": "s. 220.34(2)(b)1., Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch220.txt",
-    "quote": "if the estimated tax were equal to 90 percent of the tax shown on the return for the taxable year"
-   },
    {
     "name": "flEstimatedTaxInstallments",
     "shown": "four",
     "cite": "s. 220.33(1), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch220.txt",
     "quote": "the estimated tax shall be paid in four equal installments"
+   },
+   {
+    "name": "flEstimatedTaxInstallmentsMonth4",
+    "shown": "three",
+    "cite": "s. 220.33(2), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the estimated tax shall be paid in three equal installments"
+   },
+   {
+    "name": "flEstimatedTaxInstallmentsMonth6",
+    "shown": "two",
+    "cite": "s. 220.33(3), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "the estimated tax shall be paid in two equal installments"
+   },
+   {
+    "name": "flEstimatedTaxRequiredShare",
+    "shown": "90 percent",
+    "cite": "s. 220.34(2)(b)1., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch220.txt",
+    "quote": "if the estimated tax were equal to 90 percent of the tax shown on the return for the taxable year"
    }
   ]
  },
@@ -19411,9 +19430,9 @@
    {
     "name": "estimate_charges",
     "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel offers both and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2026 and 2027 have 365.",
+    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
+    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
+    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -19439,9 +19458,9 @@
    {
     "name": "estimate_charges",
     "title": "Short estimates cost 24% a year under the statute; the Department's form charges less",
-    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less.",
-    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel offers both and shows the price of the question.",
-    "limits": "neither source says whether to divide by 365 or 366 days; 2026 and 2027 have 365.",
+    "says": "penalty and interest are each the nearest cent to 12% × underpayment × days / 365. On $10,000 short for 335 days each is $1,101.37, while interest at the floating 2026 rate is $1,009.59: $91.78 less. With the form's rate the interest is the nearest cent to 12% (days in 2025) or 11% (days from January 2026 to June 2027) × underpayment × days / 365.",
+    "why": "a finding. Statute and form disagree about the interest rate, and s. 220.807 also points to a floating rate \"applicable to this chapter\" of at most 12%. The kernel asks which one to use and shows the price of the question.",
+    "limits": "neither source says whether to divide by 365 or 366 days; 2025 to 2027 have 365. The form does not say whether to use the nine-decimal daily factor of `FloridaInterest`, which can differ by a cent on large amounts.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -19452,6 +19471,34 @@
     "cite": "s. 220.34(2)(a), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch220.txt",
     "quote": "the taxpayer shall be liable for interest at the rate of 12 percent per year"
+   },
+   {
+    "name": "flInterestRate2025",
+    "shown": "12%",
+    "cite": "TIP 26ADM-06",
+    "source": "florida/pubs/TIP_26ADM-06.txt",
+    "quote": "01/01/25 – 12/31/25 12% 0.000328767"
+   },
+   {
+    "name": "flInterestRate2026H1",
+    "shown": "11%",
+    "cite": "Department of Revenue, Tax and Interest Rates",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "The floating rate of interest is 11% for January 1, 2026 through June 30, 2026."
+   },
+   {
+    "name": "flInterestRate2026H2",
+    "shown": "11%",
+    "cite": "Department of Revenue, Tax and Interest Rates",
+    "source": "florida/pubs/page_tax_interest_rates.txt",
+    "quote": "floating rate of interest is 11% for July 1, 2026 through December 31, 2026."
+   },
+   {
+    "name": "flInterestRate2027H1",
+    "shown": "11%",
+    "cite": "TIP 26ADM-06",
+    "source": "florida/pubs/TIP_26ADM-06.txt",
+    "quote": "The rate of interest for the period January 1, 2027, through June 30, 2027, is 11%."
    },
    {
     "name": "flInterestYearDays",
@@ -19726,9 +19773,9 @@
    {
     "name": "tpp_exemption",
     "title": "Equipment worth $25,000 or less bears no tax, and the exemption counts once per site",
-    "says": "the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
+    "says": "with a return on time or waived, the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Without it, the tax is the levy on the whole value: at 10 mills, equipment worth $50,000 owes $500.00 instead of $250.00. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
     "why": "a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.",
-    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes it was claimed.",
+    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. The rule assumes that the return claimed it.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
@@ -19747,9 +19794,9 @@
    {
     "name": "nonHomestead_correct",
     "title": "Business property: assessed value never exceeds market value, nor last year's plus 10% (5% from 2027)",
-    "says": "for a prior value in whole dollars, the assessed value is exactly the smaller of market value and 110% (2026) or 105% (2027) of the prior value. The 2027 result is never above the 2026 one.",
+    "says": "for a prior value in whole dollars and no change of ownership, the assessed value is exactly the smaller of market value and 110% (2026) or 105% (2027) of the prior value plus the value of additions. The 2027 result is never above the 2026 one. After a change of ownership or control it is the market value.",
     "why": "the voters halved the cap in November 2026, but the 2026 bills now being paid still use 10%, and the statute book still says 10%. The roll year must be an input.",
-    "limits": "school levies use market value. A change of ownership or control, or an improvement adding 25% or more, removes the cap; that decision is made before calling the rule. A Department bulletin treats the amendment as adopted; certified vote totals were not archived.",
+    "limits": "school levies use market value. A Department bulletin treats the amendment as adopted; certified vote totals were not archived.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
@@ -19757,6 +19804,14 @@
     "title": "The assessed value can rise in a year when the market value falls",
     "says": "a building assessed at $500,000 last year whose market value drops from $1,000,000 to $900,000 is assessed at $550,000 in 2026. On the 2027 roll it would be $525,000.",
     "why": "a counterexample to \"my value went down, so my tax goes down\". The cap defers increases; it does not cancel them. Owners who budget from market trends are caught by this.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
+   {
+    "name": "nonHomestead_reset",
+    "title": "A sale lifts the cap, and an extension comes on top of it",
+    "says": "a building assessed at $500,000 with a market value of $900,000 is assessed at $900,000 after a sale. If it was not sold and got an extension worth $80,000, it is assessed at $630,000 on the 2026 roll and at $605,000 on the 2027 roll.",
+    "why": "a buyer who budgets with the seller's tax bill is surprised in the next year. Both facts were only sentences in the description of the rule before.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
@@ -19783,9 +19838,9 @@
    {
     "name": "tpp_exemption",
     "title": "Equipment worth $25,000 or less bears no tax, and the exemption counts once per site",
-    "says": "the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
+    "says": "with a return on time or waived, the tax is zero up to $25,000.00 and otherwise is the levy on the excess only. Without it, the tax is the levy on the whole value: at 10 mills, equipment worth $50,000 owes $500.00 instead of $250.00. Two sites filed separately never have a larger taxable value than one return for both, and at most $25,000 less.",
     "why": "a business with several shops loses up to $25,000 of exemption per shop if it files one return for all of them. The theorem prices the mistake.",
-    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. An exemption not claimed on the return is waived for the year; the rule assumes it was claimed.",
+    "limits": "vending machines, leased equipment and similar items spread over many places share one exemption. The rule assumes that the return claimed it.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -19952,6 +20007,14 @@
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
+    "name": "discount_weekend",
+    "title": "A discount period that ends on a weekend runs to the next working day",
+    "says": "paying c days after a period that ended on a closed day gives the rate of that last day. January 31, 2027 is a Sunday: on a bill of $1,000.00 the owner who pays at the office on Monday, February 1 (day 93) pays $980.00. By mail on that day it is $990.00.",
+    "why": "the earlier version took the discount away a day too early. One day is worth 1% of the bill.",
+    "limits": "whether the last day was a legal holiday, and which day was the next working day, is for the user to say.",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
+   {
     "name": "discounted_correct",
     "title": "Waiting never lowers a property tax bill, and a late notice never costs the taxpayer discount",
     "says": "the amount to pay is the tax less the nearest cent to rate × tax; it never falls as the payment day moves later, and never rises when the notice was sent later. With notices sent by November 1 the rates at the ends of the five months are 4, 3, 2, 1 and 0 percent.",
@@ -20007,6 +20070,14 @@
  },
  "FloridaPropertyTaxPayment": {
   "theorems": [
+   {
+    "name": "discount_weekend",
+    "title": "A discount period that ends on a weekend runs to the next working day",
+    "says": "paying c days after a period that ended on a closed day gives the rate of that last day. January 31, 2027 is a Sunday: on a bill of $1,000.00 the owner who pays at the office on Monday, February 1 (day 93) pays $980.00. By mail on that day it is $990.00.",
+    "why": "the earlier version took the discount away a day too early. One day is worth 1% of the bill.",
+    "limits": "whether the last day was a legal holiday, and which day was the next working day, is for the user to say.",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
    {
     "name": "discounted_correct",
     "title": "Waiting never lowers a property tax bill, and a late notice never costs the taxpayer discount",
@@ -20071,6 +20142,14 @@
  },
  "FloridaPropertyInstallment": {
   "theorems": [
+   {
+    "name": "plan_arrears",
+    "title": "A missed instalment is added to the next one at its full amount",
+    "says": "for every payment, what is due is the ordinary instalment plus the arrears, unchanged. If last year's and this year's tax are $4,000 and the September payment was missed, December costs $970.00 + $1,000.00 = $1,970.00.",
+    "why": "the discount of the missed payment is lost, but no interest is added before April 1.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
    {
     "name": "plan_total",
     "title": "The four instalments of the plan add up to 98.5% of this year's tax less 1.875% of last year's",
@@ -20144,9 +20223,17 @@
    {
     "name": "annualReport_printed",
     "title": "Annual report fees: seven totals on the state's price list equal the sums of the statutory parts",
-    "says": "on time $138.75 (LLC), $150.00 (corporation), $500.00 (limited partnership), $61.25 (nonprofit); after May 1 $538.75, $550.00 and $900.00, and still $61.25 for a nonprofit.",
+    "says": "on time $138.75 (LLC), $150.00 (corporation), $500.00 (limited partnership), $61.25 (nonprofit); received after May 1, and not by a check with a postmark of May 1 or earlier, $538.75, $550.00 and $900.00, and still $61.25 for a nonprofit.",
     "why": "the late charge is about three times the fee and falls on every LLC that forgets, with or without income. The parts come from four chapters; the printed totals confirm that they were combined correctly.",
-    "limits": "the statute excuses the late charge for an entity that was dissolved for not filing and is being reinstated; reinstatement fees are not covered.",
+    "limits": "reinstatement is excluded by a condition of the rule; its fees are not covered.",
+    "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
+   {
+    "name": "annualReport_postmark",
+    "title": "A check posted by May 1 is on time, even if it arrives later",
+    "says": "for each kind of business the fee with such a check equals the fee by May 1: $138.75 for a limited liability company, not $538.75.",
+    "why": "the earlier version looked only at the day of arrival, which costs $400.",
+    "limits": "the envelope must arrive; the rule is only for checks.",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    }
   ],
@@ -20180,18 +20267,18 @@
     "quote": "Annual report: $61.25."
    },
    {
-    "name": "flAnnualReportSupplement",
-    "shown": "$88.75",
-    "cite": "s. 607.193(1), Fla. Stat. (2026)",
-    "source": "florida/statutes/txt/ch607.txt",
-    "quote": "an annual supplemental corporate fee of $88.75 is imposed on each business entity"
-   },
-   {
     "name": "flAnnualReportLateCharge",
     "shown": "$400",
     "cite": "s. 607.193(2)(b), Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch607.txt",
     "quote": "a late charge of $400 shall be imposed if the supplemental corporate fee is remitted after May 1"
+   },
+   {
+    "name": "flAnnualReportSupplement",
+    "shown": "$88.75",
+    "cite": "s. 607.193(1), Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch607.txt",
+    "quote": "an annual supplemental corporate fee of $88.75 is imposed on each business entity"
    }
   ]
  },
@@ -26148,7 +26235,7 @@
    {
     "name": "closing_total",
     "title": "Buying property: which taxes, and what they add up to",
-    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
     "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
     "limits": "",
     "file": "proofs/TaxKernel/Business/Cases.lean"

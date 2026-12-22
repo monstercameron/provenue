@@ -268,6 +268,7 @@ const (
 	fractionOne                                 = 1_000_000       // scale
 	flCorporateRate                             = 5_500           // 5.5 percent — s. 220.1105(5), Fla. Stat. (2026)
 	flCorporateExemption                        = 5_000_000       // $50,000 — s. 220.14(1), Fla. Stat. (2026)
+	flCorporateFullYearDays                     = 365             // 365 — s. 220.14(2), Fla. Stat. (2026)
 	flSalesWeight                               = 50              // 50 percent — s. 220.15(1), Fla. Stat. (2026)
 	flPropertyWeight                            = 25              // 25 percent — s. 220.15(1), Fla. Stat. (2026)
 	flPayrollWeight                             = 25              // 25 percent — s. 220.15(1), Fla. Stat. (2026)

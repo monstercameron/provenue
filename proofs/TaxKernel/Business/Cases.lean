@@ -184,19 +184,19 @@ theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price ho
 
 /-- **Buying property: which taxes, and what they add up to.**
 Law: ss. 201.02, 201.031 and 125.0167 (deed), 201.08 and 199.133 (mortgage), Fla. Stat.; IRC 1445 (foreign seller).
-Says: for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the
+Says: for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt, taken as new debt that is fully secured by the property; and the amount withheld is ForeignSellerWithholding if the
 seller is a foreign person, otherwise zero.
 Why: MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it. -/
 theorem closing_total (price debt home foreign_ lives : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
     (h : closingPlan.run [price, debt, home, foreign_, lives] [] = some out) :
-    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.rule.run [debt] + Florida.intangible.rule.run [debt] ∧
+    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.run [debt, 0] + Florida.intangible.run [debt, 0, debt, 0] ∧
     closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives] else 0 := by
   have e := run_vals _ _ _ h
-  have m0 : Florida.mortgage.rule.run [0] = 0 := by decide +kernel
-  have i0 : Florida.intangible.rule.run [0] = 0 := by decide +kernel
+  have m0 : Florida.mortgage.run [0, 0] = 0 := by decide +kernel
+  have i0 : Florida.intangible.run [0, 0, 0, 0] = 0 := by decide +kernel
   have t : ∀ d f l, closingPlan.get (vals ([price, debt, d, f, l] ++ closingPlan.start) closingPlan.steps) "total" =
       MiamiDade.deedState.rule.run [price] + (if ((decide (d = 0)) && true) = true then MiamiDade.deedSurtax.rule.run [price] else 0) +
-      (if ((!decide (debt = 0)) && true) = true then Florida.mortgage.rule.run [debt] else 0) + (if ((!decide (debt = 0)) && true) = true then Florida.intangible.rule.run [debt] else 0) := by
+      (if ((!decide (debt = 0)) && true) = true then Florida.mortgage.run [debt, 0] else 0) + (if ((!decide (debt = 0)) && true) = true then Florida.intangible.run [debt, 0, debt, 0] else 0) := by
     intro d f l; kernel_rfl
   have d0 : MiamiDade.deedTotal.run [price, 0] = MiamiDade.deedState.rule.run [price] + MiamiDade.deedSurtax.rule.run [price] := rfl
   have d1 : MiamiDade.deedTotal.run [price, 1] = MiamiDade.deedState.rule.run [price] := rfl
@@ -340,14 +340,14 @@ Says: for a C corporation, whatever its other inputs, the plan's Florida tax is 
 a loss); and the line "Federal taxable income" shows exactly this difference.
 Why: `corporate_order` proves this for the rules. This theorem says that the plan passes them the same profit and the same fraction, so that the lines on the screen belong together. -/
 theorem corporation_order (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) (hc : isCorporation out) :
-    yearPlan.get out "floridaCorporate" = Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction"] ∧
+    yearPlan.get out "floridaCorporate" = Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction", 0, 0, 0] ∧
     Nearest (yearPlan.get out "federalCorporate") (max 0 (yearPlan.get out "profit" - yearPlan.get out "floridaCorporate") * 21000) 100000 ∧
     yearPlan.get out "federalTaxable" = yearPlan.get out "profit" - yearPlan.get out "floridaCorporate" := by
   have a := year_value h "floridaCorporate" (by decide +kernel)
   have b := year_value h "federalCorporate" (by decide +kernel)
   have c := year_value h "federalTaxable" (by decide +kernel)
   rw [show (yearPlan.stepOf "floridaCorporate").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then
-    Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction"] else 0 by kernel_rfl] at a
+    Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction", 0, 0, 0] else 0 by kernel_rfl] at a
   rw [show (yearPlan.stepOf "federalCorporate").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then
     Composite.corporateFederal.run [yearPlan.get out "profit", yearPlan.get out "fraction"] else 0 by kernel_rfl] at b
   rw [show (yearPlan.stepOf "federalTaxable").value out = if (decide (yearPlan.get out "entity" = 2) && true) = true then

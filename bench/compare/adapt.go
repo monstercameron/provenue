@@ -276,11 +276,11 @@ func (r *run) lexifina() int64 {
 	case in("flDeedConsideration"):
 		return r.call("FloridaDeedTax", r.usd("consideration")+r.usd("unassumedMortgage"))
 	case in("flDocStampObligations"):
-		return r.call("FloridaMortgageStampTax", r.usd("mortgageAmount")) + r.call("FloridaNoteStampTax", r.usd("promissoryNoteAmount"))
+		return r.call("FloridaMortgageStampTax", r.usd("mortgageAmount"), 0) + r.call("FloridaNoteStampTax", r.usd("promissoryNoteAmount"))
 	case in("flPromissoryNoteStamp"):
 		return r.call("FloridaNoteStampTax", r.usd("promissoryNoteAmount"))
 	case in("flMortgageStamp"):
-		return r.call("FloridaMortgageStampTax", r.usd("mortgageAmount"))
+		return r.call("FloridaMortgageStampTax", r.usd("mortgageAmount"), 0)
 	case in("flBoatSalesRepair"):
 		return r.call("FloridaBoatTax", r.usd("boatPurchase"), 0, 0)
 	case in("flMobileHomeSales"):
@@ -307,7 +307,7 @@ func (r *run) lexifina() int64 {
 		}
 		return r.call("PropertyLevy", r.usd("assessedValue"), r.scaled("millage", 10000))
 	case r.has("tppAssessedValue"):
-		return r.call("FloridaTangiblePropertyTax", r.usd("tppAssessedValue"), r.scaled("millage", 10000))
+		return r.call("FloridaTangiblePropertyTax", r.usd("tppAssessedValue"), r.scaled("millage", 10000), 1) // the case says nothing about a late return
 	case r.has("justValue") && !r.has("homestead"):
 		return r.no("needs a school and a non-school levy on two values and the millage is not always given; " + noRule)
 	case r.has("countyMillage") && !r.has("homestead"), r.has("waterManagementMillage"):
@@ -437,7 +437,7 @@ func (r *run) official() int64 {
 		return paid - allowed(paid)
 	case "florida_corporate_income_tax":
 		if r.has("florida_net_income_usd") { // the rate was 5.5% in 2017 too; the exemption was already taken off
-			return r.call("FloridaCorporateIncomeTax", r.usd("florida_net_income_usd")+50_000_00, 1_000_000)
+			return r.call("FloridaCorporateIncomeTax", r.usd("florida_net_income_usd")+50_000_00, 1_000_000, 0, 0, 0)
 		}
 		return r.no("a short tax year; " + noRule)
 	// Excise taxes.
@@ -487,7 +487,7 @@ func (r *run) official() int64 {
 		if r.has("total_collateral_usd") {
 			return r.no(needsReading)
 		}
-		return r.call("FloridaIntangibleTax", r.usd("loan_usd"))
+		return r.call("FloridaIntangibleTax", r.usd("loan_usd"), 0, r.usd("loan_usd"), 0) // no other security, and nothing says that it is worth less
 	// Property tax.
 	case "property_tax", "property_tax_levied":
 		return r.levy()
