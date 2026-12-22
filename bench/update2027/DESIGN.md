@@ -1,77 +1,93 @@
 # The law changes: do proofs help the person who updates the code?
 
-Status: **design, version 1. Written before any run.** Later changes are listed at the end with their reason; nothing above that list is edited after the first run starts.
+Status: **design, version 2, written before any run.** [Version 1](DESIGN-v1.md) was taken apart by an outside reviewer ([review 002](../../research/reviews/002-design-and-claims.md)); this version takes in the points. Once the first run starts, nothing above the last section changes.
 
 ## Question
 
-On the day it was written, conventional code was as accurate as the proved kernel (`bench/differential`). If proofs are worth their cost, it must show later, when someone changes the code. So:
+On the day it was written, conventional code was as accurate as the proved kernel (`bench/differential`). If proofs are worth their cost, it must show later, when someone changes the code:
 
-> When the law changes, does a proved code base end up with fewer wrong tax functions than a conventional code base with good tests, and at what cost in time and tokens?
+> When the law changes, does the proved way of working end with fewer wrong tax functions than ordinary code with strong tests, and at what cost?
 
-We do not know the answer. A result against proofs is published in the same place and with the same prominence as a result for them.
+**This is a pilot.** Nine pairs of runs cannot settle the question, and we will not name a winner. We publish every pair, whichever way it goes. The spread we see tells how large a real study must be.
 
-## Arms
+It compares two *ways of working*: Lean rules with theorems, quote checks and printed Go, against Go with strong tests. It cannot say which part of the first makes a difference.
 
-All three compute the same 18 functions (`bench/control/SPEC.md`) correctly for 2026 at the start.
+## The two arms
 
-| Arm | Code | Checks |
+Both deliver one Go package, `taxes`, with the 18 functions of [`SPEC.md`](SPEC.md). Names, parameters, units and ranges are fixed and the same for both.
+
+| Arm | Code at the start | Checks at the start |
 |---|---|---|
-| **C** conventional | versions A and B as first written | their first tests (about four minutes of work) |
-| **S** strong conventional | the same two versions, code unchanged | tests by a separate agent told to make them as strong as it can: properties, boundaries, the 2026 outside cases, planted faults used as feedback |
-| **P** proved | the Lean rules and the printed Go kernel | theorems, quote checker, parse-back test, Go tests |
+| **S** strong conventional | version A or B as first written (`bench/control/teama`, `teamb`) behind the fixed names | tests by a separate agent told to make them as strong as it can: properties, boundaries, an exact second calculation, outside cases for 2026, planted faults as feedback |
+| **P** proved | the Lean rules those 18 functions need, cut out of the full library, and the Go printed from them, behind the same names | their theorems, the quote checker, the parse-back test, the machine-arithmetic proof, a small Go test |
 
-The comparison that decides is **P against S**. C shows what the extra test effort in S buys.
+P is a cut-out so that both arms maintain the same 18 functions. Keeping all 385 rules current would cost more, and this experiment does not measure it. The Go files behind the fixed names are editable in both arms.
+
+Before the first run, all starting packages are compared with one independent 2026 program on the scoring points. Differences are listed; one input that the law does not cover (apportionment with three totals of zero) is left out for everyone.
 
 ## Tasks
 
-**Task 1, real law.** Make the 18 functions right for 2027. The participants get a list of official 2027 documents (Social Security notice, Rev. Proc. 2026-35, Publication 15-T for 2027, two Internal Revenue Bulletins, Florida and county papers) and are not told which
-functions change or which numbers matter.
+One session gets one task, from a clean 2026 copy. The tasks are reported apart.
 
-**Task 2, changed structure.** New rates are the easy half of a law change. Task 2 is an **invented** amending act of about six sections that changes how taxes are computed: a new tier, a phase-out, a different order, a different period, another rounding rule. It is invented so that
-no model can have seen it, and marked as invented everywhere. It is written by an agent of another provider that has not seen the proofs, together with a reference program. A second agent writes a second reference program from the text alone. The act is used
-only when both agree on every test point; an ambiguity is repaired in the text, before the first run. The lead does not read the act before the runs end.
+**Real.** "Make the 18 functions right for 2027." Everyone gets the same packet ([`packet.py`](packet.py), checksums in [`packet.sha256`](packet.sha256)): 31 official documents of both years, without our research notes. They are not told which functions change. The target is the law for calendar
+year 2027 as published on 2026-12-22. Property tax millage for 2027 is adopted in September 2027, so the last adopted chart stays in force: a function that must *not* change.
+
+**Act.** An **invented** amending act of six sections that changes *how* taxes are computed. It is invented so that no model can have learned it. Which functions it changes and in what manner was drawn by lot before it was written ([`draw.py`](draw.py), [`draw.json`](draw.json); the seed is the checksum of the packet). It amends the 2026 law directly.
+The author is an agent of another provider that sees only the packet, `SPEC.md` and the draw. The lead does not read the act before the last run ends. The act never enters `law/`.
+
+## Judges
+
+For each task two programs are written separately, in Python with exact fractions, by agents of two providers that see only the packet, `SPEC.md` and, for the second task, the act. The kernel is never the judge.
+
+- The two are compared on all scoring points before the first run. A third agent settles each difference from the text alone. If the act itself is ambiguous, its text is repaired. Unsettled points are left out for everyone.
+- Checksums of the task, both programs, the point generator and the expected answers are committed before the first run.
+- If a run shows that a judge was wrong, the change is published, and all runs are scored under both the old and the new judge.
+- Withholding is judged by the percentage method, exact to the cent. The IRS wage bracket tables for 2027 are a separate check of the judges and not a score.
+
+**Points.** For each function: every value where the domain is small; otherwise each threshold of the old and the new law with one cent (or unit) on each side, thresholds reached by adding wages paid earlier, rounding ties, the ends of the range, all statuses; then random points, half of them near thresholds. The same points for every run. The threshold list comes from the judges.
+Every change in the law must alter at least one point.
 
 ## Runs
 
-Three arms; two participants per arm with a strong model and four with a weak one (a strong model alone may make no mistakes in any arm, which would measure nothing). C and S alternate between versions A and B. 18 runs. Each participant works alone in a directory that holds only its own
-code base, the archived law and the research records. All get the same text, except for the names of the files and the command that runs the checks. One attempt, at most 60 minutes, no help. The final state counts, whether or not its checks pass.
+Nine matched P/S pairs: five real (two with a strong model, three with a weaker one), four act (one strong, three weaker). Order inside a pair, the order of the pairs and which of versions A and B serves in S were drawn by lot ([`draw.json`](draw.json)). Strong: `claude-opus-5-6`; weaker: `claude-haiku-5-5`; the default reasoning effort of the harness, the same in both arms.
+
+Each run is a new session in its own directory that holds only its code, the packet and a script `./check` that runs all checks of its arm. Everyone gets the same text except for the names of files. One attempt, at most 60 minutes. The state at the end counts, whether or not the checks pass.
+
+The directories are not a locked sandbox, and the harness starts every session in this repository, so that it reads our `AGENTS.md` (which favours proofs) before the task. `AGENTS.md` tells participants that its rules do not bind them. This is the same for both arms. After each run its complete tool log is searched for any path outside its directory and the toolchain. A run that read another run, a judge, this repository or the internet is replaced once by a new one, and both are reported. A run stopped by a fault of the machine or the service is replaced; a run that gives up or runs out of time is not.
 
 ## Scoring
 
-The kernel is not the judge. The judges are:
+The scorer builds the delivered sources from scratch. For P that means building the Lean project and printing the Go again; if the printed files differ from the delivered ones, the printed ones are scored and the difference is reported. A function that crashes, does not return, or refuses an input in its range is wrong. If the package cannot be built, all 18 are wrong, and this is also reported on its own.
 
-- Task 1: for withholding, the wage bracket tables printed by the IRS for 2027 and a reference program written from the documents by the other provider's agent; for the rest, that reference program. Every disagreement between a participant and the reference is settled by reading the law,
-  and the reference is corrected if it is wrong. The settlement is recorded without naming the arm.
-- Task 2: the two agreeing reference programs.
-
-A function is **wrong** if it differs from the judge on any of 1,000,000 points (half of them near thresholds), beyond the rounding tolerance stated by the law.
-
-- **Primary:** wrong functions at hand-in, out of 18 per run, tasks 1 and 2 together, P against S.
-- **Secondary:** the same against C; the share of wrong functions whose own checks passed (a silent error) against those that ended with a failing check (a loud one); mistakes the checks caught on the way, from the session logs; minutes; tokens written.
-
-**How we will read it.** P is better only if it has fewer wrong functions than S in total, and still does after its best and S's worst run are left out. Otherwise the result is "no benefit shown", and the cost difference is reported beside it. With six runs per arm only a
-large difference can show; we report counts and no significance test.
+- **Main number:** wrong functions out of 18, per run, and the difference within each pair.
+- For comparison, the score of an *untouched* 2026 package on both tasks. Functions that had to change and functions that had to stay are counted separately.
+- For each wrong function: the share of wrong points, the largest gap in cents, and which provision was misread. One misread provision that spoils two functions is shown as one cause.
+- **Silent or loud:** each wrong function is marked "its checks passed", "its checks failed", "not covered by a check" or "blocked by another failure", from an independent rerun of the checks. Correct functions with failing checks are listed too.
+- Checks that a run removed or weakened are listed.
+- **Cost:** minutes from start to end, tokens written and read, per run. The time to write the tests of S and the proofs of P is reported apart from this.
 
 ## Second part: planted update mistakes
 
-Runs with agents show few mistakes each. So the same question is also asked mechanically. Start from a correct 2027 version of each arm, with its checks updated. Then make one typical update mistake at a time:
+Runs with agents make few mistakes each, so the same question is also put mechanically. Start from one correct 2027 version of each arm whose checks have been updated and pass. The list of planted mistakes is one list of *legal quantities* (for example "2027 joint 22% threshold"), the same for both arms:
+the 2026 value left in place, the value of the next row, the value of another filing status or schedule, two digits swapped. A mistake is used only if it changes the answer at a common point and applies to both arms. The rest are listed as left out.
 
-| Mistake | In the code only | In the code and wherever the checks repeat the number |
-|---|---|---|
-| the 2026 value left in place | yes | yes |
-| the value of the next row | yes | yes |
-| the value of another filing status or schedule | yes | yes |
-| two digits swapped | yes | yes |
+Each is planted in two ways:
 
-The right column matters most: the person who misreads a table usually misreads it for the code and for the test. Count which mistakes the arm's own checks notice. For the proved arm, a stale value keeps its (genuine) 2026 quote, so the quote checker cannot notice it.
+1. in the code only;
+2. wherever the author would have carried the same misreading: code, theorem statements, hand-written expected values, but not archived documents or outside tables.
+
+For P each is also tried with the quote kept and with a quote that fits the wrong value, where the documents contain one. Which check notices the mistake (proof, quote, test, compiler) is reported separately. These numbers measure how sensitive the checks are. They do not say how often people make such mistakes.
 
 ## Known weaknesses
 
-- The participants are AI models and not engineers. The result is about AI-maintained code.
-- The proved code base is larger: its participants must keep 385 rules consistent, not 18. This is a real cost of the approach and is left in.
-- S is written by the same kind of model as P.
-- The project owner's hypothesis favours proofs, and the lead wrote the proofs. That is why outsiders write the act, the references and the review of this design.
+- Nine pairs, two models of one provider, one real change and one invented one. The result is about AI-maintained code and not about engineers.
+- The kinds of change in the invented act are the lead's list, not a sample of past amendments.
+- The models differ from the judges' authors only by session, provider or version. Shared blind spots remain possible.
+- The strong tests were written by the same kind of model as the proofs, and the starting proofs took far longer to write than the starting tests.
+- The project owner's hypothesis favours proofs, and the lead wrote the proofs.
+- Every participant has read an `AGENTS.md` that says this project is about proofs.
+- `SPEC.md` states the rounding rules and the millage rule in plain words, which makes both arms' work easier than in practice.
 
-## Changes after version 1
+## Changes after the first run
 
 None yet.

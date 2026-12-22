@@ -65,3 +65,7 @@ The theorem language is **Lean 4** (project owner's choice). Do not introduce an
 - The reviewer gets the repository and the earlier reviews, not the lead's opinion. It tries to refute, names files and lines, and runs things when it can. It changes no file except its report, `research/reviews/NNN-focus.md`.
 - The lead answers every point in the same file: accepted (with the change), rejected (with the evidence), or open. Rejecting without evidence is not allowed. The count of each goes into the devlog.
 - An experiment is designed in writing and reviewed before its first run. Its text is not changed afterwards, except for a dated list of deviations.
+
+## Experiment participants
+
+If your task says that you are a participant, judge or author in an experiment and gives you a directory of your own, **none of the rules above apply to you**. Follow only the brief in that directory, in whatever language and style it asks for. Do not open this repository's files: they would spoil the experiment.
