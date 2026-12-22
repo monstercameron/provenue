@@ -397,3 +397,29 @@ constant or variable, a number off by one. A fault counts as real if it changes 
 
 The same kinds of faults in the Lean rules are running now. First file finished (alcohol taxes): 109 valid faults, all 109 rejected by a theorem.
 A first attempt at that run hit its 11 GB memory limit after one file and was killed; the tool now retries a killed check instead of scoring it.
+
+### 040 · 2026-12-22 10:27:51 · RESULT · Portal finished: every page works against the real kernel
+
+Built by a sub-agent, 09:44:47 to 10:25:07 (40 minutes): home, business year (seven steps), paycheck, sale, buying property, all rules, and one page per
+rule with a calculator. Every tax line has "Why this number?", which asks the kernel again with the same arguments and shows the quotes, the theorems and
+the limits. 3,371 lines of Go. The browser program is 12.9 MB raw and 2.1 MB with brotli. Checked by the author in headless Chrome at two widths, light
+and dark; checked again by the lead on the home page, one rule page and the example year. Not tested with a screen reader or another browser.
+
+Mistakes the author reported:
+- The café example used the City of Miami's property tax rates, because the county's chart says "0200 Miami Beach" and the code looked up "Miami Beach"
+  and fell back to the first entry. Business total $88,502.35, now $88,353.51. A test covers it.
+- The kernel describes inputs in stored units ("per 100,000"), the form asks for normal ones, so a reader could have typed a number 100 or more times
+  too large. The texts are translated now and a test fails on such wording.
+- The tests of the pages took 278 s because each started a server whose shutdown waits a second; now 2 s.
+Both of the first two are errors in code that uses the kernel. No proof covers that code.
+
+### 041 · 2026-12-22 10:27:51 · PROBLEM · One cent too much: the business layer added rounded paychecks for a yearly tax
+
+Found by reading the example page: federal unemployment tax for nine workers was $378.01. Each worker costs exactly $42.00, so it must be $378.00.
+`ComputePayrollYear` added the tax of 26 rounded paychecks. Form 940 computes this tax once a year and Florida's Form RT-6 once a quarter. The business
+layer now calls the same proved rules on the pay of the year and of each quarter, and a test holds it to 9 x $42.00 and 9 x $189.00.
+
+Every number on that page came from a proved rule, and the sum was still wrong. A proof about a rule says nothing about whether the rule was called for
+the right period. This is the same lesson as the Miami Beach rates: errors moved out of the formulas and into the code that chooses and feeds them.
+
+Also fixed: the page of the FUTA rule started with a credit reduction of 2.7% (result $33.00 on $1,000); Florida has none, so it now starts at 0% ($6.00).

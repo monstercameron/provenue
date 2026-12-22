@@ -8,13 +8,12 @@ This is a research project, not tax advice. Every page says so.
 
 ## Build and run
 
-Run these from the root of the repository. The first command installs the build tool of GoWebFrameWerks; its version must match `go.mod`.
+Run these from the root of the repository. `fw` is the build tool of GoWebFrameWerks; its version must match `go.mod`.
 
 ```sh
-mise x -- go install github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0
 mise x -- go run ./web/gensources                 # links from quotations to public sources; run it when explain.json or law/MANIFEST.tsv changes
 rm -f web/dist/*.wasm* web/dist/*.js* web/dist/fw-manifest.json
-fw build --config web/fw.json --profile release --out web/dist
+mise x -- go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 build --config web/fw.json --profile release --out web/dist
 mise x -- go build -tags production -trimpath -o bin/provenue ./cmd/provenue
 bin/provenue -addr 127.0.0.1:8080
 ```

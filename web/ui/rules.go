@@ -118,7 +118,13 @@ func exampleArgs(ins []api.RuleInput) []int64 {
 				v = int64(tax.Biweekly)
 			}
 		case "rate":
-			v = newEmployerRate
+			switch {
+			case strings.HasSuffix(in.Name, "Reduction"): // none for Florida in 2026
+			case in.Name == "surtaxRate":
+				v = 1_000 // Miami-Dade's 1%
+			default:
+				v = newEmployerRate
+			}
 		case "fraction":
 			v = 1_000_000
 		case "mill4":

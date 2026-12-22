@@ -8,7 +8,10 @@ type Theorem struct {
 	Name  string `json:"name"`
 	Title string `json:"title"`
 	Says  string `json:"says"`
-	File  string `json:"file"`
+	// Why is the reason this property was chosen, and Limits what it does not establish; Limits may be empty.
+	Why    string `json:"why"`
+	Limits string `json:"limits,omitempty"`
+	File   string `json:"file"`
 }
 
 // Constant is a number from the law, as the source prints it.

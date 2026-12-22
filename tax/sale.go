@@ -135,8 +135,8 @@ func ComputeClosing(in ClosingInput) (Closing, error) {
 		b.add(at("County surtax on the deed", MiamiDade, Business, "Form DR-219"), "MiamiDadeDeedSurtax", int64(in.Price))
 	}
 	if in.Mortgage != 0 {
-		b.add(at("Stamp tax on the mortgage", Florida, Business, "At recording"), "FloridaMortgageStampTax", int64(in.Mortgage))
-		b.add(at("Intangible tax on the mortgage", Florida, Business, "At recording"), "FloridaIntangibleTax", int64(in.Mortgage))
+		b.add(at("Stamp tax on the mortgage", Florida, Business, "None; the county clerk collects it"), "FloridaMortgageStampTax", int64(in.Mortgage))
+		b.add(at("Intangible tax on the mortgage", Florida, Business, "None; the county clerk collects it"), "FloridaIntangibleTax", int64(in.Mortgage))
 	}
 	if in.ForeignSeller {
 		b.add(entry{name: "Withheld from the foreign seller", gov: Federal, by: Seller, form: "Forms 8288 and 8288-A", due: "The 20th day after the transfer",

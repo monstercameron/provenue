@@ -2212,5 +2212,2413 @@
   "theorems": [
    "tobaccoYear_correct"
   ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 33,
+  "rule": "additionalMedicareLiability",
+  "op": "wrong constant",
+  "from": "addMedJoint",
+  "to": "camtForeign",
+  "a": 2534,
+  "b": 2545,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 33,
+  "rule": "additionalMedicareLiability",
+  "op": "wrong constant",
+  "from": "addMedOther",
+  "to": "niitEstate",
+  "a": 2546,
+  "b": 2557,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 34,
+  "rule": "additionalMedicareLiability",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 2604,
+  "b": 2605,
+  "changed": [
+   "AdditionalMedicareLiability"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "additionalMedicareLiability_correct",
+   "additionalMedicare_two_earners"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 34,
+  "rule": "additionalMedicareLiability",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 2627,
+  "b": 2628,
+  "changed": [
+   "AdditionalMedicareLiability"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "additionalMedicareLiability_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 34,
+  "rule": "additionalMedicareLiability",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 2645,
+  "b": 2646,
+  "changed": [
+   "AdditionalMedicareLiability"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "additionalMedicareLiability_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 45,
+  "rule": "netInvestment",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 4226,
+  "b": 4227,
+  "changed": [
+   "NetInvestmentIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "netInvestment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 45,
+  "rule": "netInvestment",
+  "op": "wrong constant",
+  "from": "niitEstate",
+  "to": "tipWageFood",
+  "a": 4231,
+  "b": 4241,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 45,
+  "rule": "netInvestment",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 4255,
+  "b": 4256,
+  "changed": [
+   "NetInvestmentIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "netInvestment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 45,
+  "rule": "netInvestment",
+  "op": "wrong constant",
+  "from": "niitJoint",
+  "to": "addMedOther",
+  "a": 4289,
+  "b": 4298,
+  "changed": [
+   "NetInvestmentIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "netInvestment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 46,
+  "rule": "netInvestment",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 4331,
+  "b": 4332,
+  "changed": [
+   "NetInvestmentIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "netInvestment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 46,
+  "rule": "netInvestment",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 4336,
+  "b": 4339,
+  "changed": [
+   "NetInvestmentIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "netInvestment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 46,
+  "rule": "netInvestment",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 4345,
+  "b": 4346,
+  "changed": [
+   "NetInvestmentIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "netInvestment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 66,
+  "rule": "ordinaryScaled",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 6315,
+  "b": 6316,
+  "changed": [
+   "IndividualIncomeTaxWithGains",
+   "OrdinaryTaxScaled"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gain_can_cost_more",
+   "gain_ceiling_binds",
+   "ordinaryScaled_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 78,
+  "rule": "withGains",
+  "op": "wrong variable",
+  "from": "6",
+  "to": "5",
+  "a": 7497,
+  "b": 7498,
+  "changed": [
+   "IndividualIncomeTaxWithGains"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "withGains_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 79,
+  "rule": "withGains",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 7555,
+  "b": 7558,
+  "changed": [
+   "IndividualIncomeTaxWithGains"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "withGains_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 80,
+  "rule": "withGains",
+  "op": "wrong variable",
+  "from": "6",
+  "to": "3",
+  "a": 7636,
+  "b": 7637,
+  "changed": [
+   "IndividualIncomeTaxWithGains"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gain_can_cost_more",
+   "gain_ceiling_binds",
+   "withGains_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 105,
+  "rule": "amtExcess",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 10267,
+  "b": 10268,
+  "changed": [
+   "AmtTaxableExcess",
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "amtExcess_correct",
+   "amt_marginal_42"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 105,
+  "rule": "amtExcess",
+  "op": "wrong constant",
+  "from": "amtPhase",
+  "to": "beatShare",
+  "a": 10273,
+  "b": 10281,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 106,
+  "rule": "amtExcess",
+  "op": "branches swapped",
+  "from": "(.min (v 2 * 2) (.max 0 (v 0 - (v 3 + v 2 * 2)) * (amtPhase * 2) / rateScale)) 0",
+  "to": "0 (.min (v 2 * 2) (.max 0 (v 0 - (v 3 + v 2 * 2)) * (amtPhase * 2) / rateScale))",
+  "a": 10339,
+  "b": 10419,
+  "changed": [
+   "AmtTaxableExcess",
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "amtExcess_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 106,
+  "rule": "amtExcess",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 10348,
+  "b": 10349,
+  "changed": [
+   "AmtTaxableExcess",
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "amtExcess_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 106,
+  "rule": "amtExcess",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 10357,
+  "b": 10360,
+  "changed": [
+   "AmtTaxableExcess",
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "amtExcess_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 106,
+  "rule": "amtExcess",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 10401,
+  "b": 10402,
+  "changed": [
+   "AmtTaxableExcess"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "amtExcess_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 107,
+  "rule": "amtExcess",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "3",
+  "a": 10456,
+  "b": 10457,
+  "changed": [
+   "AmtTaxableExcess",
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "amtExcess_correct",
+   "amt_marginal_42"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 117,
+  "rule": "individualAmt",
+  "op": "wrong constant",
+  "from": "amtHigh",
+  "to": "fdapCharity",
+  "a": 11464,
+  "b": 11471,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 136,
+  "rule": "qbiFull",
+  "op": "boundary by one",
+  "from": "(v 5)",
+  "to": "((v 5) + 1)",
+  "a": 13947,
+  "b": 13952,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 136,
+  "rule": "qbiFull",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 13953,
+  "b": 13954,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 137,
+  "rule": "qbiFull",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 14003,
+  "b": 14006,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 137,
+  "rule": "qbiFull",
+  "op": "wrong variable",
+  "from": "8",
+  "to": "12",
+  "a": 14010,
+  "b": 14011,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 137,
+  "rule": "qbiFull",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 14019,
+  "b": 14020,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 138,
+  "rule": "qbiFull",
+  "op": "wrong variable",
+  "from": "6",
+  "to": "9",
+  "a": 14086,
+  "b": 14087,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 138,
+  "rule": "qbiFull",
+  "op": "branches swapped",
+  "from": "(.max 0 (v 8 - v 9)) (v 8)",
+  "to": "(v 8) (.max 0 (v 8 - v 9))",
+  "a": 14091,
+  "b": 14117,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 139,
+  "rule": "qbiFull",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 14144,
+  "b": 14154,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 141,
+  "rule": "qbiFull",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 14263,
+  "b": 14273,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 142,
+  "rule": "qbiFull",
+  "op": "wrong variable",
+  "from": "11",
+  "to": "16",
+  "a": 14319,
+  "b": 14321,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 142,
+  "rule": "qbiFull",
+  "op": "wrong constant",
+  "from": "qbiProperty",
+  "to": "partnerSale",
+  "a": 14335,
+  "b": 14346,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 143,
+  "rule": "qbiFull",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 14447,
+  "b": 14448,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 144,
+  "rule": "qbiFull",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 14484,
+  "b": 14494,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 144,
+  "rule": "qbiFull",
+  "op": "wrong variable",
+  "from": "14",
+  "to": "15",
+  "a": 14506,
+  "b": 14508,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 144,
+  "rule": "qbiFull",
+  "op": "wrong constant",
+  "from": "qbiProperty",
+  "to": "shortRate",
+  "a": 14573,
+  "b": 14584,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 145,
+  "rule": "qbiFull",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 14618,
+  "b": 14621,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 145,
+  "rule": "qbiFull",
+  "op": "wrong rounding",
+  "from": "atRate (.max 0 (v 3 - v 4)) qbiRate",
+  "to": "ceilDiv.app [(.max 0 (v 3 - v 4)) * qbiRate, rateScale]",
+  "a": 14630,
+  "b": 14665,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 146,
+  "rule": "qbiFull",
+  "op": "wrong variable",
+  "from": "11",
+  "to": "12",
+  "a": 14712,
+  "b": 14714,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 155,
+  "rule": "builtInRecognized",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 15779,
+  "b": 15780,
+  "changed": [
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "builtInTax_correct",
+   "builtIn_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 160,
+  "rule": "builtInCarry",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 16426,
+  "b": 16429,
+  "changed": [
+   "BuiltInGainCarriedForward"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "builtIn_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 165,
+  "rule": "builtInTax",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 17035,
+  "b": 17038,
+  "changed": [
+   "BuiltInGainsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "builtInTax_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 165,
+  "rule": "builtInTax",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 17062,
+  "b": 17063,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "builtInTax_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 175,
+  "rule": "excessPassive",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 18248,
+  "b": 18249,
+  "changed": [
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excessPassive_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 180,
+  "rule": "passiveTax",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 18906,
+  "b": 18907,
+  "changed": [
+   "ExcessPassiveIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "passiveTax_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 194,
+  "rule": "camtTest",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 20559,
+  "b": 20560,
+  "changed": [
+   "MeetsCorporateAmtIncomeTest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "camtTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 194,
+  "rule": "camtTest",
+  "op": "boundary by one",
+  "from": "(camtForeign * 3)",
+  "to": "((camtForeign * 3) + 1)",
+  "a": 20601,
+  "b": 20618,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "camtTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 194,
+  "rule": "camtTest",
+  "op": "number off by one",
+  "from": "3",
+  "to": "4",
+  "a": 20616,
+  "b": 20617,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "camtTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 199,
+  "rule": "camt",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 21340,
+  "b": 21341,
+  "changed": [
+   "CorporateAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "camt_correct",
+   "camt_zero_when"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 213,
+  "rule": "beatTest",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 23704,
+  "b": 23707,
+  "changed": [
+   "OwesBaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beatTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 213,
+  "rule": "beatTest",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 23726,
+  "b": 23727,
+  "changed": [
+   "OwesBaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beatTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 213,
+  "rule": "beatTest",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 23746,
+  "b": 23747,
+  "changed": [
+   "OwesBaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beatTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 220,
+  "rule": "beat",
+  "op": "branches swapped",
+  "from": "(beatRate + beatBank) beatRate",
+  "to": "beatRate (beatRate + beatBank)",
+  "a": 24752,
+  "b": 24782,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 220,
+  "rule": "beat",
+  "op": "wrong constant",
+  "from": "beatRate",
+  "to": "beatCredits",
+  "a": 24753,
+  "b": 24761,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 220,
+  "rule": "beat",
+  "op": "wrong constant",
+  "from": "beatBank",
+  "to": "bonusRate",
+  "a": 24764,
+  "b": 24772,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 221,
+  "rule": "beat",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 24817,
+  "b": 24820,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 221,
+  "rule": "beat",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 24821,
+  "b": 24822,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 222,
+  "rule": "beat",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 24886,
+  "b": 24887,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 222,
+  "rule": "beat",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 24888,
+  "b": 24889,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 223,
+  "rule": "beat",
+  "op": "wrong rounding",
+  "from": "atRate (.min (v 4) (v 8)) beatCredits",
+  "to": "ceilDiv.app [(.min (v 4) (v 8)) * beatCredits, rateScale]",
+  "a": 24937,
+  "b": 24974,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 223,
+  "rule": "beat",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 24946,
+  "b": 24949,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 223,
+  "rule": "beat",
+  "op": "wrong variable",
+  "from": "8",
+  "to": "2",
+  "a": 24959,
+  "b": 24960,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 224,
+  "rule": "beat",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 24997,
+  "b": 24998,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 233,
+  "rule": "bonus",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 25778,
+  "b": 25781,
+  "changed": [
+   "BonusDepreciation"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "bonus_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 233,
+  "rule": "bonus",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 25789,
+  "b": 25790,
+  "changed": [
+   "BonusDepreciation"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "bonus_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 233,
+  "rule": "bonus",
+  "op": "wrong constant",
+  "from": "bonusRate",
+  "to": "niitRate",
+  "a": 25797,
+  "b": 25806,
+  "changed": [
+   "BonusDepreciation"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "bonus_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 241,
+  "rule": "excessLoss",
+  "op": "boundary by one",
+  "from": "(v 2)",
+  "to": "((v 2) + 1)",
+  "a": 26844,
+  "b": 26849,
+  "changed": [
+   "ExcessBusinessLoss"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excessLoss_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 241,
+  "rule": "excessLoss",
+  "op": "branches swapped",
+  "from": "eblJoint eblOther",
+  "to": "eblOther eblJoint",
+  "a": 26852,
+  "b": 26869,
+  "changed": [
+   "ExcessBusinessLoss"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excessLoss_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 247,
+  "rule": "ubit",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 27781,
+  "b": 27784,
+  "changed": [
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ubit_correct",
+   "ubit_silo"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 247,
+  "rule": "ubit",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 27811,
+  "b": 27814,
+  "changed": [
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ubit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 247,
+  "rule": "ubit",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 27823,
+  "b": 27824,
+  "changed": [
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ubit_correct",
+   "ubit_silo"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 259,
+  "rule": "tipCredit",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "5",
+  "a": 29321,
+  "b": 29322,
+  "changed": [
+   "TipCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "tipCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 259,
+  "rule": "tipCredit",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 29324,
+  "b": 29325,
+  "changed": [
+   "TipCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "tipCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 261,
+  "rule": "tipCredit",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 29451,
+  "b": 29461,
+  "changed": [
+   "TipCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tipCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 261,
+  "rule": "tipCredit",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 29484,
+  "b": 29487,
+  "changed": [
+   "TipCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "tipCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 261,
+  "rule": "tipCredit",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 29499,
+  "b": 29500,
+  "changed": [
+   "TipCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "tipCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 283,
+  "rule": "misclassified",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "5",
+  "a": 32499,
+  "b": 32500,
+  "changed": [
+   "MisclassifiedWorkerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "misclassified_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 283,
+  "rule": "misclassified",
+  "op": "wrong constant",
+  "from": "misIncome",
+  "to": "passiveShare",
+  "a": 32504,
+  "b": 32513,
+  "changed": [
+   "MisclassifiedWorkerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "misclassified_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 283,
+  "rule": "misclassified",
+  "op": "branches swapped",
+  "from": "misIncome misIncomeHigh",
+  "to": "misIncomeHigh misIncome",
+  "a": 32504,
+  "b": 32527,
+  "changed": [
+   "MisclassifiedWorkerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "misclassified_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 287,
+  "rule": "misclassified",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 32763,
+  "b": 32773,
+  "changed": [
+   "MisclassifiedWorkerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "misclassified_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 287,
+  "rule": "misclassified",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "5",
+  "a": 32835,
+  "b": 32836,
+  "changed": [
+   "MisclassifiedWorkerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "misclassified_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 287,
+  "rule": "misclassified",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 32877,
+  "b": 32878,
+  "changed": [
+   "MisclassifiedWorkerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "misclassified_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 310,
+  "rule": "alienAddOn",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 36160,
+  "b": 36161,
+  "changed": [
+   "NonresidentAlienAddOn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "alien_cancels_deduction",
+   "alien_days",
+   "alien_tables"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 311,
+  "rule": "alienAddOn",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 36192,
+  "b": 36197,
+  "changed": [
+   "NonresidentAlienAddOn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "alien_days",
+   "alien_tables"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 311,
+  "rule": "alienAddOn",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 36213,
+  "b": 36214,
+  "changed": [
+   "NonresidentAlienAddOn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "alien_days",
+   "alien_tables"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 311,
+  "rule": "alienAddOn",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 36249,
+  "b": 36250,
+  "changed": [
+   "NonresidentAlienAddOn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "alien_cancels_deduction",
+   "alien_days",
+   "alien_tables"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 312,
+  "rule": "alienAddOn",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "1",
+  "a": 36290,
+  "b": 36291,
+  "changed": [
+   "NonresidentAlienAddOn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "alien_cancels_deduction",
+   "alien_days",
+   "alien_tables"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 322,
+  "rule": "gambling",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 37648,
+  "b": 37651,
+  "changed": [
+   "GamblingWinningsWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "gambling_correct",
+   "gambling_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 323,
+  "rule": "gambling",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 37699,
+  "b": 37700,
+  "changed": [
+   "GamblingWinningsWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 323,
+  "rule": "gambling",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 37704,
+  "b": 37705,
+  "changed": [
+   "GamblingWinningsWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 323,
+  "rule": "gambling",
+  "op": "branches swapped",
+  "from": "0 gambTimes",
+  "to": "gambTimes 0",
+  "a": 37704,
+  "b": 37715,
+  "changed": [
+   "GamblingWinningsWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 324,
+  "rule": "gambling",
+  "op": "boundary by one",
+  "from": "(v 3)",
+  "to": "((v 3) + 1)",
+  "a": 37732,
+  "b": 37737,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct",
+   "gambling_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 324,
+  "rule": "gambling",
+  "op": "boundary by one",
+  "from": "(v 1 * v 4)",
+  "to": "((v 1 * v 4) + 1)",
+  "a": 37756,
+  "b": 37767,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 324,
+  "rule": "gambling",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "0",
+  "a": 37771,
+  "b": 37772,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 324,
+  "rule": "gambling",
+  "op": "branches swapped",
+  "from": "(atRate (v 3) gambRate) 0",
+  "to": "0 (atRate (v 3) gambRate)",
+  "a": 37774,
+  "b": 37799,
+  "changed": [
+   "GamblingWinningsWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct",
+   "gambling_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 324,
+  "rule": "gambling",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 37785,
+  "b": 37786,
+  "changed": [
+   "GamblingWinningsWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct",
+   "gambling_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 324,
+  "rule": "gambling",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 37798,
+  "b": 37799,
+  "changed": [
+   "GamblingWinningsWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 336,
+  "rule": "futaAdjust",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 39135,
+  "b": 39136,
+  "changed": [
+   "FutaCreditAdjustment",
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaAdjust_eval",
+   "futa_irs_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 337,
+  "rule": "futaAdjust",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 39179,
+  "b": 39180,
+  "changed": [
+   "FutaCreditAdjustment",
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaAdjust_eval",
+   "futa_irs_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 337,
+  "rule": "futaAdjust",
+  "op": "wrong variable",
+  "from": "6",
+  "to": "8",
+  "a": 39183,
+  "b": 39184,
+  "changed": [
+   "FutaCreditAdjustment",
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "futaAdjust_eval",
+   "futa_irs_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 339,
+  "rule": "futaAdjust",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "a": 39328,
+  "b": 39330,
+  "changed": [
+   "FutaCreditAdjustment",
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaAdjust_eval",
+   "futa_irs_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 345,
+  "rule": "futaYear",
+  "op": "branches swapped",
+  "from": "0 (.ifEq (v 5) 1 (atRate (v 0) futaCreditRate) (futaAdjust.app [v 0, v 1, v 2, v 3, v 4]))",
+  "to": "(.ifEq (v 5) 1 (atRate (v 0) futaCreditRate) (futaAdjust.app [v 0, v 1, v 2, v 3, v 4])) 0",
+  "a": 40076,
+  "b": 40166,
+  "changed": [
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaYear_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 345,
+  "rule": "futaYear",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "3",
+  "a": 40088,
+  "b": 40089,
+  "changed": [
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaYear_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 345,
+  "rule": "futaYear",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) futaCreditRate",
+  "to": "ceilDiv.app [(v 0) * futaCreditRate, rateScale]",
+  "a": 40094,
+  "b": 40121,
+  "changed": [
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaYear_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 346,
+  "rule": "futaYear",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 40187,
+  "b": 40188,
+  "changed": [
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaYear_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 354,
+  "rule": "farmTest",
+  "op": "branches swapped",
+  "from": "0 (.ifLe farmGroup (v 1) 1 0)",
+  "to": "(.ifLe farmGroup (v 1) 1 0) 0",
+  "a": 41509,
+  "b": 41538,
+  "changed": [
+   "FarmWagesTaxable"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "farmTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 368,
+  "rule": "semiweekly",
+  "op": "wrong constant",
+  "from": "nextDayFrom",
+  "to": "lookback",
+  "a": 43743,
+  "b": 43754,
+  "changed": [
+   "IsSemiweeklyDepositor"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "semiweekly_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 368,
+  "rule": "semiweekly",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 43761,
+  "b": 43762,
+  "changed": [
+   "IsSemiweeklyDepositor"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "semiweekly_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 368,
+  "rule": "semiweekly",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 43773,
+  "b": 43774,
+  "changed": [
+   "IsSemiweeklyDepositor"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "semiweekly_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 372,
+  "rule": "nextDay",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 44371,
+  "b": 44372,
+  "changed": [
+   "IsNextDayDepositDue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "deposit_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 377,
+  "rule": "withReturn",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 45138,
+  "b": 45139,
+  "changed": [
+   "MayPayWithForm941"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "deposit_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 377,
+  "rule": "withReturn",
+  "op": "branches swapped",
+  "from": "0 (.ifLe smallQuarter (.min (v 0) (v 1)) 0 1)",
+  "to": "(.ifLe smallQuarter (.min (v 0) (v 1)) 0 1) 0",
+  "a": 45138,
+  "b": 45183,
+  "changed": [
+   "MayPayWithForm941"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "deposit_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 391,
+  "rule": "fdap",
+  "op": "wrong constant",
+  "from": "fdapCharity",
+  "to": "niitRate",
+  "a": 47007,
+  "b": 47018,
+  "changed": [
+   "ForeignPersonWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fdap_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 391,
+  "rule": "fdap",
+  "op": "branches swapped",
+  "from": "fdapCharity fdapRate",
+  "to": "fdapRate fdapCharity",
+  "a": 47007,
+  "b": 47027,
+  "changed": [
+   "ForeignPersonWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fdap_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 391,
+  "rule": "fdap",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 47043,
+  "b": 47044,
+  "changed": [
+   "ForeignPersonWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fdap_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 401,
+  "rule": "firpta",
+  "op": "branches swapped",
+  "from": "firptaHome firptaRate",
+  "to": "firptaRate firptaHome",
+  "a": 48545,
+  "b": 48566,
+  "changed": [
+   "ForeignSellerWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "firpta_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 401,
+  "rule": "firpta",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 48594,
+  "b": 48595,
+  "changed": [
+   "ForeignSellerWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "firpta_correct"
+  ]
  }
 ]

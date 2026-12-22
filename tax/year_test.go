@@ -100,3 +100,40 @@ func TestClosing(t *testing.T) {
 		t.Errorf("foreign seller: withheld %v, total %v, %v", c.Withheld, c.Total, err)
 	}
 }
+
+// The unemployment taxes follow their return periods, not the paychecks: nine workers above the wage base owe exactly 9 × $42 of FUTA.
+func TestUnemploymentTaxesByPeriod(t *testing.T) {
+	for _, c := range []struct {
+		wages        Money
+		periods      PayFrequency
+		futa, florid Money
+	}{
+		{36_000_00, Biweekly, 42_00 * 9, 189_00 * 9},
+		{36_000_00, 366, 42_00 * 9, 189_00 * 9},
+		{1_000_00, 52, 6_00 * 9, 27_00 * 9},
+		{200_000_000_00, 1, 42_00 * 9, 189_00 * 9}, // above the range of one paycheck rule only when paid at once
+	} {
+		y, err := ComputePayrollYear(PayrollYearInput{Employees: 9, AnnualWages: c.wages, Frequency: c.periods, ReemploymentRate: 2700})
+		if c.wages > 100_000_000_00 {
+			if err == nil {
+				t.Errorf("a paycheck of %v was accepted", c.wages)
+			}
+			continue
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		var sum Money
+		for _, l := range y.Lines {
+			if l.PaidBy == Business {
+				sum += l.Amount
+			}
+			if want, ok := map[string]Money{"FutaTax": c.futa, "FloridaReemploymentTax": c.florid}[l.Rule]; ok && l.Amount != want {
+				t.Errorf("%v over %d periods, %s: got %v, want %v", c.wages, c.periods, l.Name, l.Amount, want)
+			}
+		}
+		if sum != y.EmployerTax {
+			t.Errorf("lines add up to %v, total says %v", sum, y.EmployerTax)
+		}
+	}
+}

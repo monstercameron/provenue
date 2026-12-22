@@ -25,6 +25,7 @@ var storedForm = []struct {
 	{regexp.MustCompile(` to six decimals; 1,000,000 for`), "; 1 for"},
 	{regexp.MustCompile(` \(1,000,000 is 100%\)`), " (1 is all of it)"},
 	{regexp.MustCompile(` \(1 = yes\)`), ""},
+	{regexp.MustCompile(`, \(`), " ("},
 }
 
 // plainDoc rewrites a description for a number that is not shown the way it is stored. Money and counts need no change.

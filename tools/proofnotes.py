@@ -90,9 +90,9 @@ def main():
                 covered |= hit
                 if any(name.startswith(f + ".") for f in FAMILIES): hit = {"family:" + f for f in FAMILIES if name.startswith(f + ".")}
                 t1, r1 = re.match(r"\*\*(.+?)\*\*(.*)", doc.strip(), re.S).groups()
-                says = re.search(r"Says:\s*(.*?)(?=\n(?:Law|Why|Limits|Covers):|$)", r1, re.S)
+                part = lambda k: re.sub(r"\s+", " ", (re.search(k + r":\s*(.*?)(?=\n\s*(?:Law|Says|Why|Limits|Covers):|$)", r1, re.S) or ["", ""])[1]).strip()
                 for fn in hit:
-                    theorems.setdefault(fn, []).append({"name": name, "title": re.sub(r"\s+", " ", t1).strip().rstrip("."), "says": re.sub(r"\s+", " ", says[1]).strip(), "file": str(rel(p))})
+                    theorems.setdefault(fn, []).append({"name": name, "title": re.sub(r"\s+", " ", t1).strip().rstrip("."), "says": part("Says"), "why": part("Why"), "limits": part("Limits"), "file": str(rel(p))})
             else: lemmas.append(name)
         if not heads and not lemmas: continue
         title = mod[1].strip() if mod else p.stem

@@ -121,7 +121,7 @@ func howComputed(l tax.Line, s whyState) h.Node {
 	r := s.why.Rule
 	items := []h.Item{stack, h.P(para, h.T("The rule “"+r.Title+"” computes "+ruleDoc(r)))}
 	if len(l.Args) == 0 {
-		items = append(items, h.P(para, h.T("This line is a sum over the year. The rule was applied to every paycheck, and the results were added.")),
+		items = append(items, h.P(para, h.T("This line is a sum over the year. The rule was applied to each period, and the results were added.")),
 			h.Dl(ledger, ledgerItem("Yearly amount it was computed on", formatArg(firstUnit(r), nil, l.Base), false), ledgerItem("Sum of the results", l.Amount.String(), true)))
 	} else {
 		items = append(items, argsNode(r, l.Args, s.again))
@@ -193,8 +193,14 @@ func theoremsNode(ts []explain.Theorem) h.Node {
 	}
 	items := []h.Item{plainList}
 	for _, t := range ts {
-		items = append(items, h.Li(quoteItem, h.H4(h3Style, h.T(t.Title)), h.P(para, h.T(capital(sentence(t.Says)))),
-			h.P(cite, h.T("Theorem "), h.Code(code, h.T(t.Name)), h.T(" in "), h.Code(code, h.T(t.File)))))
+		li := []h.Item{quoteItem, h.H4(h3Style, h.T(t.Title)), h.P(para, h.T(capital(sentence(t.Says))))}
+		if t.Why != "" {
+			li = append(li, h.P(para, h.Strong(h.T("Why this was proved: ")), h.T(sentence(t.Why))))
+		}
+		if t.Limits != "" {
+			li = append(li, h.P(para, h.Strong(h.T("Not covered: ")), h.T(sentence(t.Limits))))
+		}
+		items = append(items, h.Li(append(li, h.P(cite, h.T("Theorem "), h.Code(code, h.T(t.Name)), h.T(" in "), h.Code(code, h.T(t.File))))...))
 	}
 	return h.Div(stackTight, h.P(small, h.T("Each statement below was checked by the Lean proof checker for every allowed input, not only for examples.")), h.Ul(items...))
 }

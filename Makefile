@@ -1,4 +1,4 @@
-.PHONY: proofs generate lawcheck notes test compare verify
+.PHONY: proofs generate lawcheck notes test compare portal verify
 LAKE = cd proofs && lake
 proofs:            ## check every proof
 	$(LAKE) build
@@ -16,6 +16,11 @@ test:              ## Go tests, including the printer check
 notes: generate     ## write proofs/PROOF_NOTES.md and fail if a rule or theorem is unexplained
 	python3 tools/proofnotes.py
 	python3 tools/coverage.py
+	go run ./web/gensources
 compare:            ## run 27,071 outside cases (IRS tables, official examples, two open-source calculators)
 	go run ./bench/compare -write
-verify: generate audit lawcheck notes test compare   ## everything
+portal:             ## build the browser program and the server into bin/provenue
+	rm -f web/dist/*.wasm* web/dist/*.js* web/dist/fw-manifest.json
+	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 build --config web/fw.json --profile release --out web/dist
+	go build -tags production -trimpath -o bin/provenue ./cmd/provenue
+verify: generate audit lawcheck notes test compare portal   ## everything

@@ -123,6 +123,10 @@ type PayrollYear struct {
 	Lines       []Line `json:"lines"`
 }
 
+// inRange cuts one employee's pay to the largest amount the paycheck rules accept, $100 million. Both unemployment taxes stop growing at the yearly
+// wage base, far below that, so the cut does not change them.
+func inRange(wages int64) int64 { return min(wages, 100_000_000_00) }
+
 // ComputePayrollYear runs every paycheck of the year for one employee and multiplies by the number of employees. It divides the annual wage over the
 // pay periods without losing a cent: early checks carry the remainder.
 func ComputePayrollYear(in PayrollYearInput) (PayrollYear, error) {
@@ -139,11 +143,13 @@ func ComputePayrollYear(in PayrollYearInput) (PayrollYear, error) {
 	var year PayrollYear
 	each, rest := int64(in.AnnualWages)/n, int64(in.AnnualWages)%n
 	var ytd Money
+	var quarters [4]int64
 	for i := range n {
 		pay := each
 		if i < rest {
 			pay++
 		}
+		quarters[i*4/n] += pay
 		c, err := ComputePaycheck(PaycheckInput{Wages: Money(pay), YTDWages: ytd, Frequency: in.Frequency, W4: in.W4, ReemploymentRate: in.ReemploymentRate})
 		if err != nil {
 			return PayrollYear{}, err
@@ -157,15 +163,39 @@ func ComputePayrollYear(in PayrollYearInput) (PayrollYear, error) {
 			}
 		}
 		year.Withheld += c.Withheld
-		year.EmployerTax += c.EmployerTax
+	}
+	// The two unemployment taxes are not worked out on paychecks: Form 940 covers a year and Form RT-6 a quarter. Adding rounded paychecks could be a
+	// few cents off, so they are computed again on each employee's pay for the period.
+	var b book
+	var state, before int64
+	for _, q := range quarters {
+		state += b.call("FloridaReemploymentTax", inRange(q), before, in.ReemploymentRate)
+		before += q
+	}
+	type total struct {
+		amount int64
+		note   string
+	}
+	period := map[string]total{
+		"FutaTax":                {b.call("FutaTax", inRange(int64(in.AnnualWages)), 0, 0), "Computed on each employee's pay for the year, as on Form 940."},
+		"FloridaReemploymentTax": {state, "Computed on each employee's pay for each quarter, as on Form RT-6."},
+	}
+	if b.err != nil {
+		return PayrollYear{}, b.err
 	}
 	for j := range year.Lines {
 		l := &year.Lines[j]
+		l.Note = "Sum over every paycheck of the year for all employees."
+		if p, ok := period[l.Rule]; ok {
+			l.Amount, l.Note = Money(p.amount), p.note
+		}
+		if l.PaidBy == Business {
+			year.EmployerTax += l.Amount
+		}
 		if err := times(&l.Amount, in.Employees); err != nil {
 			return PayrollYear{}, err
 		}
 		l.Base, l.Args = int64(in.AnnualWages), nil
-		l.Note = "Sum over every paycheck of the year for all employees."
 	}
 	year.Wages = in.AnnualWages
 	for _, m := range []*Money{&year.Wages, &year.Withheld, &year.EmployerTax} {

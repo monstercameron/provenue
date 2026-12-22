@@ -1,0 +1,35 @@
+# Repeats the whole chain from the proofs to the comparison with outside results, on a clean machine.
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - name: Check every proof and list the axioms used
+        run: make proofs audit
+      - name: Print the Go kernel from the proofs
+        run: make generate
+      - name: The committed kernel is exactly what the proofs print
+        run: git diff --exit-code -- kernel
+      - name: Every constant matches its quote in the archived law
+        run: make lawcheck
+      - name: Every rule and theorem is explained
+        run: make notes
+      - name: Go tests
+        run: make test
+      - name: Compare with outside results
+        run: |
+          make compare
+          cat bench/compare/REPORT.md >> "$GITHUB_STEP_SUMMARY"
