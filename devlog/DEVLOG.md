@@ -1173,3 +1173,8 @@ They are held back until version 4 is delivered. Digests:
 1668a74e5210695d747aae02f29ba528300d2eef18e5776584cec0c614de3ec9  people.json
 18760768f44fb59be4090ffd58bbc6c61d284997b138c6f4d12331645b484b2e  check.md
 ```
+
+### 111 · 2026-12-22 15:04:14 · PHASE · Adversarial review 010 started: the rewritten conditions
+
+Reviewer: claude-opus-5-6 in its own checkout; the conditions were rewritten by a model of the other provider. It draws 25 rules with a fixed seed, reads the law first, then our questions, and tries to get wrong amounts
+past the API, also through the procedures that do not ask conditions. Review 009 is answered; no other review waits.
