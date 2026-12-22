@@ -502,9 +502,9 @@ const (
 	nonconformingPlanRate                       = 25_000          // 25 percent — IRC 5000(a)
 	pensionLumpWithholdRate                     = 10_000          // 10 percent — IRC 3405(b)(1)
 	pensionRolloverWithholdRate                 = 20_000          // 20 percent — IRC 3405(c)(1)(B)
-	railroadTier2Employee                       = 4_900           // 4.9 percent — IRC 3201(b), 3241; 90 FR 53444
-	railroadTier2Employer                       = 13_100          // 13.1 percent — IRC 3221(b), 3241; 90 FR 53444
-	railroadTier2Representative                 = 13_100          // 13.1 percent — IRC 3211(b), 3241; 90 FR 53444
+	railroadTier2Employee                       = 4_900           // 4.9 percent — IRC 3201(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)
+	railroadTier2Employer                       = 13_100          // 13.1 percent — IRC 3221(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)
+	railroadTier2Representative                 = 13_100          // 13.1 percent — IRC 3211(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)
 	railroadTier2Base                           = 13_710_000      // $137,100 — IRC 3231(e)(2)(B)(ii); SSA notice for 2026
 	householdWagesFrom                          = 300_000         // $3,000 — IRC 3121(a)(7)(B), (x); IRS Pub. 15 (2026)
 	householdFutaQuarterFrom                    = 100_000         // $1,000 — IRC 3306(a)(3); IRS Pub. 15 (2026), sec. 14

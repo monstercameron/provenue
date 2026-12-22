@@ -1111,7 +1111,7 @@ func localRoomTaxes(rent, place int64) int64 {
 //   - singleItem: Is this a single item of tangible property, or items sold together that are normally sold in bulk or form one working unit? (0 No, 1 Yes)
 //
 // Applies only if:
-//   - The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine (s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026))
+//   - The sales record is for a general-rate retail sale, outside electricity, new mobile homes and coin-operated amusement machines. (Fla. Stat. § 212.05(1)(a)1.a.)
 func MiamiDadeSalesTax(price, singleItem int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeSalesTax", "price", price, 0, 1_000_000_000_000}
@@ -3230,7 +3230,7 @@ func localBusinessTaxTransferFee(tax, localFee int64) int64 {
 //   - singleItem: Is this a single item of tangible property, or items sold together that are normally sold in bulk or form one working unit? (0 No, 1 Yes)
 //
 // Applies only if:
-//   - The state taxes this sale at its general rate of 6%: it is not electricity, a new mobile home or the use of a coin-operated amusement machine (s. 212.05(1)(e)1.c., (h), (n), Fla. Stat. (2026))
+//   - The sales record is for a general-rate retail sale, outside electricity, new mobile homes and coin-operated amusement machines. (Fla. Stat. § 212.05(1)(a)1.a.)
 func MiamiDadeSalesTaxCountyPart(price, singleItem int64) (int64, error) {
 	if price < 0 || price > 1_000_000_000_000 {
 		return 0, &RangeError{"MiamiDadeSalesTaxCountyPart", "price", price, 0, 1_000_000_000_000}

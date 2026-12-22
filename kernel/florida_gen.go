@@ -1739,7 +1739,9 @@ func floridaLeaseholdTaxPayment(tax, month, returnMonth int64) int64 {
 //   - service: Kind of service (0 Most services, 1 Landline phone in a private home, 2 Direct-to-home satellite)
 //
 // Applies only if:
-//   - The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged (s. 202.125(2) to (4), Fla. Stat. (2026))
+//   - The customer is neither the US government nor a federal agency and has presented no federal immunity certificate. (Fla. Stat. § 202.125(2))
+//   - No Florida government body pays this bill directly to the provider. A reimbursed employee pays personally. (Fla. Stat. § 202.125(3))
+//   - No section 501(c)(3) home for the aged, school or religious institution is buying, and no such place of worship is selling. (Fla. Stat. § 202.125(4))
 //   - The customer does not pay the tax directly to the state with a direct-pay permit for calls from other states, for which the yearly tax is limited (s. 202.12(3), Fla. Stat. (2026))
 func FloridaCommunicationsTax(charge, service int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
@@ -1775,7 +1777,9 @@ func floridaCommunicationsTax(charge, service int64) int64 {
 //   - localRate: Total local rate per 100,000 for the service address on the date of the bill, from the Department of Revenue's address table (5.72% is 5720). Rates change every January (per 100,000: 1% is 1000)
 //
 // Applies only if:
-//   - The customer is not a government body, an exempt religious or educational institution or an exempt home for the aged (s. 202.125(2) to (4), Fla. Stat. (2026))
+//   - The customer is neither the US government nor a federal agency and has presented no federal immunity certificate. (Fla. Stat. § 202.125(2))
+//   - No Florida government body pays this bill directly to the provider. A reimbursed employee pays personally. (Fla. Stat. § 202.125(3))
+//   - No section 501(c)(3) home for the aged, school or religious institution is buying, and no such place of worship is selling. (Fla. Stat. § 202.125(4))
 func FloridaLocalCommunicationsTax(charge, localRate int64) (int64, error) {
 	if charge < 0 || charge > 1_000_000_000_000 {
 		return 0, &RangeError{"FloridaLocalCommunicationsTax", "charge", charge, 0, 1_000_000_000_000}
@@ -3057,9 +3061,9 @@ func miamiDadeLakeBeltFee(tons int64) int64 {
 	return halfUp(tons*flLakeBeltRate, microsPerCentHundredths)
 }
 
-// FloridaEvergladesFarmTax computes the yearly tax on farming land in the Everglades Agricultural
-// Area, per acre. A part of an acre counts as a whole one. It is on the property tax notice mailed in
-// November.
+// FloridaEvergladesFarmTax computes the gross yearly schedule per acre in the Everglades Agricultural
+// Area before incentive credits, relief or deferral. A part of an acre counts as a whole one. It is on
+// the property tax notice mailed in November.
 //
 // Law: s. 373.4592(6), Fla. Stat. (2026)
 //

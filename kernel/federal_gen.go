@@ -4372,7 +4372,7 @@ func railroadTier1Employer(wages, ytdWages, year int64) int64 {
 
 // RailroadTier2 computes tier 2 tax on railroad compensation up to the annual old-law base.
 //
-// Law: IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444
+// Law: IRC 3201(b), 3211(b), 3221(b), 3241; 90 FR 53444 (2026), 91 FR 73872 (2027)
 //
 // Arguments:
 //   - wages: Covered railroad compensation in this paycheck (cents)
@@ -5537,8 +5537,9 @@ func heavyVehicleAnnualTax(weight int64) int64 {
 	return 0
 }
 
-// HeavyVehicleUseTax computes the unpaid use tax for one vehicle in the July-to-June tax period. A
-// negative balance requires a separate refund claim.
+// HeavyVehicleUseTax computes the first-use amount for one vehicle in a July-to-June period, before
+// any later increase in weight. If mileage suspension ends, use the original first-use month. A refund
+// needs a separate claim.
 //
 // Law: IRC 4481(a), (c), 4483(d), (e); 26 CFR 41.4481-1(c); Instructions for Form 2290 (Rev. July
 // 2026), Tables I and II
@@ -5674,7 +5675,8 @@ func heavyTruckPartsTax(partsAndLabor int64) int64 {
 
 // HighwayTireTax computes the manufacturer's or importer's tax on highway tires rated for more than
 // 3,500 pounds: 9.45 cents for each 10 pounds of rated load above that, or half for bias ply and most
-// super single tires. This estimate assumes proportional tax on partial ten-pound units.
+// super single tires. The sources do not settle partial ten-pound units. We prorate them. At 3,501
+// pounds one standard tire costs 1 cent here and zero counting only full units.
 //
 // Law: IRC 4071(a); Instructions for Form 720, IRS Nos. 108, 109, 113
 //
@@ -5937,13 +5939,13 @@ func coalTax(tons, price, mine int64) int64 {
 	return min(halfUp(tons*unitRate, microsPerCentHundredths), halfUp(price*coalPriceCapRate, rateScale))
 }
 
-// VaccineTax computes the manufacturer's or importer's tax of 75 cents a dose for each taxable vaccine
-// contained in the dose (MMR contains three).
+// VaccineTax computes the gross tax before credits, at 75 cents per whole dose for each listed vaccine
+// in it (MMR contains three).
 //
 // Law: IRC 4131(b)
 //
 // Arguments:
-//   - doses: Doses sold (whole number)
+//   - doses: Whole doses sold or used before returns or destruction credits (whole number)
 //   - vaccines: Taxable vaccines combined in one dose (whole number)
 func VaccineTax(doses, vaccines int64) (int64, error) {
 	if doses < 0 || doses > 10_000_000_000 {
