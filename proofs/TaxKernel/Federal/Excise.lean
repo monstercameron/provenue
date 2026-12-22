@@ -840,10 +840,10 @@ def sport : Rated :=
     per := rateScale }
 def rod : Rule :=
   { fn := "FishingRodTax", title := "Fishing rod tax", jur := "federal", cat := "excise"
-    records := ["fed-sport-fishing-archery"], cite := "IRC 4161(a)(1)(A), (B)"
-    doc := "the tax on fishing rods and poles sold at one price: 10% of the price of each, at most $10 each."
-    inputs := [amt "price" "Sale price of one rod or pole" 1000000000, whole "rods" "Number of rods or poles at that price" 100000000]
-    body := .min (atRate (v 0) fishingRate) rodCap * v 1 }
+    records := ["fed-sport-fishing-archery"], cite := "IRC 4161(a)(1)(A), (B) and 26 CFR 301.6313-1"
+    doc := "the tax on a sale of equally priced rods or poles. Apply 10% up to $10 per article and round the sale total once."
+    inputs := [amt "price" "Taxable price of one rod or pole including accompanying parts and accessories" 1000000000, whole "rods" "Rods or poles in this sale, all at that price" 100000000]
+    body := halfUp.app [.min (v 0 * fishingRate) (rodCap.e * rateScale) * v 1, rateScale] }
 def arrowShaft : Rule :=
   { fn := "ArrowShaftTax", title := "Arrow shaft tax", jur := "federal", cat := "excise"
     records := ["fed-sport-fishing-archery"], cite := "IRC 4161(b)(2); Rev. Proc. 2025-32, sec. 4.43 and Rev. Proc. 2026-35"
@@ -851,15 +851,21 @@ def arrowShaft : Rule :=
     inputs := [whole "shafts" "Arrow shafts sold", choice "year" "Calendar year of sale" ["2026", "2027"]]
     body := .letE "rate" (.ifEq (v 1) 0 shaftRate arrow27) <| halfUp.app [v 0 * v 2, ucentsPerCent] }
 
-/-- **Fishing rods: 10% of each rod's price, never more than $10 a rod.**
-Law: IRC 4161(a)(1)(B): the tax "on any fishing rod or pole shall not exceed $10".
-Says: the tax is the number of rods times the smaller of $10 and the nearest cent to 10% of one rod's price; the maximum is reached at a price of $99.95 after rounding, exactly $100 before.
-Why: the cap is per rod. Applying it to an invoice total would cut the tax on a shipment to $10. -/
+/-- **Fishing rods carry a $10 cap each. Round the sale once.**
+Law: IRC 4161(a)(1)(A) and (B) impose 10 percent up to $10 per rod or pole. Under 26 CFR 301.6313-1, "Fractional parts of a cent shall not be disregarded in the computation of taxes."
+Says: cap each exact tax at $10, multiply by the count and take the nearest cent, halves up. One rod reaches a rounded $10 at $99.95, but two at that price cost $19.99 in tax.
+Why: rounding each $90.04 rod to $9 loses 40 cents on a sale of 100.
+Limits: one taxable price throughout the sale. Averaging different prices can move individual rods across the cap. The rule gives a standalone sale amount, without combining sales on a return. -/
 theorem rod_correct (p n : Int) :
-    (∃ t, Nearest t (p * 10000) 100000 ∧ rod.run [p, n] = min t 1000 * n) ∧ (rod.run [p, 1] = 1000 ↔ 9995 ≤ p) := by
-  have e : ∀ n, rod.run [p, n] = min ((p * 10000 + 100000 / 2) / 100000) 1000 * n := fun _ => rfl
-  refine ⟨⟨(p * 10000 + 100000 / 2) / 100000, halfUp_nearest _ 100000 (by decide), e n⟩, ?_⟩
-  rw [e]; omega
+    Nearest (rod.run [p, n]) (min (p * 10000) (1000 * 100000) * n) 100000 ∧
+    (rod.run [p, 1] = 1000 ↔ 9995 ≤ p) := by
+  refine ⟨halfUp_nearest _ 100000 (by decide), ?_⟩
+  show (min (p * 10000) (1000 * 100000) * 1 + 100000 / 2) / 100000 = 1000 ↔ _
+  omega
+
+theorem rod_sale_examples :
+    rod.run [9004, 100] = 90040 ∧ rod.run [9995, 2] = 1999 ∧
+    rod.run [10001, 2] = 2000 ∧ rod.run [1000000000, 100000000] = 100000000000 := by decide +kernel
 
 def pistolRate : Param := ⟨"pistolRate", 10000, "rate", "10 percent", "IRC 4181", irc "4181", "Articles taxable at 10 percent— Pistols. Revolvers."⟩
 def gunRate : Param := ⟨"otherFirearmRate", 11000, "rate", "11 percent", "IRC 4181", irc "4181", "Articles taxable at 11 percent— Firearms (other than pistols and revolvers). Shells, and cartridges."⟩
@@ -1000,7 +1006,7 @@ def betting : Rule :=
   { fn := "WageringOccupationalTax", title := "Occupational tax on accepting wagers", jur := "federal", cat := "excise"
     records := ["fed-wagering-occupational"], cite := "IRC 4411, 4901(b); Form 11-C (Rev. December 2017), line 2"
     doc := "the yearly tax (July to June) on each person who accepts wagers, on their own account or for someone else: $50 if all wagers are authorized by state law, otherwise $500. In the first year only the remaining months count, and a fraction of a cent is dropped as in the table of Form 11-C."
-    inputs := [whole "persons" "Principals and agents who accept wagers" 1000000, ⟨"months", "count", 1, 12, "Months from the month of starting through June: 12 for July or a renewal, 1 for June"⟩, choice "legality" "Are all wagers authorized under state law?" ["Authorized", "Not authorized"]]
+    inputs := [whole "persons" "Separate Form 11-C filers with the same starting month and rate" 1000000, ⟨"months", "count", 1, 12, "Months from the month of starting through June: 12 for July or a renewal, 1 for June"⟩, choice "legality" "Are all wagers authorized under state law?" ["Authorized", "Not authorized"]]
     body := .letE "yearly" (.ifEq (v 2) 0 bettingLegal bettingOther) <| v 3 * v 1 / 12 * v 0 }
 
 theorem betting_eval (n m : Int) : betting.run [n, m, 0] = 5000 * m / 12 * n ∧ betting.run [n, m, 1] = 50000 * m / 12 * n := ⟨rfl, rfl⟩
