@@ -574,7 +574,7 @@
    }
   ],
   "edge_cases": [
-   "The $400 test is applied after the 92.35% factor (Schedule SE line 4c), so profit of $433.13 is the first cent-level amount that is taxed: 0.9235 * 433.13 = 400.0. The statute defines the factor as 1 minus half the sum of the rates: 1 - (0.124 + 0.029)/2 = 0.9235 exactly.",
+   "The $400 test is applied after the 92.35% factor (Schedule SE line 4c), so profit of $433.14 is the first cent-level amount that is taxed: 0.9235 * 433.14 = 400.00479. (Corrected 2026-12-22: this note first said $433.13, but 0.9235 * 433.13 = 399.995555, which is below $400. The error went from here into a rule; see research/process/se400/.) The statute defines the factor as 1 minus half the sum of the rates: 1 - (0.124 + 0.029)/2 = 0.9235 exactly.",
    "Farm and nonfarm optional methods ($7,560 cap in the archived instructions, which are the edition on irs.gov on 2026-12-22) are left out.",
    "If FICA wages reach $184,500 only the 2.9% applies."
   ],
@@ -4330,7 +4330,7 @@
   "applies_when": "Coverage is not offered to at least 95% of full-time employees (all but the greater of 5% or 5) in a month and one of them gets a premium tax credit",
   "not_when": "not a large employer",
   "effective": "months in calendar year 2026",
-  "next_change": "2027 dollar amounts were not found on irs.gov on 2026-12-22.",
+  "next_change": "2027: $3,780 a year (section 4980H(c)(1)), archived in law/federal/pubs/irb-2026-22.txt. (Corrected 2026-12-22: this record first said that the 2027 amounts were not to be found; they are in the Internal Revenue Bulletin.)",
   "parameters": {
    "annual_amount": {
     "value": 3340,

@@ -601,3 +601,114 @@ What this means for the question of the project:
 - The reviewer also counts a description that would lead a user to a wrong entry. That is stricter than "wrong calculation", and it is the right standard for a tool that people use.
 
 Next: a field `assumes` for every rule, shown in the Go comment, the API and the portal; repairs of the 20 rules; then the same check for the rules that were not in the sample. README says all this now.
+
+### 057 · 2026-12-22 11:51:00 · DECISION · Process version 2: a blind list of facts, a second specification in Lean, one theorem that fixes the answer, visible marks
+
+The project owner's second critique: a proof cannot reach the law; the code matches the specification only where a theorem allows one answer; the app around the rules is mostly unproved. Proposed: write each specification twice and let Lean prove them equal, professional review of plain-English cases, official answers, clause-by-clause structure with explicit exemptions, recorded ambiguities, visible status.
+
+Adopted, with one addition that our own data forced. The second specifications of the 20 hard rules found no missing condition, and then review 003 found missing conditions in 20 of 40 other rules. The second author had been given **our list of inputs**. Whoever gets the inputs inherits the blind spots. So step 1 is now a list of facts and conditions that the second author writes from the law with nothing but the name of the tax and the citation.
+
+Started now:
+- 7 authors of another provider (`gpt-6.3-astra`, `gpt-6.2-sol`) write blind fact lists for the 322 rules that review 003 did not touch.
+- `Condition` as a typed field of a rule with citation and quote; the portal asks before it shows an amount (review 003 repairs).
+- A registry of theorems that fix the answer. An audit follows the definitions and rejects a "specification" that reaches our rule or our constants.
+- Test case: would this have caught the $400 self-employment error? Five fresh authors specify that tax from sections 1401 and 1402 alone. They are not told what to look for, but they are asked for the smallest taxed profit, which is part of the process and a hint. The two judges of the law-change experiment also wrote this rule blind.
+
+Rejected: an `assumes` text field on each rule, which the lead had ordered half an hour earlier. A sentence in a description is what failed.
+
+Not possible for agents: the review by a tax professional. The package for it is ready in `research/professional-review/`.
+
+### 058 · 2026-12-22 11:52:00 · RESULT · GitHub Pages site merged
+
+`make site` writes 374 pages (4.9 MB, no Wasm) in about one second; built by a sub-agent from 11:25 to 11:51 (`research/notes-site.md`). A page for the report is kept free and fills itself when `docs/REPORT.md` exists. The home page leads with the measured cost and with review 003. The tests fail when a page states a number that the results no longer support. They cannot notice a new finding: a person has to reread the home page.
+
+### 059 · 2026-12-22 11:57:02 · RESULT · The business demo is merged; the demo page of the site now opens it
+
+`demo/` (3,887 lines with tests) was written by one agent in 27 minutes. An invented company with 50 employees goes through October to December 2026: hire, price, van, payroll, property tax, late return, year end. Each decision asks some of 26 kernel rules through one door (`demo/engine/ask.go`) that records question and answer.
+
+Checked before the merge: `make demo` (9,834,344 bytes, 2,407,694 with gzip), `make site` (374 pages, links checked), `go vet` and `go test` for both. The agent clicked the main path in headless Chrome at 1280 and 360 pixels.
+
+What it says about the main question: `research/notes-demo.md` lists eight wrong uses of proved rules that were avoided and eight bugs that were made. **No rule failed. All mistakes were in the choice of the question, the numbers passed to the rule, or the bookkeeping around it.** One example: the October sales tax bill also counted September; the engine noticed because it recalculates each bill before paying it. This is one program by one agent, an example and not a measurement.
+
+Changed in the merge: the page "Demo" of the site described the portal; it now describes the demo first and the portal second.
+
+### 060 · 2026-12-22 11:58:22 · RESULT · The $400 trial: four of five blind specifications expose the old error, the fifth repeats it
+
+Owner's question: would the new process have caught the $400 self-employment error before the control group did?
+
+Five agents (GPT-6.3 Astra, GPT-6.2 Sol, Claude Sonnet 5.6, Claude Opus 5.6, Claude Haiku 5.5) wrote facts, a Lean specification and examples from 26 U.S.C. 1401, 1402, 6313 and the yearly notice. All started about 11:49; the last finished at 11:57. `research/process/se400/run.sh` compares them with the old and the current rule.
+
+- Authors 1 to 4: first taxed profit $433.14. Old rule refuted at 43313 cents: 6120 against 0.
+- Author 5: first taxed profit $433.13, **the same error as ours**. A single weak second author would have confirmed a wrong rule with a machine-checked proof.
+- Current rule: proved equal to the specifications of authors 2 and 4 for all profits and wages of zero or more (axioms: propext, Classical.choice, Quot.sound). It differs by at most one cent from authors 1 and 3 on 20,000 profits, because they round the two parts of the tax separately.
+
+Changes: `proofs/PROCESS.md` now compares the lists of doubtful points and asks for two second authors from two providers where there is a threshold or a rounding step. Two entries in `proofs/AMBIGUITIES.md`.
+
+Weakness: the lead knew the error when writing the task, and the task asks about rounding and for the threshold to the cent. This shows that the process can work, not how often it does.
+
+### 061 · 2026-12-22 11:58:50 · RESULT · 396 new visible faults in the proved rules, none missed
+
+`python3 bench/mutation/lean.py -j 4 -max 60 -unseen lean.json lean-first-run.json`: 456 faults that are in neither earlier run, 45 did not compile, 15 changed no probed answer, 396 were visible, 396 were rejected by a theorem. First run on the unrepaired theorems: 17 of 1,323 missed. With no miss in 396, the true share of missed faults of these kinds is below about 0.8% with 95% confidence, if the sample is seen as random (it is capped at 60 per file, so small files weigh more).
+
+This measures whether the theorems pin down the rules. It says nothing about whether the rules are the law: review 003 found problems in 20 of 40 random rules that all pass this check.
+
+### 062 · 2026-12-22 12:07:51 · RESULT · Strong conventional tests miss no planted fault; on this measure they equal the proofs
+
+One agent built `bench/control/strongtest` (181 tests, about 3.18 million comparisons, 2 to 4 s) between 11:23 and 12:03: 8 minutes of writing, 29 minutes of running faults. Planted: 435 in version A, 481 in B. Real faults 410 and 459, missed 0 and 0. The quick tests missed 28 and 39 of the same faults. 43 further faults by hand were all caught. Details: `bench/control/STRONG.md`.
+
+**This removes an advantage that earlier entries suggested for proofs.** The strong author had seen the planter and the list of missed faults; so had we when we repaired the theorems (17 of 1,323 missed at first, then none).
+
+README and site now say: on this measure proofs show no advantage over good tests. The site's own test refused the README until its text was changed too.
+
+Correction to the research record `fed-self-employment-tax`: it still says that $433.13 is the first taxed profit. It is $433.14. Both ordinary versions, the strong tests, both judges and four of five blind authors say so. To be corrected after the experiment, together with the 2027 amount of section 4980H; participants cannot see the record.
+
+### 063 · 2026-12-22 12:07:51 · DECISION · Law-change experiment: starting packages frozen, runs start
+
+Starting packages: P (Lean rules, printed Go), Sa and Sb (versions A and B with the strong tests). The strong suite was adapted to the fixed interface; details in `DESIGN.md`. All three get the same 31 documents and the same 16 extra 2026 documents that the checks need.
+
+Preflight, in a namespace without network and with this repository hidden: `./check -v` passes for all three. Scored against the frozen answers, all three have 0 wrong functions under 2026 law, the same 5 wrong for 2027 and the same 6 wrong for the invented act. So both arms start equal.
+
+Decided before the first run: at most four runs at a time, in the drawn order; participants write their report to a file, so that the lead does not learn the act from a last message; checksums of the three packages are in `frozen.sha256`. The package sources will be published after the last run.
+
+### 064 · 2026-12-22 12:10:00 · RESULT · Blind fact lists for 322 rules: 766 conditions and 1,632 exceptions from the law
+
+Seven agents that had not seen our rules listed what the law makes each of 322 rules depend on. Saved in `research/facts/`. `python3 tools/factcheck.py`: 322 rules, 3,761 quotes, 0 not found (three quotes are inside the zipped U.S. Code; the checker was extended for that). Four authors had left out the leading `law/` in paths; added by script.
+
+For scale: our 363 rules had no field for a condition at all until today. The lists name 766 conditions and 1,632 exceptions. Many will be out of scope or already in an input's description; the comparison will tell. It starts when the typed conditions are merged.
+
+### 065 · 2026-12-22 12:13:39 · RESULT · The 20 rules of review 003 are repaired; conditions are data with a quote, and the portal asks them
+
+Merged from an agent that worked 11:49 to 12:09. Every point was checked against the archived law; none was rejected (19 accepted, one in part; points 20 to 23 about scenarios stay open). `make verify` exits 0: 364 rules, 416 headline theorems, 0 lawcheck problems, 62 quoted conditions. The agent altered all 62 quotes as a test; the checker reported all 62.
+
+The portal now asks each condition as a yes/no question with no preset answer and shows an amount only if all are yes. The pages of the site list the conditions, or say that none are recorded and that this does not mean that there are none.
+
+Found while repairing, not in the review: two more rules used one value where the law uses two (`SelfDealingTax`, `SelfDealingManagerTax`), and a 14% line was missing in `ForeignPersonWithholding`.
+
+Cost for callers: `FloridaCorporateInstallment` got a third input. The demo calls rules by name with a list of numbers, so the compiler did not notice; 13 of its tests failed at once with "got 2 arguments, want 3". The calculator is safe because it reads the list of inputs.
+
+### 066 · 2026-12-22 12:13:39 · PROBLEM · The temporary disk of the machine reached its quota during the first experiment runs
+
+At 12:11 a Go build of the lead failed with `disk quota exceeded` on `/tmp`. The four running participants work on the same disk. Their logs contain no such message up to 12:12, so they were not hit. The lead deleted its own old experiment copies and the not yet started run directories (they are made again from the frozen packages before each start), and moved its own builds to another disk. Every run's log is searched for this error before it is scored; a run that was hit counts as a machine fault and is replaced, as the design says.
+
+### 067 · 2026-12-22 12:18:34 · RESULT · The decisions of the business layer are proved; the move found a wrong rounding of the employer's payroll taxes
+
+Merged from one agent, 11:24 to 12:12. Which tax applies, for which period, for which place, and what a total adds up are now data in Lean (`proofs/TaxKernel/Business`, about 2,650 lines) and are printed into `kernel/plan_gen.go` and `places_gen.go`. 42 new headline theorems. After the merge: 380 rules, 458 headline theorems, 1,807 constants with quotes, 62 conditions, axioms only the standard three.
+
+**Bugs found in the old Go layer:**
+1. The employer's share of Social Security and Medicare was rounded for each paycheck and multiplied by the headcount. The Instructions for Form 941 tax the wages of all employees for the quarter. Café example: $23,807.94 became $23,808.00 and $5,567.90 became $5,568.00. 1,000 employees at $5,000.90 a week: Medicare $72,280.00 became $72,513.07.
+2. A request without `area` was read as row 0, the City of Miami.
+3. A hotel room or meal without a place was taxed as "elsewhere in the county" (13% instead of 14% for a room in Miami Beach).
+4. Groups of one employer could have different Florida unemployment rates.
+
+The outside comparison had not shown the first: it compares single paychecks. What found it was the need to write a period and a source for every tax, not a proof that failed. The agent suspected it from the lead's order, so it is not a blind finding.
+
+Merge problems: the demo called two things that changed (`YearInput.Area` is a label now; `tax.Sum` is gone, because it allowed adding up estimates). The compiler found both.
+
+Still ordinary code: the calendar of due dates (75 lines), the mapping of request names, the demo. 301 of 380 rules have neither an outside result nor a second specification.
+
+### 068 · 2026-12-22 12:21:25 · FINDING · Two wrong statements in our own research records corrected
+
+Both are in `research/federal.json` and were made on the first morning, before any proof.
+1. The note on the $400 test for self-employment tax said that $433.13 is the first profit that is taxed. 0.9235 x 433.13 = 399.995555, so it is $433.14. The rule had already been corrected (`research/process/se400/`); the record from which the error came had not.
+2. The record on the ACA employer payment said that no 2027 amount was to be found. It is $3,780, in the Internal Revenue Bulletin 2026-22, which is archived. The preparation of the law-change experiment found it.
+The old statements stay visible in the correction.

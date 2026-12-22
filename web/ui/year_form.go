@@ -2,6 +2,7 @@ package ui
 
 import (
 	"context"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -62,13 +63,14 @@ type yearForm struct {
 	ownerIncome, ownerSalary *numField
 }
 
+// newYearForm fills the form. An area that is not in the list is left unchosen (slices.Index gives -1), so that the reader has to pick one.
 func newYearForm(in tax.YearInput, areas []string) *yearForm {
 	f := &yearForm{areas: areas, entity: rx.New(string(in.Entity)), service: rx.New(in.ServiceBusiness),
 		revenue: moneyField(int64(in.Revenue)), expenses: moneyField(int64(in.Expenses)), multiState: rx.New(in.MultiState != nil),
 		hasPeople: rx.New(len(in.Payroll) > 0), teams: rx.NewEqual[[]*team](nil, nil), rate: reemploymentField(newEmployerRate), coverage: rx.New(in.OffersCoverage),
 		goods: moneyField(int64(in.TaxableGoods)), rooms: moneyField(int64(in.RoomSales)), food: moneyField(int64(in.FoodSales)),
 		place: rx.New(string(in.Place)), inHotel: rx.New(in.InHotel), alcohol: rx.New(in.ServesAlcohol), lastYear: moneyField(int64(in.RevenueLastYear)),
-		area: newChoiceField(areaLabels(areas), in.Area), property: moneyField(int64(in.RealProperty)), equipment: moneyField(int64(in.Equipment)),
+		area: newChoiceField(areaLabels(areas), int64(slices.Index(areas, in.Area))), property: moneyField(int64(in.RealProperty)), equipment: moneyField(int64(in.Equipment)),
 		ownerStatus: newChoiceField(ownerStatuses, in.OwnerStatus), ownerIncome: moneyField(int64(in.OwnerOtherIncome)), ownerSalary: moneyField(int64(in.OwnerWages))}
 	var m tax.Factors
 	if in.MultiState != nil {
@@ -87,7 +89,7 @@ func newYearForm(in tax.YearInput, areas []string) *yearForm {
 	return f
 }
 
-// areaLabels writes out the one abbreviation in the county's list.
+// areaLabels are the names shown for the areas, in the same order. It writes out the one abbreviation in the county's list.
 func areaLabels(areas []string) []string {
 	out := make([]string, len(areas))
 	for i, a := range areas {
@@ -207,7 +209,7 @@ func (f *yearForm) input() tax.YearInput {
 		TaxableGoods: money(f.goods), RoomSales: money(f.rooms), FoodSales: money(f.food), Place: tax.Place(f.place.Peek()),
 		RealProperty: money(f.property), Equipment: money(f.equipment)}
 	if f.asksArea() {
-		in.Area = f.area.value()
+		in.Area = f.areas[f.area.value()]
 	}
 	if f.usesFactors() {
 		n := f.factors

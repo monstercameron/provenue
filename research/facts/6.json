@@ -1,0 +1,2636 @@
+[
+  {
+    "id": "FloridaBasinFarmTax",
+    "amount": [
+      {
+        "fact": "The annual tax is $1.80 per acre.",
+        "cite": "§ 373.4592(7)(c)3.",
+        "file": "law/florida/statutes/txt/ch373.txt",
+        "quote": "$1.80 per acre"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The real property is within the legally defined C-139 Basin and classified agricultural under chapter 193, or the taxpayer holds a qualifying agricultural interest in government land there.",
+        "cite": "§ 373.4592(7)(a)",
+        "file": "law/florida/statutes/txt/ch373.txt",
+        "quote": "All real property located within the C-139 Basin that is classified as agricultural"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A leasehold or other interest in qualifying federal or state land can be taxable even without formal agricultural classification.",
+        "cite": "§ 373.4592(7)(a)2.",
+        "file": "law/florida/statutes/txt/ch373.txt",
+        "quote": "whether or not such property is actually classified as agricultural"
+      },
+      {
+        "statement": "Qualifying vegetable acreage can defer payment one year after a qualifying emergency or disaster declaration.",
+        "cite": "§ 373.4592(7)(d)1.",
+        "file": "law/florida/statutes/txt/ch373.txt",
+        "quote": "shall be deferred for a period of 1 year"
+      },
+      {
+        "statement": "Vegetable classification requires at least eight months of qualifying use in the preceding period ending September 30 and application before July 1.",
+        "cite": "§ 373.4592(7)(d), (d)3.",
+        "file": "law/florida/statutes/txt/ch373.txt",
+        "quote": "prior to July 1 for classification"
+      },
+      {
+        "statement": "All deferred amounts come due in the first year the land ceases to be subject to the tax.",
+        "cite": "§ 373.4592(7)(d)2.",
+        "file": "law/florida/statutes/txt/ch373.txt",
+        "quote": "all deferred amounts must be included on the tax notice"
+      },
+      {
+        "statement": "The C-139 Annex joins the basin beginning with the first certified roll after the district issues permits allowing its drainage into the basin.",
+        "cite": "§ 373.4592(16)(c)",
+        "file": "law/florida/statutes/txt/ch373.txt",
+        "quote": "commencing with the next C-139 agricultural privilege tax roll certified after issuance of such permits"
+      }
+    ],
+    "payer": "The affected owner or holder of the agricultural interest owes it. The county tax collector collects it and remits to the South Florida Water Management District.",
+    "period": "Annual per parcel or qualifying interest, on the November roll. Government-land interests are payable by the following April 1.",
+    "dates": "$1.80 per acre for November notices beginning in 2014, including 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel-level certified C-139 roll and any applicable disaster declaration and classification decision, and district permits establishing when the C-139 Annex entered the certified roll."
+    ]
+  },
+  {
+    "id": "FloridaCitrusAssessmentByWeight",
+    "amount": [
+      {
+        "fact": "One standard-box equivalent is 85 pounds of grapefruit, 90 pounds of oranges or citrus hybrids, or 95 pounds of tangerines.",
+        "cite": "§ 601.15(3)(b)",
+        "file": "law/florida/statutes/txt/ch601.txt",
+        "quote": "Grapefruit, 85 pounds. 2. Oranges, 90 pounds. 3. Tangerines, 95 pounds. 4. Citrus hybrids, 90 pounds."
+      },
+      {
+        "fact": "The budget shows 5 cents for fresh oranges and 12 cents for processed oranges per box in 2025–26 actual and 2026–27 proposed.",
+        "cite": "Department of Citrus 2026–27 Schedule of Tax Rates",
+        "file": "law/florida/pubs/citrus_budget_2026-27.txt",
+        "quote": "Processed 12.0 12.0 12.0 12.0 12.0 12.0 25.0"
+      },
+      {
+        "fact": "The budget shows 7 cents per box for domestic grapefruit or specialty citrus, fresh or processed, for both seasons.",
+        "cite": "Department of Citrus 2026–27 Schedule of Tax Rates",
+        "file": "law/florida/pubs/citrus_budget_2026-27.txt",
+        "quote": "Processed 7.0 7.0 7.0 7.0 7.0 7.0 36.0"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The fruit is grown in Florida and enters the primary channel of trade in Florida.",
+        "cite": "§ 601.15(3)(a)",
+        "file": "law/florida/statutes/txt/ch601.txt",
+        "quote": "citrus fruit grown and placed into the primary channel of trade in this state"
+      },
+      {
+        "statement": "The fruit is purchased, acquired, or handled on a weight basis.",
+        "cite": "§ 601.15(3)(b)",
+        "file": "law/florida/statutes/txt/ch601.txt",
+        "quote": "Whenever citrus fruit is purchased, acquired, or handled on a weight basis"
+      },
+      {
+        "statement": "Fresh fruit is sold or delivered for shipment, or fruit for processing is accepted at the plant.",
+        "cite": "§ 601.03(31)",
+        "file": "law/florida/statutes/txt/ch601.txt",
+        "quote": "when it is sold or delivered for shipment in fresh form or when it is received and accepted at a canning"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Noncommercial domestic consumption at the producing premises is exempt.",
+        "cite": "§ 601.15(3)(c)",
+        "file": "law/florida/statutes/txt/ch601.txt",
+        "quote": "noncommercial domestic consumption on the premises where produced"
+      },
+      {
+        "statement": "Absent agreement on a new assessment, the prior rate remains until the commission approves a new one.",
+        "cite": "§ 601.15(3)(e)",
+        "file": "law/florida/statutes/txt/ch601.txt",
+        "quote": "the assessment for the previous year shall remain in effect"
+      },
+      {
+        "statement": "Imports are subject to a separate regime that may assess one-third of the applicable box rate.",
+        "cite": "Department of Citrus 2026–27 Schedule of Tax Rates",
+        "file": "law/florida/pubs/citrus_budget_2026-27.txt",
+        "quote": "imports are assessed at 1/3 of the tax rate shown above"
+      }
+    ],
+    "payer": "First handler pays or guarantees the assessment to the Department of Citrus. For fruit delivered or sold for processing in Florida, the processor does so.",
+    "period": "Assess at first handling in the primary channel of trade. Periodic returns and guaranteed payment are subject to department rules.",
+    "dates": "2025–26 runs through July 31, 2026. 2026–27 runs August 1, 2026 through July 31, 2027. The 2026–27 schedule expressly labels those rates proposed.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Signed Citrus Commission order fixing the 2026–27 box rates and an adopted 2027–28 schedule or order."
+    ]
+  },
+  {
+    "id": "FloridaInsurancePremiumTax",
+    "amount": [
+      {
+        "fact": "The general rate is 1.75% of gross receipts for covered policies.",
+        "cite": "§ 624.509(1)(a)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "An amount equal to 1.75 percent of the gross amount of such receipts"
+      },
+      {
+        "fact": "Subtract qualifying return premiums or assessments and omit accepted reinsurance.",
+        "cite": "§ 624.509(1)(a)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "omitting premiums on reinsurance accepted, and less return premiums or assessments"
+      },
+      {
+        "fact": "The annuity rate is 1% of gross receipts paid by holders in Florida.",
+        "cite": "§ 624.509(1)(b)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "1 percent of the gross receipts on annuity policies or contracts paid by holders thereof in this state"
+      },
+      {
+        "fact": "Bail bonds are taxed at 1.75% of direct written premiums less amounts retained by licensed bail bond agents or appointed managing general agents.",
+        "cite": "§ 624.509(1)(c)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "1.75 percent of the direct written premiums for bail bonds"
+      },
+      {
+        "fact": "Membership fees, policy fees and gross deposits from reciprocal or interinsurance subscribers can enter the base.",
+        "cite": "§ 624.509(1)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "including membership fees and policy fees and gross deposits received from subscribers"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Life and health coverage is for Florida residents or other covered property, subjects or risks are located, resident or to be performed in Florida.",
+        "cite": "§ 624.509(1)(a)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "covering property, subjects, or risks located, resident, or to be performed in this state"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Wet marine and transportation insurance is subject to a separate tax under s. 624.510.",
+        "cite": "§ 624.509(1)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "except as to wet marine and transportation insurance taxed under s. 624.510"
+      },
+      {
+        "statement": "A title insurance agent’s or agency’s retained share of the title premium is exempt.",
+        "cite": "§ 624.509(8)(a)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "retained by a title insurance agent or agency"
+      },
+      {
+        "statement": "Annuity receipts are exempt to the extent tax savings are passed back to holders and substantiated if requested.",
+        "cite": "§ 624.509(8)(b)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "if the tax savings derived are credited to the annuity holders"
+      },
+      {
+        "statement": "Ceded reinsurance, cash surrender payments, prompt-payment discounts or refunds, and policyholder dividends are disallowed deductions.",
+        "cite": "§ 624.509(1)(a)1.–4.",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "For reinsurance ceded to other insurers"
+      },
+      {
+        "statement": "Qualifying workers’ compensation group self-insurance funds can use a separate 1.6% rate.",
+        "cite": "§ 624.4621(7)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "the tax rate shall be 1.6 percent of the gross amount"
+      },
+      {
+        "statement": "Federally preempted premiums and eligible returned or reduced shared-savings incentives are excluded in the form instructions.",
+        "cite": "DR-908N Schedule I, line 3b",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "premium that is federally preempted from state taxation"
+      }
+    ],
+    "payer": "The insurer pays the Florida Department of Revenue.",
+    "period": "Preceding calendar year, with a final return and payment by March 1 and applicable installments under s. 624.5092.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaInsurerSalaryCredit",
+    "amount": [
+      {
+        "fact": "The preliminary salary credit is 15% of eligible salary.",
+        "cite": "§ 624.509(5)(a)1.",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "equal to 15 percent of the amount paid by an insurer in salaries"
+      },
+      {
+        "fact": "Salary credit competes with the corporate income tax credit for the combined 65% limit after specified prior deductions and credits.",
+        "cite": "§ 624.509(6)(a)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "may not exceed 65 percent of the tax due under subsection (1)"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The employee is located or based in Florida and covered by Florida reemployment assistance law.",
+        "cite": "§ 624.509(5)(a)1.",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "employees located or based within this state and who are covered by the provisions of chapter 443"
+      },
+      {
+        "statement": "Only pay for insurance-related work qualifies and the same salary is counted or claimed at most once.",
+        "cite": "§ 624.509(5)(a)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "Only the portion of an employee’s salary paid for the performance of insurance-related activities"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Commissions, independent contractors and employees who must hold an insurance license are excluded, except qualifying adjusters, managing general agents and service representatives.",
+        "cite": "§ 624.509(5)(b)1.–2.",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "except adjusters, managing general agents, and service representatives"
+      },
+      {
+        "statement": "A qualifying affiliated group may use the 2002-premium-based alternative only if it irrevocably elected by August 1, 2005.",
+        "cite": "§ 624.509(5)(a)2.",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "must make such election on or before August 1, 2005"
+      },
+      {
+        "statement": "An insurer acquired or merged after the group’s irrevocable election uses the regular method.",
+        "cite": "§ 624.509(5)(a)2.",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "the acquired or merged company is not entitled to the affiliated group election"
+      },
+      {
+        "statement": "Special service-company allocation requires qualifying historical status, time-based allocation and substantiation, with a separate appropriation condition for qualifying mutual holding companies.",
+        "cite": "§ 624.509(5)(b)4.–5.",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "unless funds sufficient to offset the anticipated salary credits have been appropriated"
+      }
+    ],
+    "payer": "The insurer claims the credit on DR-908.",
+    "period": "Preceding calendar year, with a final return and payment by March 1 and applicable installments under s. 624.5092.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Evidence of any year-specific appropriation activating the mutual holding company service-company provision."
+    ]
+  },
+  {
+    "id": "FloridaPremiumTaxAfterCredits",
+    "amount": [
+      {
+        "fact": "Apply workers’ compensation administration assessments first, then firefighters’ and police pension excise tax credits.",
+        "cite": "§ 624.509(7)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "deductions for assessments made pursuant to s. 440.51; credits for taxes paid under ss. 175.101 and 185.08"
+      },
+      {
+        "fact": "Corporate income and salary credits together are capped at 65% of the amount remaining after those assessment and pension tax offsets.",
+        "cite": "§ 624.509(6)(a)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "may not exceed 65 percent of the tax due under subsection (1)"
+      },
+      {
+        "fact": "DR-908 applies eligible income tax against the cap before applying the salary credit to what remains of the cap.",
+        "cite": "DR-908N Schedule V, lines 11–12",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "Enter the lesser of Line 4 or the difference between Lines 10"
+      },
+      {
+        "fact": "The schedule caps the workers’ compensation offset at the smaller of eligible assessment payments and applicable workers’ compensation premium tax.",
+        "cite": "DR-908N Schedule VI, line 4",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "Enter the lesser of Line 2 or 3 here and on Schedule III, Line 1."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The insurer paid Florida chapter 220 tax in the relevant annual period to claim that credit.",
+        "cite": "§ 624.509(4)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "for the annual period in which such tax payments are made"
+      },
+      {
+        "statement": "The fourth-quarter workers’ compensation administration assessment is paid by March 1 of the following year to be credited for the assessed year.",
+        "cite": "DR-908N Schedule VI",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "quarter assessment must be paid by March 1 of the next year"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Estimated chapter 220 tax counts when the return is filed or due, whichever comes first.",
+        "cite": "§ 624.509(4)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "whichever first occurs, and not at such earlier time"
+      },
+      {
+        "statement": "Qualifying unused enterprise-zone salary credits can be transferred within an affiliated group, subject to the 25% ceiling and the common-paymaster exclusion.",
+        "cite": "§ 624.509(6)(b)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "not to exceed 25 percent of such excess salary credits"
+      }
+    ],
+    "payer": "The insurer pays the Florida Department of Revenue.",
+    "period": "Preceding calendar year, with a final return and payment by March 1 and applicable installments under s. 624.5092.",
+    "dates": "The revision to the later-credit ordering in ch. 2026-239, §§ 37–38, applies to taxable years beginning on or after January 1, 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Year-specific DR-908 and instructions implementing the 2027 ordering change."
+    ]
+  },
+  {
+    "id": "FloridaFireMarshalAssessment",
+    "amount": [
+      {
+        "fact": "The rate is 1% of collected Florida fire premiums after permitted deductions.",
+        "cite": "§ 624.515(1)(a), (3)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "1 percent of the gross amount of premiums collected"
+      },
+      {
+        "fact": "For mixed policies multiply the line’s premiums by its applicable fire-peril share.",
+        "cite": "DR-908N Schedule X, lines 1–13",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "Multiply the total premiums by the percentage applicable"
+      },
+      {
+        "fact": "The standard fire share is 15% on commercial multiperil and 25% for rental condominium units on a commercial multiperil policy.",
+        "cite": "DR-908 Schedule X, lines 3–4",
+        "file": "law/florida/pubs/dr908.txt",
+        "quote": "*Commercial Multiple Peril – Rental Condo Units (1) * 25%"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The insurer is authorized to issue fire policies in Florida and the insured fixed-location property is in Florida.",
+        "cite": "§ 624.515(1)(a), (3)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "on policies of fire insurance issued by it and insuring property in this state"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Only the prescribed fire share is used for mixed lines unless records and methodology clearly substantiate a lower share.",
+        "cite": "DR-908N Schedule X",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "insurer may apply the lesser fire percentages."
+      },
+      {
+        "statement": "Accepted reinsurance and eligible returns are excluded under the same deductions permitted for the premium tax.",
+        "cite": "§ 624.515(3)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "after deducting therefrom those items described in and permitted by s. 624.509(1)"
+      }
+    ],
+    "payer": "The insurer pays the Florida Department of Revenue.",
+    "period": "Preceding calendar year, with a final return and payment by March 1 and applicable installments under s. 624.5092.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [
+      "The statute speaks of premiums collected, while Schedule X starts with direct premiums written reconciled to exclusions including uncollected free premiums. Treatment of timing differences requires the applicable return instructions and accounting facts."
+    ],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaCommercialFireSurcharge",
+    "amount": [
+      {
+        "fact": "The surcharge is 0.1% of gross direct written premiums for covered Florida commercial property.",
+        "cite": "§ 624.515(2)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": ".1 percent on the gross direct premium written on commercial property located in this state"
+      },
+      {
+        "fact": "Schedule X uses total eligible premiums on the surcharge lines before applying any fire percentage used for the separate assessment.",
+        "cite": "DR-908N Schedule X, lines 17–18",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "Enter the total premiums from the lines marked with an asterisk"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "An authorized insurer issues a fire, allied lines or multiperil policy covering commercial property in Florida.",
+        "cite": "§ 624.515(2)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "a policy of fire, allied lines, or multiperil insurance insuring commercial property located in this state"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Allied lines can cover windstorm, flood and other listed perils even when a policy has no separate fire premium.",
+        "cite": "§ 624.515(3)",
+        "file": "law/florida/statutes/txt/ch624.txt",
+        "quote": "the risks of tornado, windstorm, hail, sprinkler or water damage"
+      }
+    ],
+    "payer": "Commercial policyholders pay the surcharge to the authorized insurer, which remits to Florida Department of Revenue.",
+    "period": "Annual policy surcharge, with installment and annual settlement under s. 624.5092.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaFirefighterPremiumTax",
+    "amount": [
+      {
+        "fact": "The rate is 1.85% of gross policyholder premiums collected for covered property in the jurisdiction.",
+        "cite": "§ 175.101(1)",
+        "file": "law/florida/statutes/txt/ch175.txt",
+        "quote": "1.85 percent of the gross amount of receipts of premiums from policyholders"
+      },
+      {
+        "fact": "Use 70% of a single premium covering both property and casualty as the property tax base.",
+        "cite": "§ 175.101(2)",
+        "file": "law/florida/statutes/txt/ch175.txt",
+        "quote": "70 percent of such premium shall be used as the basis"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The property is in an eligible jurisdiction that established a firefighters’ pension fund and enacted the levy.",
+        "cite": "§ 175.101(1), (3)",
+        "file": "law/florida/statutes/txt/ch175.txt",
+        "quote": "after the passage of an ordinance"
+      },
+      {
+        "statement": "Jurisdiction is determined by physical risk location and ZIP codes alone cannot establish it.",
+        "cite": "DR-908N Schedules XII–XIII",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "municipality. Do not use ZIP codes as a means of identifying"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Overlapping municipal and district pension levies allocate the overlapping receipts to the fire service provider.",
+        "cite": "§ 175.101(1)",
+        "file": "law/florida/statutes/txt/ch175.txt",
+        "quote": "shall be given to the fire service provider"
+      },
+      {
+        "statement": "Annexed areas can remain in the fire district during the statutory transition or extension, and interlocal agreements can change which provider receives proceeds.",
+        "cite": "§ 175.101(1), concluding paragraph",
+        "file": "law/florida/statutes/txt/ch175.txt",
+        "quote": "or other agreed-upon extension"
+      },
+      {
+        "statement": "A consolidated government can receive the tax for property it provides with fire protection, including separately incorporated areas.",
+        "cite": "§ 175.101, concluding paragraph",
+        "file": "law/florida/statutes/txt/ch175.txt",
+        "quote": "provided the properties are being provided fire protection services by the consolidated government"
+      }
+    ],
+    "payer": "The property insurer pays through the Florida Department of Revenue for the participating municipality or special fire control district.",
+    "period": "Preceding calendar year, with a final return and payment by March 1 and applicable installments under s. 624.5092.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Applicable local ordinance or district resolution and current insurer reporting jurisdiction boundaries for the particular risk."
+    ]
+  },
+  {
+    "id": "FloridaPolicePremiumTax",
+    "amount": [
+      {
+        "fact": "The rate is 0.85% of gross premiums collected from policyholders for qualifying casualty coverage in the city.",
+        "cite": "§ 185.08(1)(a)",
+        "file": "law/florida/statutes/txt/ch185.txt",
+        "quote": ".85 percent of the gross amount of receipts of premiums from policyholders"
+      },
+      {
+        "fact": "Use 30% of a single combined property and casualty premium as the casualty base.",
+        "cite": "§ 185.08(2)",
+        "file": "law/florida/statutes/txt/ch185.txt",
+        "quote": "30 percent of such premium shall be used as the basis"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The insured risk is within an eligible municipality that enacted the tax by ordinance.",
+        "cite": "§ 185.08(1)(a), (3)",
+        "file": "law/florida/statutes/txt/ch185.txt",
+        "quote": "after the passing of an ordinance assessing and imposing the tax"
+      },
+      {
+        "statement": "The policy is casualty coverage of the kinds defined in s. 185.02(2).",
+        "cite": "DR-908N Schedule XIII",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "casualty insurance as defined in s. 185.02(2)"
+      },
+      {
+        "statement": "Jurisdiction is determined by physical risk location and ZIP codes alone cannot establish it.",
+        "cite": "DR-908N Schedules XII–XIII",
+        "file": "law/florida/pubs/dr908n.txt",
+        "quote": "municipality. Do not use ZIP codes as a means of identifying"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A consolidated government’s tax reaches areas it actually provides with police protection, including separately incorporated areas.",
+        "cite": "§ 185.08(1)(b)",
+        "file": "law/florida/statutes/txt/ch185.txt",
+        "quote": "provided the properties are being provided with police protection services by the consolidated government"
+      }
+    ],
+    "payer": "The casualty insurer pays through the Florida Department of Revenue for the participating municipality.",
+    "period": "Preceding calendar year, with a final return and payment by March 1 and applicable installments under s. 624.5092.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Applicable municipal levy ordinance and the list or boundary file identifying participating jurisdictions for the tax year."
+    ]
+  },
+  {
+    "id": "FloridaCompAdministrationAssessment",
+    "amount": [
+      {
+        "fact": "The 2026 and 2027 rate is 0.90% of net Florida workers’ compensation premiums collected by covered insurers.",
+        "cite": "Order DWC-02-2026, operative order",
+        "file": "law/florida/pubs/dwc-02-2026.txt",
+        "quote": "of ninety hundredths of a percent (0.90%) of the net premiums collected"
+      },
+      {
+        "fact": "The 2026 order independently fixes the assessment rate at 0.90%.",
+        "cite": "Order DWC-02-2025, operative order",
+        "file": "law/florida/pubs/dwc-02-2025.txt",
+        "quote": "of a percent (0.90%) of"
+      },
+      {
+        "fact": "For deductible policies, add back deductible premium credits and discounts before assessing.",
+        "cite": "§ 440.51(1)(b)",
+        "file": "law/florida/statutes/txt/ch440.txt",
+        "quote": "full policy premium value must be reported prior to application of deductible discounts or credits"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The payer writes Florida workers’ compensation coverage or is a covered self-insurance entity or assessable mutual.",
+        "cite": "§ 440.51(1)(b)",
+        "file": "law/florida/statutes/txt/ch440.txt",
+        "quote": "among the carriers writing compensation insurance in the state and self-insurers"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "For individual self-insured employers the division calculates premiums as if insurance were purchased, and the order applies from the employer’s anniversary date.",
+        "cite": "Order DWC-02-2026, operative order",
+        "file": "law/florida/pubs/dwc-02-2026.txt",
+        "quote": "Beginning on the self-insurer's anniversary date falling within calendar year 2027"
+      },
+      {
+        "statement": "Eligible entities may deduct paid administration assessments against applicable state workers’ compensation premium taxes.",
+        "cite": "§ 440.51(5)",
+        "file": "law/florida/statutes/txt/ch440.txt",
+        "quote": "shall be allowed as a deduction against the amount of any other tax"
+      }
+    ],
+    "payer": "Covered insurers, funds and self-insurers pay the Division of Workers’ Compensation.",
+    "period": "Quarterly, within 30 days of quarter end or receipt of notice, whichever is later.",
+    "dates": "0.90% for calendar years 2026 and 2027. For individual self-insurers, the respective order begins on the anniversary date in that year.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaSpecialDisabilityAssessment",
+    "amount": [
+      {
+        "fact": "The 2026 rate is 0.30%.",
+        "cite": "Order DWC-01-2025",
+        "file": "law/florida/pubs/dwc-01-2025.txt",
+        "quote": "an assessment rate of 0.30%"
+      },
+      {
+        "fact": "The 2027 rate is 0.25% of net Florida workers’ compensation premiums written by covered insurers.",
+        "cite": "Order DWC-01-2026, operative order",
+        "file": "law/florida/pubs/dwc-01-2026.txt",
+        "quote": "twenty-five hundredths of a percent (0.25%) of the net workers' compensation premiums written in the State of Florida."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The payer writes Florida workers’ compensation coverage or falls in a self-insurer, commercial self-insurer, named cooperative or assessable mutual category.",
+        "cite": "§ 440.49(8)(b)1. and Order DWC-01-2026",
+        "file": "law/florida/statutes/txt/ch440.txt",
+        "quote": "the assessable mutuals as defined in s. 628.6011, and the self-insurers under this chapter"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Chapter 440 self-insurers use premiums computed by the division as if they had bought coverage.",
+        "cite": "Order DWC-01-2026, operative order",
+        "file": "law/florida/pubs/dwc-01-2026.txt",
+        "quote": "net premiums computed by the Division of Workers' Compensation"
+      }
+    ],
+    "payer": "Covered insurers, funds and self-insurers pay the Division of Workers’ Compensation.",
+    "period": "Quarterly, at the same time as and in addition to the administration assessment.",
+    "dates": "0.30% for 2026 and 0.25% for 2027 for covered insurers from January 1, or from the respective anniversary date for chapter 440 self-insurers.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaCigaretteTax",
+    "amount": [
+      {
+        "fact": "Standard cigarettes at or below three pounds per thousand carry a 16.95-mill tax and 5-cent surcharge per unit before any package rule.",
+        "cite": "§§ 210.02(1)(a), 210.011(1)(a)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "3 pounds per thousand, 16.95 mills on each cigarette"
+      },
+      {
+        "fact": "Heavier standard cigarettes up to six inches carry 33.9 mills plus 10 cents per unit before any package rule.",
+        "cite": "§§ 210.02(1)(b), 210.011(1)(b)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "not more than 6 inches long, 33.9 mills on each cigarette"
+      },
+      {
+        "fact": "Heavier standard cigarettes over six inches carry 67.8 mills plus 20 cents per unit before any package rule.",
+        "cite": "§§ 210.02(1)(c), 210.011(1)(c)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "more than 6 inches long, 67.8 mills on each cigarette"
+      },
+      {
+        "fact": "A cigarette outside standard dimensions carries 1.41 cents tax plus 4.2 cents surcharge per unit.",
+        "cite": "§§ 210.02(2), 210.011(2)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "the cigarette is subject to a surcharge at the rate of 4.2 cents on each cigarette"
+      },
+      {
+        "fact": "For ordinary packs of up to 20 standard cigarettes, use the 10-unit tax and surcharge for packs of 1–10 and the 20-unit amounts for packs of 11–20, at the relevant weight and length tier.",
+        "cite": "§§ 210.02(3)–(5), 210.011(3)–(5)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "Packages containing more than 10 but not more than 20 cigarettes"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A statutory cigarette is sold, received, possessed, distributed, used or otherwise involved in a taxable Florida transaction.",
+        "cite": "§§ 210.011(1), 210.02(1)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "sale, receipt, purchase, possession, consumption, handling, distribution, and use of cigarettes in this state"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Authorized manufacturer free sample packs of 2–20 are taxed per unit and can be distributed unstamped with invoices and timely direct remittance.",
+        "cite": "§ 210.04(9)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "The surcharge and tax on cigarettes in sample packages shall be based on a unit"
+      },
+      {
+        "statement": "Qualified exchange sales to service members and charitable sales or gifts for qualifying veterans’ hospital patients’ personal use are exempt.",
+        "cite": "§ 210.04(4)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "to bona fide patients in regularly established government veterans’ hospitals in Florida"
+      },
+      {
+        "statement": "Later dealers receiving properly stamped packages do not buy or affix a second stamp.",
+        "cite": "§ 210.04(9)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "will not be required to purchase and affix stamps on such packages"
+      },
+      {
+        "statement": "Rolls with fully naturally fermented tobacco fall outside the cigarette definition.",
+        "cite": "§ 210.01(1)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "except one of which the tobacco is fully naturally fermented"
+      }
+    ],
+    "payer": "The buyer pays the seller or dealer, who collects and remits to the Division of Alcoholic Beverages and Tobacco, generally through an authorized stamping agent.",
+    "period": "First Florida sale or transaction, once per package, with authorized manufacturer samples remitted monthly.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Administrative stamp denominations or instructions resolving how fractional-cent statutory amounts are settled."
+    ]
+  },
+  {
+    "id": "FloridaCigaretteStampDiscount",
+    "amount": [
+      {
+        "fact": "The discount is 2% computed using 24 cents per pack as the basis.",
+        "cite": "§ 210.05(3)(a)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "provided the discount shall be computed on the basis of 24 cents per pack"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The division sells and delivers the stamps to an eligible appointed agent or qualified Florida wholesaler.",
+        "cite": "§ 210.05(3)(a)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "Whenever the division shall sell and deliver to any such agent or wholesaler any such stamps"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A dealer, vendor or distributor dealing in candy resembling drug paraphernalia cannot take it.",
+        "cite": "§ 210.05(3)(a)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "who sells or deals in any form of candy which resembles drug paraphernalia"
+      },
+      {
+        "statement": "Approved stamping locations compute and retain their discount calculations for five years.",
+        "cite": "§ 210.05(3)(a)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "retained by the stamping location for a period of 5 years"
+      }
+    ],
+    "payer": "Eligible wholesale dealer or authorized agent retains the discount from payments to the Division of Alcoholic Beverages and Tobacco.",
+    "period": "For stamp purchases during the fiscal year July 1 through June 30. Cash on delivery unless approved security allows monthly settlement.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Division instructions for converting fractional-cent discounts into the amount retained."
+    ]
+  },
+  {
+    "id": "FloridaBeverageTax",
+    "amount": [
+      {
+        "fact": "Bulk, keg or barrel malt beverages at or above 0.5% ABV are taxed at 48 cents per gallon.",
+        "cite": "§ 563.05",
+        "file": "law/florida/statutes/txt/ch563.txt",
+        "quote": "48 cents per gallon upon all such beverages in bulk or in kegs or barrels"
+      },
+      {
+        "fact": "Ordinary wine from 0.5% up to but below 17.259% ABV is taxed at $2.25 per gallon and ordinary wine at or above 17.259% at $3.00.",
+        "cite": "§ 564.06(1)–(2)",
+        "file": "law/florida/statutes/txt/ch564.txt",
+        "quote": "$3.00 per gallon"
+      },
+      {
+        "fact": "Natural sparkling wine is $3.50 per gallon.",
+        "cite": "§ 564.06(3)",
+        "file": "law/florida/statutes/txt/ch564.txt",
+        "quote": "$3.50 per gallon"
+      },
+      {
+        "fact": "Qualifying apple or pear cider of 0.5% through 7% ABV is 89 cents per gallon.",
+        "cite": "§ 564.06(4)",
+        "file": "law/florida/statutes/txt/ch564.txt",
+        "quote": "$.89 per gallon"
+      },
+      {
+        "fact": "Wine coolers meeting the statutory ingredients and 1%–6% ABV test are $2.25 per gallon.",
+        "cite": "§ 564.06(5)(a)",
+        "file": "law/florida/statutes/txt/ch564.txt",
+        "quote": "1 to 6 percent alcohol content by volume"
+      },
+      {
+        "fact": "Non-wine beverages at 17.259% through 55.780% ABV are $6.50 per gallon and beverages over 55.780% are $9.53 under the liquor provision.",
+        "cite": "§ 565.12(1)–(2)",
+        "file": "law/florida/statutes/txt/ch565.txt",
+        "quote": "more than 55.780 percent of alcohol by volume"
+      },
+      {
+        "fact": "For gallon-based taxes convert each liter to 0.26417 gallons.",
+        "cite": "§ 561.50(2)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "1 liter being the equivalent of 0.26417 gallons"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A sale is taxable under the Florida Beverage Law or involves a taxable loss, theft or unexplained shortage after entry into Florida.",
+        "cite": "§ 561.50(1), (3)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "lost, stolen, or other unaccounted for shortages occurring after entry into the state"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Qualifying exchange sales of malt beverages, wine and liquor are exempt.",
+        "cite": "§§ 563.05, 564.06(8), 565.12(3)",
+        "file": "law/florida/statutes/txt/ch564.txt",
+        "quote": "sold to a post exchange, ship service store, or base exchange"
+      },
+      {
+        "statement": "Wine used by established churches for sacramental purposes or religious services is exempt.",
+        "cite": "§ 564.06(6)",
+        "file": "law/florida/statutes/txt/ch564.txt",
+        "quote": "as sacramental wine or in connection with religious services"
+      },
+      {
+        "statement": "Documented losses outside Florida are excluded.",
+        "cite": "§ 561.50(3)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "occurring outside this state and supported by documentation"
+      },
+      {
+        "statement": "Malt beverages in containers smaller than one gallon use the separate per-pint-or-fraction rule.",
+        "cite": "§ 563.05",
+        "file": "law/florida/statutes/txt/ch563.txt",
+        "quote": "6 cents on each pint or fraction thereof in the container"
+      }
+    ],
+    "payer": "Manufacturers and distributors pay the Division of Alcoholic Beverages and Tobacco. Statutory vendors are also included for malt beverage tax.",
+    "period": "Sales and taxable shortages are aggregated for the preceding calendar month and generally remitted by the 10th.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [
+      "For wine over 55.780% ABV, s. 564.06(2) literally covers all nonsparkling wine at or above 17.259%, while s. 565.12(2) literally covers all beverages over 55.780% without the wine exception express in (1). Classify the product and check applicable agency treatment."
+    ],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaBeerMetricContainerTax",
+    "amount": [
+      {
+        "fact": "For each taxable container smaller than a gallon, tax each pint or fraction at 6 cents.",
+        "cite": "§ 563.05",
+        "file": "law/florida/statutes/txt/ch563.txt",
+        "quote": "6 cents on each pint or fraction thereof in the container"
+      },
+      {
+        "fact": "For tax expressed in gallons, one liter is 0.26417 gallons.",
+        "cite": "§ 561.50(2)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "1 liter being the equivalent of 0.26417 gallons"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The malt beverage is at least 0.5% ABV and the retail container is smaller than one gallon.",
+        "cite": "§ 563.05",
+        "file": "law/florida/statutes/txt/ch563.txt",
+        "quote": "when such beverages are sold in containers of less than 1 gallon"
+      },
+      {
+        "statement": "The fraction applies inside each individual container.",
+        "cite": "§ 563.05",
+        "file": "law/florida/statutes/txt/ch563.txt",
+        "quote": "on each pint or fraction thereof in the container"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Sales to qualifying post exchanges, ship service stores or base exchanges on Florida military reservations are exempt.",
+        "cite": "§ 563.05",
+        "file": "law/florida/statutes/txt/ch563.txt",
+        "quote": "post exchanges, ship service stores, and base exchanges located in military"
+      },
+      {
+        "statement": "Bulk, kegs and barrels are taxed at 48 cents per gallon.",
+        "cite": "§ 563.05",
+        "file": "law/florida/statutes/txt/ch563.txt",
+        "quote": "48 cents per gallon upon all such beverages in bulk or in kegs or barrels"
+      }
+    ],
+    "payer": "Manufacturers and distributors pay the Division of Alcoholic Beverages and Tobacco. Statutory vendors are also included for malt beverage tax.",
+    "period": "Sales and taxable shortages are aggregated for the preceding calendar month and generally remitted by the 10th.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "Count a fractional pint as a whole pint per container. The cited text gives the conversion for gallons and no intermediate metric rounding rule.",
+    "two_readings": [],
+    "missing_from_archive": [
+      "ABT tax return instructions or official metric container size table for edge cases near a pint or gallon."
+    ]
+  },
+  {
+    "id": "FloridaDistributorAllowance",
+    "amount": [
+      {
+        "fact": "For other tobacco products the distributor receives 1% of tax due, accounted for and remitted.",
+        "cite": "§ 210.55(7)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "1 percent of the amount of the tax due and accounted for and remitted to the division"
+      },
+      {
+        "fact": "Licensed beer or malt beverage distributors receive 2.5% of tax properly due, accounted for and remitted.",
+        "cite": "§ 563.07",
+        "file": "law/florida/statutes/txt/ch563.txt",
+        "quote": "2.5 percent of the amount of the tax due"
+      },
+      {
+        "fact": "Wine distributors retain 1.9% and spirituous beverage distributors retain 1.0% of tax due.",
+        "cite": "§§ 564.06(7), 565.13",
+        "file": "law/florida/statutes/txt/ch564.txt",
+        "quote": "less 1.9 percent of the tax due"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The tax is accounted for and remitted by an eligible distributor and is current at payment.",
+        "cite": "§ 210.55(7)(a)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "if the tax is delinquent at the time of payment"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "For other tobacco products the division may reduce the allowance by 10% or $50, whichever is less, for an incomplete return.",
+        "cite": "§ 210.55(7)(b)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "10 percent or $50, whichever is less"
+      },
+      {
+        "statement": "Cigarette stamping is compensated separately on a statutory per-pack basis.",
+        "cite": "§ 210.05(3)(a)",
+        "file": "law/florida/statutes/txt/ch210.txt",
+        "quote": "the discount shall be computed on the basis of 24 cents per pack"
+      }
+    ],
+    "payer": "Eligible distributors retain the allowance when paying the Division of Alcoholic Beverages and Tobacco.",
+    "period": "Deduct on monthly remittance, ordinarily by the 10th for the preceding month.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaBreakageDeduction",
+    "amount": [
+      {
+        "fact": "The ordinary vinous deduction is 0.49% of gross tax.",
+        "cite": "§ 561.1215(1)(a)1.",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "For vinous beverage sales, 0.49 percent of gross tax."
+      },
+      {
+        "fact": "The ordinary spirituous deduction is 0.15% of gross tax.",
+        "cite": "§ 561.1215(1)(a)2.",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "For spirituous beverage sales, 0.15 percent of gross tax."
+      },
+      {
+        "fact": "The ordinary malt deduction is 0.20% of gross tax or actual breakage or spoilage under the method elected.",
+        "cite": "§ 561.1215(1)(a)3.",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "0.20 percent of gross tax or the actual breakage or spoliation"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The product is unsellable through covered warehouse breakage, spoilage, evaporation or expiration, or is unfit for human consumption.",
+        "cite": "§ 561.1215(1)(a)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "unsellable through warehouse breakage, spoliation, evaporation, or expiration"
+      },
+      {
+        "statement": "The malt method is elected annually and ordinarily applies for the entire calendar year.",
+        "cite": "§ 561.1215(1)(b)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "must be elected annually and will be effective for 1 calendar year"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A license transfer or sale of 100% of stock to a new owner can interrupt the malt method election.",
+        "cite": "§ 561.1215(1)(b)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "unless the license is transferred or 100 percent of the stock is sold to a new owner"
+      },
+      {
+        "statement": "Qualifying unusual natural losses, qualifying transit accidents and recalled and destroyed product use actual gallonage with immediate reporting, evidence and proof of destruction.",
+        "cite": "§ 561.1215(2)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "A distributor may deduct the actual gallonage of the extraordinary loss."
+      },
+      {
+        "statement": "Ordinary losses on licensed premises do not become extraordinary merely because the standard deduction is exceeded.",
+        "cite": "§ 561.1215(2)(a)",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "in the normal course of business which exceeds the standard deductions"
+      },
+      {
+        "statement": "Extraordinary relief requires proof that the excise tax was not recovered from another source.",
+        "cite": "§ 561.1215(3)(b)1.",
+        "file": "law/florida/statutes/txt/ch561.txt",
+        "quote": "the excise tax has not been recovered from any other source"
+      }
+    ],
+    "payer": "The beverage distributor claims the deduction on its monthly excise report to the Division of Alcoholic Beverages and Tobacco.",
+    "period": "Monthly by beverage category, with an annual malt method election.",
+    "dates": "Ch. 2026-41 applies retroactively to January 1, 2025, including 2026 and 2027.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Implementing ABT reporting forms and any prescribed evidence rules for the new deduction."
+    ]
+  },
+  {
+    "id": "FloridaSlotMachineTax",
+    "amount": [
+      {
+        "fact": "The facility’s slot machine revenue tax dropped from 35% to 34% on July 1, 2026.",
+        "cite": "Ch. 2026-239, §§ 36 and 45",
+        "file": "law/florida/sessionlaws/ch2026-239.txt",
+        "quote": "revenues at each facility shall be 34 35 percent."
+      },
+      {
+        "fact": "The revenue base is qualifying cash and property received less cash, cash equivalents, credits and prizes paid to winners.",
+        "cite": "§ 551.102(14)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "less the amount of cash, cash equivalents, credits, and prizes paid to winners of slot machine gaming"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The facility is operated by a pari-mutuel permitholder licensed for slot gaming under chapter 551.",
+        "cite": "§ 551.102(12)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "a pari-mutuel permitholder who holds a license issued by the commission pursuant to this chapter"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Free nonredeemable credits are excluded once metered into a machine and recorded in facility monitoring.",
+        "cite": "§ 551.102(7), (14)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "metered as credit into a slot machine and recorded in the facility-based monitoring system"
+      },
+      {
+        "statement": "A separate year-end surcharge can apply if the combined fiscal-year tax falls short of the 2008–09 benchmark.",
+        "cite": "§ 551.106(2)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "less than the aggregate amount of tax paid to the state by all slot machine licensees in the 2008-2009 fiscal year"
+      }
+    ],
+    "payer": "The licensee pays the Florida Gaming Control Commission.",
+    "period": "Per facility for each calendar month. Remit by 3 p.m. on day five of the next month or first Monday after the weekend when day five is on a weekend.",
+    "dates": "35% through June 30, 2026 and 34% from July 1, 2026, under ch. 2026-239, §§ 36 and 45.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Commission remittance instructions for offsets or carryforward when winnings exceed a facility’s receipts for a reporting period."
+    ]
+  },
+  {
+    "id": "FloridaSlotMachineYearlyFees",
+    "amount": [
+      {
+        "fact": "The statute lists both a $3 million nonrefundable fee and a $2 million nonrefundable fee for the succeeding 12 months.",
+        "cite": "§ 551.106(1)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "a nonrefundable license fee of $2 million for the succeeding 12 months of licensure"
+      },
+      {
+        "fact": "The separate compulsive gambling regulatory fee is $250,000 annually and is nonrefundable.",
+        "cite": "§ 551.118(3)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "an annual nonrefundable regulatory fee of $250,000"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The applicant or renewing licensee holds or seeks a chapter 551 slot machine license.",
+        "cite": "§ 551.106(1)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "Upon submission of the initial application for a slot machine license"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A compliant thoroughbred permitholder need not pay the annual license fee as a condition of renewal.",
+        "cite": "§ 551.106(1)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "each thoroughbred permitholder in compliance with this chapter is not required to pay an annual license fee"
+      },
+      {
+        "statement": "From July 1, 2026, the renewal exemption also covers a permitholder with a valid slot license on January 1, 2026 barred by the Florida Constitution from live racing and located in a county with at least two Seminole Tribe casinos.",
+        "cite": "§ 551.106(1)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "where the Seminole Tribe of Florida operates at least two casinos"
+      }
+    ],
+    "payer": "The licensee pays the Florida Gaming Control Commission.",
+    "period": "Initial application and ordinarily the initial license issuance anniversary for the following 12 months, with a separate annual regulatory fee.",
+    "dates": "Thoroughbred renewal exemption since July 1, 2025. Additional qualifying renewal exemption from July 1, 2026. The FY 2025–26 special contract provision expired July 1, 2026.",
+    "rounding": "silent",
+    "two_readings": [
+      "The consecutive $3 million and $2 million sentences can be read literally as two charges or as the later $2 million sentence superseding the $3 million figure. The statute does not expressly distinguish the two charges by period or license type. The renewal exemptions refer to the license fee and do not expressly waive the separate regulatory fee."
+    ],
+    "missing_from_archive": [
+      "Commission fee schedule or billing guidance resolving the two figures and identifying which facilities qualify for the new renewal exemption."
+    ]
+  },
+  {
+    "id": "FloridaSlotShortfallShare",
+    "amount": [
+      {
+        "fact": "The surcharge pool equals 2008–09 aggregate tax paid minus current fiscal-year aggregate tax paid when the difference is positive.",
+        "cite": "§ 551.106(2)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "the amount of tax paid during the fiscal year"
+      },
+      {
+        "fact": "Each licensee’s statutory share is one divided by the number of facilities licensed in the applicable fiscal year.",
+        "cite": "§ 551.106(2)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "dividing the number 1 by the number of facilities licensed to operate slot machines"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Tax paid by all Broward and Miami-Dade slot licensees in the state fiscal year is below the statutory 2008–09 benchmark.",
+        "cite": "§ 551.106(2)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "all slot machine licensees in Broward and Miami-Dade Counties"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A licensed facility counts in the denominator even if it did not operate slot machines.",
+        "cite": "§ 551.106(2)(a)",
+        "file": "law/florida/statutes/txt/ch551.txt",
+        "quote": "regardless of whether the facility is operating such machines"
+      }
+    ],
+    "payer": "Each slot machine licensee pays its share to the state.",
+    "period": "State fiscal year total, due within 45 days after fiscal year end.",
+    "dates": "The statutory trigger and share are unchanged by the July 1, 2026 rate change, which can affect the aggregate paid.",
+    "rounding": "silent",
+    "two_readings": [
+      "The formula says each licensee gets one facility-based share. When one licensee holds multiple facility licenses, read this as one share per licensee or as one share per facility license to recover the whole difference."
+    ],
+    "missing_from_archive": [
+      "Official 2008–09 tax-paid benchmark, current district-wide actual payments and definitive roster of facilities licensed during the fiscal year."
+    ]
+  },
+  {
+    "id": "FloridaCardroomTax",
+    "amount": [
+      {
+        "fact": "The tax is 5% of monthly gross receipts from July 1, 2026, down from 8%.",
+        "cite": "Ch. 2026-239, §§ 40 and 45",
+        "file": "law/florida/sessionlaws/ch2026-239.txt",
+        "quote": "5 8 percent of the cardroom operation’s monthly gross receipts."
+      },
+      {
+        "fact": "Gross receipts are money received by the cardroom for participation in authorized games.",
+        "cite": "§ 849.086(2)(i)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "money received by a cardroom from any person for participation in authorized games."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A licensed cardroom operator receives money for participation in authorized nonbanking poker or dominoes.",
+        "cite": "§ 849.086(2)(a), (f), (i)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "poker or dominoes which are played in a nonbanking manner"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Direct costs listed in the net-proceeds definition are outside the gross-receipts calculation and admission tax is separately imposed.",
+        "cite": "§ 849.086(2)(k), (13)(a)–(b)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "less direct operating expenses related to cardroom operations"
+      },
+      {
+        "statement": "Subject to chapter 550, local governments may not impose additional cardroom license, sales or excise tax.",
+        "cite": "§ 849.086(13)(f)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "may not assess or collect any additional license tax, sales tax, or excise tax"
+      }
+    ],
+    "payer": "The licensee pays the Florida Gaming Control Commission.",
+    "period": "Monthly cardroom participation receipts, ordinarily payable on the fifth day of the following calendar month.",
+    "dates": "8% through June 30, 2026 and 5% from July 1, 2026 under ch. 2026-239, §§ 40 and 45.",
+    "rounding": "silent",
+    "two_readings": [
+      "For tournaments, all entry and rebuy amounts may be participation receipts on the face of (2)(i), or separately held prize-pool amounts may be excluded where they are not receipts of the operator. The statutory tournament provisions alone do not specify the treatment of segregated pools."
+    ],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaCardroomAdmissionTax",
+    "amount": [
+      {
+        "fact": "The tax is 15% of the separate admission charge with a 10-cent per-person minimum.",
+        "cite": "§ 849.086(13)(b)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "or 10 cents, whichever is greater"
+      },
+      {
+        "fact": "A complimentary guest pass is ordinarily taxed at the same amount as the regular admission.",
+        "cite": "§ 849.086(13)(b)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "an amount equal to the tax imposed on the regular and usual admission charge"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "A separate admission fee is charged for entry to the cardroom.",
+        "cite": "§ 849.086(13)(b)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "shall apply only if a separate admission fee is charged for entry to the cardroom facility"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A single charge allowing entry to the cardroom or pari-mutuel facility is taxed once under chapter 550.",
+        "cite": "§ 849.086(13)(b)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "the admission tax shall be payable only once and shall be payable pursuant to chapter 550"
+      },
+      {
+        "statement": "Permitted passes for officers, officials, employees, workers, accredited press and certain other licensees’ officers and officials can be tax-free.",
+        "cite": "§ 849.086(13)(b)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "may issue tax-free passes to its officers, officials, and employees"
+      },
+      {
+        "statement": "Free pari-mutuel passes with no cost to the attendee are exempt under the chapter 550 admission rule.",
+        "cite": "§ 550.0951(2)(b)",
+        "file": "law/florida/statutes/txt/ch550.txt",
+        "quote": "No admission tax under this chapter or chapter 212 shall be imposed on any free passes"
+      }
+    ],
+    "payer": "The person entering is taxed. The cardroom licensee collects it and remits to the Florida Gaming Control Commission.",
+    "period": "Per entrant or taxable pass, aggregated monthly and remitted on the fifth day of the next calendar month.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaCardroomTableFee",
+    "amount": [
+      {
+        "fact": "The annual fee is $1,000 per table to be operated at each facility.",
+        "cite": "§ 849.086(5)(e)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "$1,000 for each table to be operated at the cardroom"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The fee is for a cardroom license issued to a qualified pari-mutuel permitholder for the authorized venue.",
+        "cite": "§ 849.086(5)(a)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "A cardroom license may only be issued to a licensed pari-mutuel permitholder"
+      },
+      {
+        "statement": "An initial license is issued only after the facilities are in place and the permit holder conducts its first pari-mutuel day.",
+        "cite": "§ 849.086(5)(a)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "only after its facilities are in place and after it conducts its first day of pari-mutuel activities"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The separate employee or business occupational license is not covered by the $1,000 table fee.",
+        "cite": "§ 849.086(6)(i)",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "The cardroom business occupational license fee shall not exceed $250 for any 12-month period"
+      },
+      {
+        "statement": "The number of designated-player poker tables is limited to 10 in a county with qualifying slot gaming and 30 elsewhere.",
+        "cite": "§ 849.086(7)(h)2.–3.",
+        "file": "law/florida/statutes/txt/ch849.txt",
+        "quote": "no more than 10 tables for the play of poker games in a designated player manner"
+      }
+    ],
+    "payer": "The licensee pays the Florida Gaming Control Commission.",
+    "period": "Annual facility license based on each table to be operated. Renewal application accompanies the annual pari-mutuel license application.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Commission application or instructions governing additional tables or reductions after annual licensing."
+    ]
+  },
+  {
+    "id": "FloridaDealerPlateTax",
+    "amount": [
+      {
+        "fact": "The annual use tax is $27 per covered dealer plate in addition to the motor vehicle license tax.",
+        "cite": "§ 212.0601(1)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "an annual use tax of $27 for each dealer license plate purchased under that subsection"
+      },
+      {
+        "fact": "The underlying dealer or manufacturer plate license tax is a separate $17 flat charge before any specialty plate fees.",
+        "cite": "§ 320.08(12)",
+        "file": "law/florida/statutes/txt/ch320.txt",
+        "quote": "mobile home dealer and manufacturer license plate: $17 flat."
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The dealer is required to purchase the plate under s. 320.08(12).",
+        "cite": "§ 212.0601(1)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "Each motor vehicle dealer who is required by s. 320.08(12) to purchase one or more dealer license plates"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Payment eliminates additional chapter 212 tax on the covered plate use before vehicle sale or disposition within the plate year.",
+        "cite": "§ 212.0601(2)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "before the sale or any other disposition of the vehicle"
+      },
+      {
+        "statement": "No-charge loan vehicles generally create a separate use-tax base, but no-charge replacements supplied by the entity servicing the customer’s vehicle are exempt.",
+        "cite": "§ 212.0601(3)–(4)",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "whose motor vehicle is being repaired, adjusted, or serviced"
+      }
+    ],
+    "payer": "The motor vehicle dealer owes the use tax when purchasing the covered dealer plates.",
+    "period": "Annual per plate for the year for which it is purchased.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "FloridaFractionalAircraftTax",
+    "amount": [
+      {
+        "fact": "The maximum combined chapter 212 tax, including discretionary surtax, is $300 on the qualifying sale or use.",
+        "cite": "§ 212.0597",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "including any discretionary sales surtax under s. 212.055, is limited to $300"
+      },
+      {
+        "fact": "Total consideration includes monthly management or maintenance fees paid by the fractional owner.",
+        "cite": "§ 212.0597",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "including any amounts paid by the fractional owner as monthly management or maintenance fees"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The sale or use is in Florida and involves a fractional interest in aircraft under a fractional aircraft ownership program.",
+        "cite": "§ 212.0597",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "sale or use in this state of a fractional ownership interest in aircraft pursuant to a fractional aircraft ownership program"
+      },
+      {
+        "statement": "The program manager is a buyer or seller, or approves the transfer.",
+        "cite": "§ 212.0597",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "if the fractional ownership interest is transferred upon the approval of the program manager"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The $300 figure caps ordinary tax and applicable surtax, so a smaller otherwise-computed tax remains smaller.",
+        "cite": "§ 212.0597",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "The maximum tax imposed under this chapter"
+      }
+    ],
+    "payer": "The purchaser or user bears the tax. The dealer collects on a taxable retail sale and the user is responsible for unpaid use tax as applicable.",
+    "period": "Per qualifying fractional interest, with monthly management and maintenance charges included in the consideration.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [
+      "Including later monthly fees can be implemented by accumulating tax until the same interest reaches its $300 cap, or by valuing a known contractual stream at the initial transfer. The quoted section specifies the base and cap but does not specify the reporting mechanics."
+    ],
+    "missing_from_archive": [
+      "Specific instructions on reporting later fee payments against the same cap and determining whether an arrangement is a qualifying program."
+    ]
+  },
+  {
+    "id": "FloridaAsphaltTax",
+    "amount": [
+      {
+        "fact": "The materials component includes only ingredients or components in finished asphalt and their transportation, taxed at 6% plus applicable surtax.",
+        "cite": "§ 212.06(1)(c)1.; TIP 26A01-02",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "which become a component part or which are an ingredient of the finished asphalt"
+      },
+      {
+        "fact": "The separate per-ton rate rises from $1.16 to $1.19 for the fiscal year beginning July 1, 2026.",
+        "cite": "TIP 26A01-02, Per-Ton Tax Rate Announcement",
+        "file": "law/florida/pubs/TIP_26A01-02.txt",
+        "quote": "will increase from $1.16 per ton to $1.19 per ton"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The contractor manufactures asphalt for its own use.",
+        "cite": "§ 212.06(1)(c)1.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "asphalt manufactured for one’s own use"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Federal, state and local government public works projects are exempt from the indexed tax component.",
+        "cite": "§ 212.06(1)(c)2.",
+        "file": "law/florida/statutes/txt/ch212.txt",
+        "quote": "public works project shall be exempt from the indexed tax"
+      },
+      {
+        "statement": "Materials and transportation already taxed by a third party are omitted from the contractor’s calculation.",
+        "cite": "TIP 26A01-02, Contractor’s Use Tax",
+        "file": "law/florida/pubs/TIP_26A01-02.txt",
+        "quote": "If tax is paid to a third party on the cost or transportation of materials"
+      }
+    ],
+    "payer": "The contractor that manufactures the asphalt for its own use remits to the Florida Department of Revenue on DR-15.",
+    "period": "Accrues in the month manufactured for the contractor’s own use.",
+    "dates": "$1.16 per ton through June 30, 2026 and $1.19 from July 1, 2026 through June 30, 2027. Rate adjusts again July 1, 2027.",
+    "rounding": "The indexed per-ton rate is rounded to the nearest cent at each July 1 adjustment under § 212.06(1)(c)1.",
+    "two_readings": [],
+    "missing_from_archive": [
+      "July 1, 2027 per-ton rate announcement and the final 2026 annual producer price index needed to determine it."
+    ]
+  },
+  {
+    "id": "FloridaCommunicationsAllowance",
+    "amount": [
+      {
+        "fact": "The general allowance is 0.75% of tax due, accounted for and remitted under chapter 202 and s. 203.01(1)(a)2.",
+        "cite": "§ 202.28(1)",
+        "file": "law/florida/statutes/txt/ch202.txt",
+        "quote": "shall be allowed to deduct 0.75 percent of the amount of the tax due"
+      },
+      {
+        "fact": "Tax attributable to other address assignment methods receives the reduced 0.25% allowance.",
+        "cite": "§ 202.22(6)(b)1.",
+        "file": "law/florida/statutes/txt/ch202.txt",
+        "quote": "0.25 percent of that portion of the tax due and accounted for and remitted"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "For the full rate the dealer uses the state database, a certified database, or the statutorily compliant enhanced ZIP code method for that portion.",
+        "cite": "§ 202.22(1)(a)–(c), (6)(b)",
+        "file": "law/florida/statutes/txt/ch202.txt",
+        "quote": "as set forth in paragraph (1)(a), paragraph (1)(b), or paragraph (1)(c)"
+      },
+      {
+        "statement": "The required return and applicable payment are timely and the tax was properly accounted for and remitted.",
+        "cite": "§ 202.28(1)(a), (d)",
+        "file": "law/florida/statutes/txt/ch202.txt",
+        "quote": "if the required tax return or tax is delinquent at the time of payment"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "A missed jurisdiction assignment under a qualifying method does not by itself bar the allowance.",
+        "cite": "§ 202.22(6)(b)2.",
+        "file": "law/florida/statutes/txt/ch202.txt",
+        "quote": "because the dealer assigned one or more service addresses to an incorrect local taxing jurisdiction"
+      },
+      {
+        "statement": "The Department may deny the allowance for an incomplete return.",
+        "cite": "§ 202.28(1)(b)",
+        "file": "law/florida/statutes/txt/ch202.txt",
+        "quote": "may deny the collection allowance if a taxpayer files an incomplete return"
+      },
+      {
+        "statement": "For partially late payments, disallowance is limited to the late portion and the taxpayer may need to substantiate the timely portion.",
+        "cite": "§ 202.28(1)(d)",
+        "file": "law/florida/statutes/txt/ch202.txt",
+        "quote": "limited to the percentage of the total tax due which was delinquent"
+      },
+      {
+        "statement": "The address assignment hold-harmless protection does not permit keeping excess collections, which must be refunded or credited to the customer before dealer relief.",
+        "cite": "§ 202.22(8)",
+        "file": "law/florida/statutes/txt/ch202.txt",
+        "quote": "only upon making refunds or providing credits to the customer"
+      }
+    ],
+    "payer": "The communications services dealer retains the deduction on qualifying amounts accounted for and remitted to Florida Department of Revenue.",
+    "period": "Per return and attributable portion of tax, applied to the particular jurisdiction credited with that tax.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Dealer return instructions for rounding the allowance when a dealer uses multiple methods. The archived DR-700019 is for consumers or purchasers."
+    ]
+  },
+  {
+    "id": "FloridaStorageTankFee",
+    "amount": [
+      {
+        "fact": "A new regulated facility owes $50 per tank initially.",
+        "cite": "§ 376.303(1)(b)2.a.",
+        "file": "law/florida/statutes/txt/ch376.txt",
+        "quote": "an initial registration fee of $50 per tank"
+      },
+      {
+        "fact": "A regulated replacement costs $25 per tank and ordinary renewal costs $25 per tank annually.",
+        "cite": "§ 376.303(1)(b)2.b.–c.",
+        "file": "law/florida/statutes/txt/ch376.txt",
+        "quote": "a tank replacement fee of $25 per tank"
+      },
+      {
+        "fact": "A payment more than 30 days late adds $20 per affected tank.",
+        "cite": "§ 376.303(1)(b)2.d.",
+        "file": "law/florida/statutes/txt/ch376.txt",
+        "quote": "an additional fee of $20 for each tank"
+      },
+      {
+        "fact": "Initial and annual fees for bulk product facilities are capped at $1,000 per tank.",
+        "cite": "§ 376.303(1)(b)2.e.",
+        "file": "law/florida/statutes/txt/ch376.txt",
+        "quote": "not to exceed $1,000 per tank"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The tank is a storage system regulated by the act and applicable department rules.",
+        "cite": "§ 376.303(1)(b)",
+        "file": "law/florida/statutes/txt/ch376.txt",
+        "quote": "for all storage systems regulated under this act"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The $25 renewal fee excludes stationary nonresidential tanks of 110 gallons or less and agricultural tanks of 550 gallons or less.",
+        "cite": "§ 376.303(1)(b)2.c.",
+        "file": "law/florida/statutes/txt/ch376.txt",
+        "quote": "stationary tanks of 110 gallons or less at nonresidential locations and agricultural tanks of 550 gallons or less"
+      },
+      {
+        "statement": "Annual fees accrue from registration up to removal or closure, and late registrants can be charged retroactively.",
+        "cite": "§ 376.303(1)(b)3.",
+        "file": "law/florida/statutes/txt/ch376.txt",
+        "quote": "until tank removal or closure"
+      },
+      {
+        "statement": "Covered aboveground hazardous substance tanks and compression vessels use a separate registration regime with its own exclusions and a $2,500 annual facility cap.",
+        "cite": "§ 376.303(1)(c)2.c.",
+        "file": "law/florida/statutes/txt/ch376.txt",
+        "quote": "shall not exceed $2,500 per facility"
+      }
+    ],
+    "payer": "The registration holder pays the Florida Department of Environmental Protection.",
+    "period": "Per regulated tank. Initial and replacement fees are due within 30 days of notification. Annual renewal is due July 1.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Applicable DEP registration schedules and applicability instructions for the tank system, including the actual bulk product facility rate."
+    ]
+  },
+  {
+    "id": "MiamiParkingSurcharge",
+    "amount": [
+      {
+        "fact": "The statute permits a local per-vehicle surcharge up to 15% of covered parking charges.",
+        "cite": "§ 166.271(1)",
+        "file": "law/florida/statutes/txt/ch166.txt",
+        "quote": "a discretionary per vehicle surcharge of up to 15 percent"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "Voters approve the levy by referendum in a city with at least 200,000 residents, over 20% exempt real property and a county population over 500,000.",
+        "cite": "§ 166.271(1)",
+        "file": "law/florida/statutes/txt/ch166.txt",
+        "quote": "subject to referendum approval by voters in the municipality"
+      },
+      {
+        "statement": "The paid space is at a public-access parking facility within the levying city.",
+        "cite": "§ 166.271(1)",
+        "file": "law/florida/statutes/txt/ch166.txt",
+        "quote": "parking facilities within the municipality which are open for use to the general public"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Airports, seaports, county administration buildings and other defined county projects are excluded.",
+        "cite": "§ 166.271(1)",
+        "file": "law/florida/statutes/txt/ch166.txt",
+        "quote": "not airports, seaports, county administration buildings, or other projects"
+      },
+      {
+        "statement": "Brackets are provided for by the levying municipality’s administration.",
+        "cite": "§ 166.271(3)",
+        "file": "law/florida/statutes/txt/ch166.txt",
+        "quote": "should provide for brackets applicable to transactions subject to the surcharge"
+      }
+    ],
+    "payer": "The municipality administers the surcharge locally. The actual customer charge and collection duties depend on the local levy.",
+    "period": "Per vehicle on each covered parking sale, rental or lease transaction.",
+    "dates": "The state authorization is available in 2026 and 2027. The city’s operative levy and dates need the local enactment.",
+    "rounding": "Local brackets govern where provided. The state statute gives no rounding formula.",
+    "two_readings": [
+      "The body of § 166.271(1) refers broadly to public-access parking facilities within city limits, while the section heading and state EDR handbook refer to municipal facilities. A local enactment is needed to determine coverage of privately operated facilities."
+    ],
+    "missing_from_archive": [
+      "City of Miami levy ordinance, referendum approval, actual rate and bracket table, and local rules identifying covered facilities and collectors."
+    ]
+  },
+  {
+    "id": "PropertyLevy",
+    "amount": [
+      {
+        "fact": "One mill is $1 per $1,000 of applicable taxable value.",
+        "cite": "§ 192.001(6), (10)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "one one-thousandth of a United States dollar"
+      },
+      {
+        "fact": "Use the authority’s taxable value, which is the assessed value less applicable exemptions.",
+        "cite": "§ 192.001(16)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "the assessed value of property minus the amount of any applicable exemption"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      },
+      {
+        "statement": "Real or tangible personal property is assessed as of January 1 and has positive taxable value for the authority.",
+        "cite": "§§ 192.001(6), 192.042",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "Real property, on January 1 of each year."
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Business inventory meeting the statutory definition is exempt.",
+        "cite": "§ 196.185",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "All items of inventory are exempt from ad valorem taxation."
+      },
+      {
+        "statement": "Qualifying tangible personal property receives up to $25,000 of assessed value per eligible return, with allocation required for certain property at multiple sites.",
+        "cite": "§ 196.183(1)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "up to $25,000 of assessed value"
+      },
+      {
+        "statement": "The 10% nonresidential assessment cap applies to nonschool levies and can produce a different school-taxable value.",
+        "cite": "§ 193.1555(2)–(3)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "For all levies other than school district levies"
+      },
+      {
+        "statement": "A qualifying ownership or control change or qualifying improvement can reset nonresidential assessed value as of the next January 1.",
+        "cite": "§ 193.1555(5)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "following a qualifying improvement or change of ownership or control"
+      },
+      {
+        "statement": "Unfinished real property improvements and tangible construction work in progress have no assessed value until substantially completed.",
+        "cite": "§ 192.042(1)–(2)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "Improvements or portions not substantially completed on January 1 shall have no value placed thereon."
+      },
+      {
+        "statement": "Timely payment discounts are applied separately from the nominal levy.",
+        "cite": "§ 197.162(1)",
+        "file": "law/florida/statutes/txt/ch197.txt",
+        "quote": "4 percent in the month of November"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "Applies in 2026 and 2027 under the archived text.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": []
+  },
+  {
+    "id": "CityMillage2026",
+    "amount": [
+      {
+        "fact": "City operating or UMSA millage is taken from the distinct City/UMSA column for the parcel’s code.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, City/UMSA column",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "City / UMSA"
+      },
+      {
+        "fact": "The ordinary City of Miami code 0100 operating rate is 7.1080 mills.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 0100",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0100 Miami 7.1080"
+      },
+      {
+        "fact": "The unincorporated area code 3000 operating rate is 1.9090 mills.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 3000",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "3000 Uninc. County 1.9090"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Miami DDA code 0101 has a distinct 0.3800-mill miscellaneous rate in addition to the shared city rate.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 0101",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0101 Miami (DDA) 7.1080 0.2536 0.3800"
+      },
+      {
+        "statement": "North Miami Beach code 0701 shows blank operating millage but has 0.1926 mills in city debt service.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, codes 0700 and 0701",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0701 North Miami Beach 0.1926"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel folio and authoritative tax district code assignment."
+    ]
+  },
+  {
+    "id": "DistrictMillage2026",
+    "amount": [
+      {
+        "fact": "The miscellaneous levy for Miami DDA code 0101 is 0.3800 mills.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 0101",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0101 Miami (DDA) 7.1080 0.2536 0.3800"
+      },
+      {
+        "fact": "Miami Beach code 0201 has a 0.7364-mill miscellaneous levy whereas 0200 has a blank in that column.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, codes 0200 and 0201",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0201 Miami Beach 5.8060 0.2693 0.7364"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Do not apply the Miami DDA levy to code 0100 even though both Miami rows have the same city operating millage.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, codes 0100 and 0101",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0100 Miami 7.1080 0.2536 5.4990"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [
+      "The rule label could mean the City/UMSA miscellaneous district column or any of the distinct ad valorem districts shown in the regional, county and other columns. The individual levy and code identify the rate."
+    ],
+    "missing_from_archive": [
+      "Parcel-to-district boundaries and the applicable district’s instrument for scope beyond what the chart shows."
+    ]
+  },
+  {
+    "id": "FireRescueMillage2026",
+    "amount": [
+      {
+        "fact": "The fire and rescue district rate is 2.3965 mills in rows where the Fire & Rescue column is populated.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 3000 and Fire & Rescue column",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "2.3965 0.2812 0.4638"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel is in the district made up of the unincorporated area and the cities named in the levy ordinance.",
+        "cite": "Miami-Dade FY 2026–27 agenda item F, § 1",
+        "file": "law/miami-dade/ordinances/fy2026-27-agenda-item-f.txt",
+        "quote": "unincorporated area of Miami-Dade County and the following municipalities"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Miami proper, Miami Beach, Coral Gables, Hialeah and Key Biscayne have a blank county Fire & Rescue column.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, codes 0100–0400 and 2400",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "2400 Key Biscayne"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel folio or district boundary determination if the correct millage code is unknown."
+    ]
+  },
+  {
+    "id": "LibraryMillage2026",
+    "amount": [
+      {
+        "fact": "The county library district rate is 0.2812 mills in rows where the Library column is populated.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 3000 and Library column",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "2.3965 0.2812 0.4638"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel is in the county library district, which covers UMSA and the municipalities named in the levy ordinance.",
+        "cite": "Miami-Dade FY 2026–27 agenda item G, § 1",
+        "file": "law/miami-dade/ordinances/fy2026-27-agenda-item-g.txt",
+        "quote": "The Library System consists of the unincorporated area of Miami-Dade County and the following municipalities"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Hialeah, North Miami and Homestead show no county Library levy even though they are in Miami-Dade County.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, codes 0400, 0600 and 1000",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0600 North Miami 7.4000"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel folio or district boundary determination if the correct millage code is unknown."
+    ]
+  },
+  {
+    "id": "PropertyTaxCity2026",
+    "amount": [
+      {
+        "fact": "City operating or UMSA millage is taken from the distinct City/UMSA column for the parcel’s code.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, City/UMSA column",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "City / UMSA"
+      },
+      {
+        "fact": "The ordinary City of Miami code 0100 operating rate is 7.1080 mills.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 0100",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0100 Miami 7.1080"
+      },
+      {
+        "fact": "The unincorporated area code 3000 operating rate is 1.9090 mills.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 3000",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "3000 Uninc. County 1.9090"
+      },
+      {
+        "fact": "City operating, debt and miscellaneous millage are separate columns.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, City/UMSA heading",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "City / UMSA Debt Misc."
+      },
+      {
+        "fact": "Use the authority’s taxable value, which is the assessed value less applicable exemptions.",
+        "cite": "§ 192.001(16)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "the assessed value of property minus the amount of any applicable exemption"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Miami DDA code 0101 has a distinct 0.3800-mill miscellaneous rate in addition to the shared city rate.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 0101",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0101 Miami (DDA) 7.1080 0.2536 0.3800"
+      },
+      {
+        "statement": "North Miami Beach code 0701 shows blank operating millage but has 0.1926 mills in city debt service.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, codes 0700 and 0701",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0701 North Miami Beach 0.1926"
+      },
+      {
+        "statement": "Business inventory meeting the statutory definition is exempt.",
+        "cite": "§ 196.185",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "All items of inventory are exempt from ad valorem taxation."
+      },
+      {
+        "statement": "The 10% nonresidential assessment cap applies to nonschool levies and can produce a different school-taxable value.",
+        "cite": "§ 193.1555(2)–(3)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "For all levies other than school district levies"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel’s certified city taxable value and district code."
+    ]
+  },
+  {
+    "id": "PropertyTaxSchools2026",
+    "amount": [
+      {
+        "fact": "The school rates are 5.4990 operating, 1.0000 voted operating and 0.1240 debt service.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, School Millages columns",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "5.4990 1.0000 0.1240"
+      },
+      {
+        "fact": "Use the authority’s taxable value, which is the assessed value less applicable exemptions.",
+        "cite": "§ 192.001(16)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "the assessed value of property minus the amount of any applicable exemption"
+      },
+      {
+        "fact": "One mill is $1 per $1,000 of applicable taxable value.",
+        "cite": "§ 192.001(6), (10)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "one one-thousandth of a United States dollar"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The 10% nonresidential assessment cap applies to nonschool levies and can produce a different school-taxable value.",
+        "cite": "§ 193.1555(2)–(3)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "For all levies other than school district levies"
+      },
+      {
+        "statement": "Business inventory meeting the statutory definition is exempt.",
+        "cite": "§ 196.185",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "All items of inventory are exempt from ad valorem taxation."
+      },
+      {
+        "statement": "Qualifying tangible personal property receives up to $25,000 of assessed value per eligible return, with allocation required for certain property at multiple sites.",
+        "cite": "§ 196.183(1)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "up to $25,000 of assessed value"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel’s certified school assessed and taxable values."
+    ]
+  },
+  {
+    "id": "PropertyTaxRegional2026",
+    "amount": [
+      {
+        "fact": "The chart’s Regional columns show 0.0948 for South Florida Water Management, 0.0327 for the Everglades Project, 0.1026 for Okeechobee Basin and 0.0270 for FIND.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, Regional Millages columns",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0.0948 0.0327 0.1026 0.0270"
+      },
+      {
+        "fact": "The Children’s Trust has a separate 0.4638-mill column under Other.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, Other and Total columns, code 0100",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0.4638 19.9544 19.9878"
+      },
+      {
+        "fact": "Use the authority’s taxable value, which is the assessed value less applicable exemptions.",
+        "cite": "§ 192.001(16)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "the assessed value of property minus the amount of any applicable exemption"
+      },
+      {
+        "fact": "One mill is $1 per $1,000 of applicable taxable value.",
+        "cite": "§ 192.001(6), (10)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "one one-thousandth of a United States dollar"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The 10% nonresidential assessment cap applies to nonschool levies and can produce a different school-taxable value.",
+        "cite": "§ 193.1555(2)–(3)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "For all levies other than school district levies"
+      },
+      {
+        "statement": "Business inventory meeting the statutory definition is exempt.",
+        "cite": "§ 196.185",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "All items of inventory are exempt from ad valorem taxation."
+      },
+      {
+        "statement": "Qualifying tangible personal property receives up to $25,000 of assessed value per eligible return, with allocation required for certain property at multiple sites.",
+        "cite": "§ 196.183(1)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "up to $25,000 of assessed value"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [
+      "Regional may mean only the four columns under the printed Regional Millages heading, or may describe regional taxing bodies more broadly. Children’s Trust is printed separately under Other."
+    ],
+    "missing_from_archive": [
+      "Parcel’s certified taxable value for each regional authority."
+    ]
+  },
+  {
+    "id": "PropertyTaxCounty2026",
+    "amount": [
+      {
+        "fact": "The countywide operating rate is 4.5740 mills and the countywide debt service rate is 0.3937 mills.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, County Millage and Debt Service columns",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "4.5740 0.3937"
+      },
+      {
+        "fact": "The fire and rescue district rate is 2.3965 mills in rows where the Fire & Rescue column is populated.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 3000 and Fire & Rescue column",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "2.3965 0.2812 0.4638"
+      },
+      {
+        "fact": "The county library district rate is 0.2812 mills in rows where the Library column is populated.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 3000 and Library column",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "2.3965 0.2812 0.4638"
+      },
+      {
+        "fact": "Use the authority’s taxable value, which is the assessed value less applicable exemptions.",
+        "cite": "§ 192.001(16)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "the assessed value of property minus the amount of any applicable exemption"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The 10% nonresidential assessment cap applies to nonschool levies and can produce a different school-taxable value.",
+        "cite": "§ 193.1555(2)–(3)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "For all levies other than school district levies"
+      },
+      {
+        "statement": "Business inventory meeting the statutory definition is exempt.",
+        "cite": "§ 196.185",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "All items of inventory are exempt from ad valorem taxation."
+      },
+      {
+        "statement": "A separately billed non-ad valorem assessment charges for a service or benefit without reference to the parcel’s taxable value.",
+        "cite": "Miami-Dade Property Appraiser, Taxing Authorities",
+        "file": "law/miami-dade/millage/taxing-authorities.txt",
+        "quote": "a special assessment or service charge that is not based on the value of the property"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [
+      "A county component can mean countywide operating and debt alone, or the entire county column group including fire and library district levies when applicable. The chart shows all four columns separately."
+    ],
+    "missing_from_archive": [
+      "Parcel’s certified taxable values and district code."
+    ]
+  },
+  {
+    "id": "PropertyTaxBill2026",
+    "amount": [
+      {
+        "fact": "Use the authority’s taxable value, which is the assessed value less applicable exemptions.",
+        "cite": "§ 192.001(16)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "the assessed value of property minus the amount of any applicable exemption"
+      },
+      {
+        "fact": "One mill is $1 per $1,000 of applicable taxable value.",
+        "cite": "§ 192.001(6), (10)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "one one-thousandth of a United States dollar"
+      },
+      {
+        "fact": "The combined rate for ordinary City of Miami code 0100 is 19.9544 mills for 2026.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 0100, Total Millage 2026",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0.4638 19.9544 19.9878"
+      },
+      {
+        "fact": "The total rate for unincorporated code 3000 is 16.8983 mills for 2026.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, code 3000, Total Millage 2026",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "0.4638 16.8983 16.9317"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2026 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2026-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The 10% nonresidential assessment cap applies to nonschool levies and can produce a different school-taxable value.",
+        "cite": "§ 193.1555(2)–(3)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "For all levies other than school district levies"
+      },
+      {
+        "statement": "A separately billed non-ad valorem assessment charges for a service or benefit without reference to the parcel’s taxable value.",
+        "cite": "Miami-Dade Property Appraiser, Taxing Authorities",
+        "file": "law/miami-dade/millage/taxing-authorities.txt",
+        "quote": "a special assessment or service charge that is not based on the value of the property"
+      },
+      {
+        "statement": "Timely payment discounts are applied separately from the nominal levy.",
+        "cite": "§ 197.162(1)",
+        "file": "law/florida/statutes/txt/ch197.txt",
+        "quote": "4 percent in the month of November"
+      },
+      {
+        "statement": "Qualifying tangible personal property receives up to $25,000 of assessed value per eligible return, with allocation required for certain property at multiple sites.",
+        "cite": "§ 196.183(1)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "up to $25,000 of assessed value"
+      },
+      {
+        "statement": "A qualifying ownership or control change or qualifying improvement can reset nonresidential assessed value as of the next January 1.",
+        "cite": "§ 193.1555(5)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "following a qualifying improvement or change of ownership or control"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2026 adopted levy for the 2026 tax roll. The 2025 comparison column is historical and the 2027 adopted rates are separate.",
+    "rounding": "silent",
+    "two_readings": [
+      "Multiplying the combined rate by one taxable value works when every authority has that same value. When school or other authority values differ, the bill’s ad valorem subtotal comes from computing each levy on its applicable taxable value and adding them. The certified bill may also contain non-ad valorem lines."
+    ],
+    "missing_from_archive": [
+      "Parcel’s certified values by taxing authority, district code and any non-ad valorem assessments on the bill."
+    ]
+  },
+  {
+    "id": "CityMillage2025",
+    "amount": [
+      {
+        "fact": "City operating or UMSA millage is taken from the distinct City/UMSA column for the parcel’s code.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, City/UMSA column",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "City / UMSA"
+      },
+      {
+        "fact": "The ordinary City of Miami code 0100 operating rate is 7.1080 mills.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 0100",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0100 Miami 7.1080"
+      },
+      {
+        "fact": "The unincorporated area code 3000 operating rate is 1.9090 mills.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 3000",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "3000 Uninc. County 1.9090"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Miami DDA code 0101 has a distinct 0.3900-mill miscellaneous rate in addition to the shared city rate.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 0101",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0101 Miami (DDA) 7.1080 0.2536 0.3900"
+      },
+      {
+        "statement": "North Miami Beach code 0701 shows blank operating millage but has 0.2000 mills in city debt service.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, codes 0700 and 0701",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0701 North Miami Beach 0.2000"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2025 adopted levy and 2025 tax roll, even if the bill was paid in early 2026.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel folio and authoritative tax district code assignment."
+    ]
+  },
+  {
+    "id": "CityDebtMillage2025",
+    "amount": [
+      {
+        "fact": "City debt is a distinct column with parcel-code-specific rates.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, City/UMSA header",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "City / UMSA Debt Misc."
+      },
+      {
+        "fact": "City of Miami codes 0100 and 0101 use 0.2536 mills in city debt.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, codes 0100 and 0101",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0100 Miami 7.1080 0.2536"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Code 0701 has city debt even though it has no city operating millage.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 0701",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0701 North Miami Beach 0.2000"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2025 adopted levy and 2025 tax roll, even if the bill was paid in early 2026.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel folio and authoritative tax district code assignment."
+    ]
+  },
+  {
+    "id": "DistrictMillage2025",
+    "amount": [
+      {
+        "fact": "The miscellaneous levy for Miami DDA code 0101 is 0.3900 mills.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 0101",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0101 Miami (DDA) 7.1080 0.2536 0.3900"
+      },
+      {
+        "fact": "Miami Beach code 0201 has a 0.7305-mill miscellaneous levy whereas 0200 has a blank in that column.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, codes 0200 and 0201",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0201 Miami Beach 5.8560 0.2779 0.7305"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Do not apply the Miami DDA levy to code 0100 even though both Miami rows have the same city operating millage.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, codes 0100 and 0101",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0100 Miami 7.1080 0.2536 5.4990"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2025 adopted levy and 2025 tax roll, even if the bill was paid in early 2026.",
+    "rounding": "silent",
+    "two_readings": [
+      "The rule label could mean the City/UMSA miscellaneous district column or any of the distinct ad valorem districts shown in the regional, county and other columns. The individual levy and code identify the rate."
+    ],
+    "missing_from_archive": [
+      "Parcel-to-district boundaries and the applicable district’s instrument for scope beyond what the chart shows."
+    ]
+  },
+  {
+    "id": "FireRescueMillage2025",
+    "amount": [
+      {
+        "fact": "The fire and rescue district rate is 2.3965 mills in rows where the Fire & Rescue column is populated.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 3000 and Fire & Rescue column",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "2.3965 0.2812 0.4638"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Miami proper, Miami Beach, Coral Gables, Hialeah and Key Biscayne have a blank county Fire & Rescue column.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, codes 0100–0400 and 2400",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "2400 Key Biscayne"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2025 adopted levy and 2025 tax roll, even if the bill was paid in early 2026.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel folio or district boundary determination if the correct millage code is unknown."
+    ]
+  },
+  {
+    "id": "LibraryMillage2025",
+    "amount": [
+      {
+        "fact": "The county library district rate is 0.2812 mills in rows where the Library column is populated.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 3000 and Library column",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "2.3965 0.2812 0.4638"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "Hialeah, North Miami and Homestead show no county Library levy even though they are in Miami-Dade County.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, codes 0400, 0600 and 1000",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "0600 North Miami 7.4000"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2025 adopted levy and 2025 tax roll, even if the bill was paid in early 2026.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel folio or district boundary determination if the correct millage code is unknown."
+    ]
+  },
+  {
+    "id": "PropertyTaxSchools2025",
+    "amount": [
+      {
+        "fact": "The school rates are 5.4990 operating, 1.0000 voted operating and 0.1340 debt service.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, School Millages columns",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "5.4990 1.0000 0.1340"
+      },
+      {
+        "fact": "Use the authority’s taxable value, which is the assessed value less applicable exemptions.",
+        "cite": "§ 192.001(16)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "the assessed value of property minus the amount of any applicable exemption"
+      },
+      {
+        "fact": "One mill is $1 per $1,000 of applicable taxable value.",
+        "cite": "§ 192.001(6), (10)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "one one-thousandth of a United States dollar"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The 10% nonresidential assessment cap applies to nonschool levies and can produce a different school-taxable value.",
+        "cite": "§ 193.1555(2)–(3)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "For all levies other than school district levies"
+      },
+      {
+        "statement": "Business inventory meeting the statutory definition is exempt.",
+        "cite": "§ 196.185",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "All items of inventory are exempt from ad valorem taxation."
+      },
+      {
+        "statement": "Qualifying tangible personal property receives up to $25,000 of assessed value per eligible return, with allocation required for certain property at multiple sites.",
+        "cite": "§ 196.183(1)",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "up to $25,000 of assessed value"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2025 adopted levy and 2025 tax roll, even if the bill was paid in early 2026.",
+    "rounding": "silent",
+    "two_readings": [],
+    "missing_from_archive": [
+      "Parcel’s certified school assessed and taxable values."
+    ]
+  },
+  {
+    "id": "PropertyTaxCounty2025",
+    "amount": [
+      {
+        "fact": "The countywide operating rate is 4.5740 mills and the countywide debt service rate is 0.4171 mills.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, County Millage and Debt Service columns",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "4.5740 0.4171"
+      },
+      {
+        "fact": "The fire and rescue district rate is 2.3965 mills in rows where the Fire & Rescue column is populated.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 3000 and Fire & Rescue column",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "2.3965 0.2812 0.4638"
+      },
+      {
+        "fact": "The county library district rate is 0.2812 mills in rows where the Library column is populated.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, code 3000 and Library column",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "2.3965 0.2812 0.4638"
+      },
+      {
+        "fact": "Use the authority’s taxable value, which is the assessed value less applicable exemptions.",
+        "cite": "§ 192.001(16)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "the assessed value of property minus the amount of any applicable exemption"
+      }
+    ],
+    "conditions": [
+      {
+        "statement": "The parcel has a published tax district code matching the rate row.",
+        "cite": "Miami-Dade 2025 Adopted Millage Rates, row labels",
+        "file": "law/miami-dade/millage/2025-adopted-millage-chart.txt",
+        "quote": "Millage Code"
+      },
+      {
+        "statement": "The property is within the area to which the levy applies.",
+        "cite": "§ 192.001(9)",
+        "file": "law/florida/statutes/txt/ch192.txt",
+        "quote": "against all appropriately located property"
+      }
+    ],
+    "exceptions": [
+      {
+        "statement": "The 10% nonresidential assessment cap applies to nonschool levies and can produce a different school-taxable value.",
+        "cite": "§ 193.1555(2)–(3)",
+        "file": "law/florida/statutes/txt/ch193.txt",
+        "quote": "For all levies other than school district levies"
+      },
+      {
+        "statement": "Business inventory meeting the statutory definition is exempt.",
+        "cite": "§ 196.185",
+        "file": "law/florida/statutes/txt/ch196.txt",
+        "quote": "All items of inventory are exempt from ad valorem taxation."
+      },
+      {
+        "statement": "A separately billed non-ad valorem assessment charges for a service or benefit without reference to the parcel’s taxable value.",
+        "cite": "Miami-Dade Property Appraiser, Taxing Authorities",
+        "file": "law/miami-dade/millage/taxing-authorities.txt",
+        "quote": "a special assessment or service charge that is not based on the value of the property"
+      }
+    ],
+    "payer": "The assessed property owner owes the levy. The county tax collector collects it for the taxing authorities.",
+    "period": "Annual levy using the January 1 assessment and the certified roll for the tax year.",
+    "dates": "2025 adopted levy and 2025 tax roll, even if the bill was paid in early 2026.",
+    "rounding": "silent",
+    "two_readings": [
+      "A county component can mean countywide operating and debt alone, or the entire county column group including fire and library district levies when applicable. The chart shows all four columns separately."
+    ],
+    "missing_from_archive": [
+      "Parcel’s certified taxable values and district code."
+    ]
+  }
+]

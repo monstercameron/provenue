@@ -87,3 +87,20 @@ For these rows the right-hand figures are both the hand result and the kernel re
 The Form 8752 threshold with a positive deposit and no past payment requirement was outside the verified cases. The statute and archived regulation define the amount after subtracting the balance. The form tests line 9a before the line 10 balance. I did not find a documented filing with that combination. [IRS Form 8752, lines 9a–12a](https://www.irs.gov/pub/irs-pdf/f8752.pdf).
 
 The check covered the listed examples and source provisions. It did not establish cent rounding for every return format, property levy or local remittance. In particular the three property computations in the table use exact-cent products, so they cannot adjudicate the levy rounding question. The 2027 county surtax was confirmed from the 2027 form. I did not extrapolate a new property roll or assume a 2027 Q2 federal underpayment rate. I did not rely on a proposed change as enacted.
+
+## Answers
+
+Added by the lead on 2026-12-22, after the repairs were merged. The passages read for each decision are in [`research/notes-rule-conditions.md`](../notes-rule-conditions.md).
+
+| Point | Answer | Change |
+|---|---|---|
+| 1 to 8 | accepted | The missing facts are now inputs (students in the United States, kind of distillery, tips under the wage base, basis placed in service in the year, month in which the estimate is first due) or typed conditions with their passage. The sale of a partnership interest is a rule of its own. |
+| 9 | **in part** | Exempt buyers and direct-pay permits are conditions. The $100,000 yearly limit has no rule of its own. |
+| 10 to 14 | accepted | New inputs with theorems for the reviewer's cases: $5,100, $1,800 and $1,435.20 are now proved amounts. |
+| 15 to 19 | accepted | The words of the inputs were corrected, and license, records, timely payment and kind of lodging are conditions. |
+| 20 to 23 | **open** | These are gaps in the scenarios of `tax/`, not in a rule. They are taken up after the proofs for periods and places are merged. |
+| 24 | accepted, **open** | That the proposed rates were adopted is now a condition. The signed order is not in the archive. |
+
+Accepted 19, in part 1, open 4, rejected 0. The repair found two more rules with the fault of point 12 (`SelfDealingTax`, and `SelfDealingManagerTax` in its amount) and a missing 14% line in `ForeignPersonWithholding`.
+
+**What this does not say.** The repairs cover the rules of the sample and their close relatives. The rate found, 20 of 40, still describes the rules that nobody has read again. After the blind fact lists have been compared with the rules, a new random sample will be drawn and reviewed.

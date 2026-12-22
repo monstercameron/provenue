@@ -29,7 +29,11 @@ func mainItem(label string, amount tax.Money) h.Node {
 
 // lineNode is one tax: what it is called, how much, where it is reported, and the way to its proof. info is the first words of the second row.
 func lineNode(ctx context.Context, l tax.Line, info string) h.Node {
-	for _, part := range []string{l.Form, l.Due} {
+	estimate := ""
+	if l.Estimate {
+		estimate = "Estimate"
+	}
+	for _, part := range []string{estimate, l.Form, l.Due} {
 		if part != "" {
 			if info != "" {
 				info += " · "

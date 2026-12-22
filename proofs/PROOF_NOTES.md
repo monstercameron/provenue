@@ -47,6 +47,21 @@ meanings agree. The check is run by Lean's kernel for every rule. The tax theore
 The same data is then printed as Go. The printer is not proved. A test parses the printed Go with Go's own parser and compares the calculation and the range checks with the rule, node by node, and also replays about 100,000
 values computed inside Lean. The test does not look at everything: error texts, for example, are not compared.
 
+## From rules to answers: plans
+
+A rule says how much a tax is on an amount. Someone still has to decide which rules apply, for which period, for which place, on which amount, and how the rounded results are added. That used to be hand-written
+Go, and the later bugs were all there. It is now data in Lean too (`TaxKernel/Business`), with its own theorems:
+
+- **Periods.** Each tax used in a plan carries the period over which the law or the return settles it (one payment of wages, a quarter, a year, one sale, one document, one tax bill), with a quoted passage. An
+  amount worked out for another period is marked as an estimate, and a check rejects every plan that uses an estimate for a longer period than its own.
+- **Plans.** A plan lists its inputs and its steps: a value, the condition under which it applies, who pays, to whom, on which form. Its arithmetic may only add, subtract and compare; every rate and every
+  rounding is inside a rule. The interval check of the rules covers plans as well, so a plan never calls a rule outside the range for which the rule was proved. Go methods are printed from the plans, and a test
+  reads them back.
+- **Places.** One list of places holds every spelling that the tables use. A label belongs to one place, and an unknown label is an error.
+
+What stays outside: whether the user's answers are true, whether the conditions of a plan are a correct reading of the law (they are written next to the citations, and some are proved equal to an independent table),
+and the calendar of due dates, which is still Go.
+
 ## Rounding
 
 The law often does not say how to round. Where it does, the theorem uses its words (Florida sales tax: "carried to the third decimal place", up "when the third decimal is greater than four"; proved equal to
@@ -71,7 +86,7 @@ inputs. Each record in `research/` states when a tax applies; a tax professional
 
 # The theorems
 
-416 headline theorems with notes, 140 supporting lemmas, 364 shipped rules.
+458 headline theorems with notes, 203 supporting lemmas, 380 shipped rules.
 
 ## The rule language and its two meanings
 
@@ -96,7 +111,7 @@ Source: [`proofs/TaxKernel/Sound.lean`](TaxKernel/Sound.lean)
 
 `range_sound` is the bridge between proof and source code. It is proved once, for every possible rule.
 
-Supporting lemmas: `fit_some`, `mul_corners`, `mul_corners'`, `mulIval_sound`, `div_sound`, `InRange.snoc`, `InRange.nil`, `InRange.cons`, `FitsAll.snoc`, `range_sound`, `rangeArgs_sound`.
+Supporting lemmas: `fit_some`, `mul_corners`, `mul_corners'`, `mulIval_sound`, `div_sound`, `InRange.snoc`, `InRange.nil`, `InRange.cons`, `FitsAll.snoc`, `sum_bounds`, `sumGo_sound`, `range_sound`, `rangeArgs_sound`.
 
 
 ## Rules, statutory constants and the checks every rule must pass
@@ -5390,6 +5405,595 @@ theorem tangibleTaxable_correct (a : Int) :
 Supporting lemmas: `seTax_eval`.
 
 
+## The period over which each tax is settled
+
+Source: [`proofs/TaxKernel/Business/Taxes.lean`](TaxKernel/Business/Taxes.lean)
+
+A rule can be right for one paycheck and still be the wrong thing to add up, because the return is quarterly or yearly. Here every rule that the business plans use is listed with the period that one
+call covers and the period over which the law, or the form that reports the tax, settles it. The second one is a quotation from the archived source, checked by `tools/lawcheck.py` like every number:
+the quoted word ("quarterly", "for each calendar year") has to stand for the period claimed.
+
+If the two periods differ, one call gives an estimate. A plan may show an estimate, marked as one, but `Plan.periodsOk` rejects a plan that adds estimates up to a longer period.
+
+### Every tax used in a plan has one settlement period, taken from the law, and a yearly sum is a sum of settled amounts
+
+- **Law:** the passages quoted in this file, among them IRC 3102(a) ("as and when paid"), the Instructions for Form 941 ("quarterly"), IRC 3301 ("for each calendar year") and s. 443.131(1), Fla. Stat. ("for each calendar quarter").
+- **Says:** no rule is listed twice; for each, the quoted word stands for the period claimed; and a rule that adds up a year (for example SocialSecurityEmployerYear) calls only listed rules that are settled for exactly the part it adds, a quarter or a paycheck.
+- **Why:** FutaTax on one paycheck is correct and must still not be added up. This makes "may be added up" a property that is checked for each rule instead of a thing to remember.
+- **Limits:** that the quoted passage is the one that governs the tax is a reading of the law, not a theorem.
+
+```lean
+theorem taxes_have_periods : (Taxes.map (·.rule.fn)).Nodup ∧ ∀ t ∈ Taxes, t.consistent Taxes = true
+```
+
+### On a paycheck, the four taxes withheld are final and the employer's four are estimates
+
+- **Law:** IRC 3102(a), 3402(a)(1) for the money withheld; Forms 941 and RT-6 (quarter) and Form 940 (year) for the employer's taxes.
+- **Says:** exactly SocialSecurityEmployer, MedicareEmployer, FutaTax and FloridaReemploymentTax are marked as estimates among all rules the plans use.
+- **Why:** spelled out, so that a change in the table cannot silently turn an estimate into a settled amount.
+
+```lean
+theorem estimates_are : Taxes.filter (·.estimate) = [tSsEmployer, tMedEmployer, tFuta, tRt]
+```
+
+
+## Payroll taxes settled over a quarter or a year
+
+Source: [`proofs/TaxKernel/Business/Payroll.lean`](TaxKernel/Business/Payroll.lean)
+
+The rules in `Federal/Payroll.lean` work on one paycheck. That is what the law asks for the taxes an employer *withholds*. The employer's own taxes are not owed per paycheck:
+
+* Form 941 (each quarter) multiplies the taxable wages of all employees together by the Social Security and Medicare rates. Its line 7 adjusts "for fractions of cents" only for the employee share.
+* Form 940 (each year) multiplies the taxable wages of all employees together by 0.006.
+* Form RT-6 (each quarter) multiplies the taxable wages of all employees together by the assigned rate.
+
+So the employer's side is rounded once per return, not once per paycheck or per employee. These rules compute the bases and the taxes of the returns for employees who are paid the same amount on
+every payday. The yearly amounts withheld are the paychecks added up one by one, because that is the money that really left the employees' pay.
+
+One thing here is an assumption and not law: when `periods` paydays fall in a year, payday number i (counted from 0) is taken to fall in quarter floor(4 i / periods).
+
+### Splitting a year's pay into paychecks neither loses nor adds a cent
+
+- **Law:** none; this is the assumption "the same pay on every payday" made exact.
+- **Says:** for every yearly pay and every number of paydays, the paychecks add up to the yearly pay, each payday's year-to-date amount is what was paid on the days before it, and two paychecks never differ by more than one cent.
+- **Why:** yearly pay divided by 26 is rarely a whole number of cents. Dropping the remainder would understate the wages of the year by up to 25 cents an employee.
+
+```lean
+theorem pay_split (a : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
+    sumTo (fun i => payOf.run [a, n, i]) n = a ∧
+    (∀ i : Nat, i < n → paidBefore.run [a, n, (i : Int) + 1] = paidBefore.run [a, n, i] + payOf.run [a, n, i]) ∧
+    ∀ i : Nat, i < n → a / n ≤ payOf.run [a, n, i] ∧ payOf.run [a, n, i] ≤ a / n + 1
+```
+
+### The four quarters of a year add up to the year, whatever the pay schedule
+
+- **Law:** IRC 3121(a)(1) and s. 443.1217(2)(b)2., Fla. Stat., set yearly limits; Forms 941 and RT-6 ask for the part that falls in each quarter.
+- **Says:** for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida wages to min(pay, $7,000).
+- **Why:** the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.
+- **Limits:** which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it.
+
+```lean
+theorem quarters_add_up (a n : Int) (ha : 0 ≤ a) (hn : 1 ≤ n) :
+    quarterWages.run [a, n, 0] + quarterWages.run [a, n, 1] + quarterWages.run [a, n, 2] + quarterWages.run [a, n, 3] = a ∧
+    quarterSsWages.run [a, n, 0] + quarterSsWages.run [a, n, 1] + quarterSsWages.run [a, n, 2] + quarterSsWages.run [a, n, 3] = min a 18450000 ∧
+    quarterRtWages.run [a, n, 0] + quarterRtWages.run [a, n, 1] + quarterRtWages.run [a, n, 2] + quarterRtWages.run [a, n, 3] = min a 700000
+```
+
+### The yearly federal unemployment tax does not depend on how pay is split into paychecks
+
+- **Law:** IRC 3301 imposes the tax "for each calendar year"; 3306(b)(1) limits it to the first $7,000 paid "during any calendar year"; Form 940 multiplies the year's taxable wages once.
+- **Says:** take any two sequences of payments to an employee with the same total, equal or not, weekly or once. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total, so FutaTaxYear returns the same tax for both.
+- **Why:** this is what "a yearly tax" means. The first version of the business layer added up 26 rounded paychecks and got $378.01 where Form 940 gives $378.00.
+
+```lean
+theorem futa_split_independent (ws vs : List Int) (hw : ∀ w ∈ ws, 0 ≤ w) (hv : ∀ v ∈ vs, 0 ≤ v) (h : ws.sum = vs.sum) (r : Int) :
+    let taxable := overYear (fun w y => min w (max 0 (700000 - y))) 0
+    taxable ws = futaWages.run [ws.sum] ∧ futaYear.run [taxable ws, r] = futaYear.run [taxable vs, r]
+```
+
+### Quarterly payroll taxes depend only on what was paid by the end of each quarter
+
+- **Law:** Form 941, lines 5a and 7, and Form RT-6, lines 4 and 5: one multiplication per quarter, on the wages that are still below the yearly limit.
+- **Says:** split one quarter's pay into any two sequences of payments with the same total, after the same earlier pay `y`. The Social Security wages and the Florida taxable wages of the quarter are the same, and so are SocialSecurityEmployerQuarter and FloridaReemploymentTaxQuarter.
+- **Why:** a business that moves from weekly to monthly pay should not see its quarterly returns change.
+
+```lean
+theorem quarter_split_independent (ws vs : List Int) (hw : ∀ w ∈ ws, 0 ≤ w) (hv : ∀ v ∈ vs, 0 ≤ v) (h : ws.sum = vs.sum) (y r : Int) (hy : 0 ≤ y) :
+    ssQuarter.run [overYear (fun w y => min w (max 0 (18450000 - y))) y ws] = ssQuarter.run [overYear (fun w y => min w (max 0 (18450000 - y))) y vs] ∧
+    rtQuarter.run [overYear (fun w y => min w (max 0 (700000 - y))) y ws, r] = rtQuarter.run [overYear (fun w y => min w (max 0 (700000 - y))) y vs, r]
+```
+
+### The employer's returns are 6.2%, 1.45%, the state rate and the FUTA rate of all taxable wages together, rounded once
+
+- **Law:** IRC 3111(a) and (b), 3301, 3302(b), s. 443.131; Instructions for Forms 941, 940 and RT-6.
+- **Says:** each quarterly or yearly tax is the nearest cent to its rate times the total taxable wages of all employees.
+- **Why:** correctness statement. The base is a total, so the rounding error is at most half a cent for the whole return, not half a cent per employee and paycheck.
+
+```lean
+theorem employer_return_correct (t r : Int) :
+    Nearest (ssQuarter.run [t]) (t * 6200) 100000 ∧ Nearest (medicareQuarter.run [t]) (t * 1450) 100000 ∧ Nearest (rtQuarter.run [t, r]) (t * r) 100000 ∧
+    Nearest (futaYear.run [t, r]) (t * (6000 - (5400 - r))) 100000
+```
+
+### A year is four quarterly returns, not one yearly product
+
+- **Law:** 26 CFR 31.6011(a)-1 and s. 443.131(1), Fla. Stat.: a return for each calendar quarter.
+- **Says:** the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.
+- **Why:** the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.
+
+```lean
+theorem employer_year (a b c d r : Int) :
+    ssYear.run [a, b, c, d] = ssQuarter.run [a] + ssQuarter.run [b] + ssQuarter.run [c] + ssQuarter.run [d] ∧
+    medicareYear.run [a, b, c, d] = medicareQuarter.run [a] + medicareQuarter.run [b] + medicareQuarter.run [c] + medicareQuarter.run [d] ∧
+    rtYear.run [a, b, c, d, r] = rtQuarter.run [a, r] + rtQuarter.run [b, r] + rtQuarter.run [c, r] + rtQuarter.run [d, r] ∧
+    -200000 ≤ 100000 * ssYear.run [a, b, c, d] - 6200 * (a + b + c + d) ∧ 100000 * ssYear.run [a, b, c, d] - 6200 * (a + b + c + d) ≤ 200000
+```
+
+### The employer's share agrees with lines 5a and 5c of Form 941, and the FUTA tax with line 8 of Form 940
+
+- **Law:** Instructions for Form 941 (2026): column 1 of line 5a times 0.124 and of line 5c times 0.029, both for all employees together; line 7 adjusts only the employee share for "fractions of cents". Instructions for Form 940 (2026): "multiply line 7 by 0.006".
+- **Says:** twice the employer's Social Security and Medicare tax for a quarter differs from line 5a plus line 5c by at most three cents, for any wages, and line 8 of Form 940 is exactly FutaTaxYear without a credit reduction.
+- **Why:** the forms print combined rates and never the employer's half. The constants 0.124, 0.029 and 0.006 are read from the forms and the rule uses the statutes' 6.2%, 1.45% and 6% less 5.4%, so a wrong rate on either side would break the statement.
+- **Limits:** the form does not say which half gets an odd cent.
+
+```lean
+theorem form941_shares (s m : Int) :
+    let col2 := halfUp.run [s * line5a.value, 100000] + halfUp.run [m * line5c.value, 100000]
+    let ours := 2 * (ssQuarter.run [s] + medicareQuarter.run [m])
+    ours - 3 ≤ col2 ∧ col2 ≤ ours + 3 ∧ futaYear.run [s, 0] = halfUp.run [s * form940Rate.value, 100000]
+```
+
+### Florida's own example, Form RT-89: four employees over four quarters
+
+- **Law:** Form RT-89 of the Department of Revenue prints four quarterly reports of an employer with a rate of .0270. Employee 1 earns $3,000 every quarter; employee 2 earns $9,000, $9,000, $6,000 and nothing; employee 3 earns $4,000, $3,000, $7,000 and $500; employee 4 earns $1,000, $2,000, $2,000 and $2,000.
+- **Says:** the wages still below $7,000 a year add up to $15,000, $8,000, $3,000 and $2,000, and the tax on line 5 is $405.00, $216.00, $81.00 and $54.00, as printed.
+- **Why:** an official worked example that covers the yearly limit, the quarterly period and the total over employees at once.
+
+```lean
+theorem rt89_example :
+    let taxable (paid : List Int) (q : Nat) : Int := min 700000 (paid.take (q + 1)).sum - min 700000 (paid.take q).sum
+    let staff : List (List Int) := [[300000, 300000, 300000, 300000], [900000, 900000, 600000, 0], [400000, 300000, 700000, 50000], [100000, 200000, 200000, 200000]]
+    let line4 (q : Nat) : Int := (staff.map (taxable · q)).sum
+    [line4 0, line4 1, line4 2, line4 3] = [1500000, 800000, 300000, 200000] ∧
+    [rtQuarter.run [line4 0, 2700], rtQuarter.run [line4 1, 2700], rtQuarter.run [line4 2, 2700], rtQuarter.run [line4 3, 2700]] = [40500, 21600, 8100, 5400]
+```
+
+### What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate
+
+- **Law:** IRC 3102(a) (deduct "as and when paid"); 26 CFR 31.3102-1(d) (round each deduction); IRC 3121(a)(1) and 3102(f)(1) (yearly limits).
+- **Says:** for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at most n half-cents.
+- **Why:** this difference is the one Form 941 line 7 calls "fractions of cents". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the yearly product it can be.
+
+```lean
+theorem withheld_year (a : Int) (n : Nat) (ha : 0 ≤ a) (hn : 1 ≤ n) :
+    (2 * (100000 * yearSs.run [a, n] - min a 18450000 * 6200) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearSs.run [a, n] - min a 18450000 * 6200)) ∧
+    (2 * (100000 * yearMedicare.run [a, n] - a * 1450) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearMedicare.run [a, n] - a * 1450)) ∧
+    (2 * (100000 * yearAdditional.run [a, n] - max 0 (a - 20000000) * 900) ≤ 100000 * n ∧ -(100000 * n) ≤ 2 * (100000 * yearAdditional.run [a, n] - max 0 (a - 20000000) * 900))
+```
+
+### Adding up rounded paychecks misses the settled tax by at most half a cent per paycheck, and it does miss
+
+- **Law:** Form 940 is a yearly return and Form 941 a quarterly one; neither is a sum of paychecks.
+- **Says:** for one employee with n paydays, FUTA added up from paychecks differs from FutaTaxYear by at most (n + 1) half-cents. It is not zero in general. With $36,000 a year paid every two weeks the paychecks add up to $42.01 of FUTA and the return says $42.00. For nine people who earn $50,000 each, the paychecks add up to $27,899.82 of employer Social Security and the four quarterly returns to $27,900.00.
+- **Why:** this is the reason why per-paycheck employer taxes are marked as estimates and may not be added up. The bound says how wrong such a sum can be, the examples that it happens with ordinary numbers.
+
+```lean
+theorem paychecks_drift :
+    (∀ (a : Int) (n : Nat), 0 ≤ a → 1 ≤ n →
+      200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a], 0]) ≤ 100000 * (n + 1) ∧
+      -(100000 * (n + 1)) ≤ 200000 * (futaPaychecks a n - futaYear.run [futaWages.run [a], 0])) ∧
+    futaPaychecks 3600000 26 = 4201 ∧ futaYear.run [futaWages.run [3600000], 0] = 4200 ∧
+    9 * ssPaychecks 5000000 26 = 2789982 ∧ ssYear.run ([0, 1, 2, 3].map fun q => 9 * quarterSsWages.run [5000000, 26, q]) = 2790000
+```
+
+### n equal employees owe n times the tax only where the tax is rounded per person
+
+- **Law:** Forms 941, 940 and RT-6 multiply the wages of all employees together; withholding is per employee (IRC 3102(a)).
+- **Says:** for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.
+- **Why:** multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.
+
+```lean
+theorem equal_employees (n t : Int) (hn : 0 ≤ n) :
+    (200000 * (ssQuarter.run [n * t] - n * ssQuarter.run [t]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (ssQuarter.run [n * t] - n * ssQuarter.run [t])) ∧
+    (200000 * (medicareQuarter.run [n * t] - n * medicareQuarter.run [t]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (medicareQuarter.run [n * t] - n * medicareQuarter.run [t])) ∧
+    (200000 * (futaYear.run [n * t, 0] - n * futaYear.run [t, 0]) ≤ 100000 * (n + 1) ∧ -(100000 * (n + 1)) ≤ 200000 * (futaYear.run [n * t, 0] - n * futaYear.run [t, 0])) ∧
+    ∀ k, t * 6200 = 100000 * k → ssQuarter.run [n * t] = n * ssQuarter.run [t]
+```
+
+### Nine employees do not always owe nine times the tax of one
+
+- **Law:** line 8 of Form 940 and line 5a of Form 941 multiply the total for all employees.
+- **Says:** nine employees with $1,000.90 of FUTA wages each owe $54.05 on Form 940, while nine times the rounded $6.01 is $54.09. For Social Security on the same wages it is $558.50 against 9 x $62.06 = $558.54.
+- **Why:** a counterexample with ordinary numbers. The old business layer gave the larger amounts.
+
+```lean
+theorem headcount_counterexample :
+    futaYear.run [9 * 100090, 0] = 5405 ∧ 9 * futaYear.run [100090, 0] = 5409 ∧
+    ssQuarter.run [9 * 100090] = 55850 ∧ 9 * ssQuarter.run [100090] = 55854
+```
+
+### The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments
+
+- **Law:** IRC 4980H(a), (c)(1), (c)(2)(A), (c)(2)(D).
+- **Says:** with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.
+- **Why:** the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.
+
+```lean
+theorem acaYear_correct (n : Int) :
+    (n < 50 → acaYear.run [n] = 0) ∧ (50 ≤ n → acaYear.run [n] = 12 * acaNoOffer.run [n])
+```
+
+Supporting lemmas: `paid_eval`, `pay_eval`, `before_eval`, `split_facts`, `paid_eq`, `pay_eq`, `paid_mono`, `paid_ends`, `sumTo_telescope`, `quarter_eval`, `quarterSs_eval`, `quarterRt_eval`, `paidBy_facts`, `taxable_adds_up`, `sumTo_drift`, `yearSs_eval`, `yearMedicare_eval`, `yearAdditional_eval`.
+
+
+## One list of places
+
+Source: [`proofs/TaxKernel/Business/Places.lean`](TaxKernel/Business/Places.lean)
+
+Miami-Dade County has 34 municipalities and an unincorporated area. The sources spell them in different ways ("Bay Harbor Islands", "BAY HARBOR ISLAND", "1300 Bay Harbor Island"), order them differently and
+leave some out, and the Property Appraiser's chart has two rows for three of them. Here every place is listed once, with every spelling that any source or the API uses. The theorems say that a
+label names one place only and that in every rate table the label of a row and the name inside the quoted law belong to the same place. The Go lookup is printed from this list; a label that is not in it is
+an error, and so is a place that has two rows when the label does not say which.
+
+### A label names exactly one place
+
+- **Law:** none; the names come from the state's and the county's rate tables.
+- **Says:** no label occurs twice in the whole list, neither within a place nor in two places, and "elsewhere" is not the name of a place.
+- **Why:** the business layer once looked up a millage by label, did not find it and used the first row, the City of Miami. With unique labels a lookup has one answer or none, and none is an error.
+
+```lean
+theorem labels_are_unique : (Lookup.map (·.label)).Nodup
+```
+
+### Every row of the city charts belongs to one place
+
+- **Law:** Property Appraiser, 2026 Adopted Millage Rates: 38 rows for 35 places, because Miami, Miami Beach and North Miami Beach have a second row for a special district.
+- **Says:** the rows assigned to the 35 places are the rows 0 to 37, each once, and the label of each row is one of the labels of its place.
+- **Why:** a row without a place could not be found, and a row with two places would give one of them the wrong millage.
+
+```lean
+theorem rows_have_places : (Places.flatMap (·.rows)).Nodup ∧ (Places.flatMap (·.rows)).length = MiamiDade.areas.length ∧
+    ∀ p ∈ Places, ∀ k ∈ p.rows, ∃ a, MiamiDade.areas[k]? = some a ∧ a ∈ p.all
+```
+
+### In every rate table, the label of a row and the name in its quoted source are the same place
+
+- **Law:** Department of Revenue tables of local communications tax rates and of municipal utility taxes; Property Appraiser's charts for 2025 and 2026.
+- **Says:** for each of the rows of the ten tables, one place of the list carries both the label shown to the user and the name printed in the archived source next to the rate.
+- **Why:** the rates were copied from tables with different orders and spellings. A rate that slipped by one row would sit next to the name of another place, and this would fail.
+
+```lean
+theorem table_rows_name_their_place : (∀ r ∈ namedRows, samePlace r = true) ∧ namedRows.length = 305
+```
+
+### Only Miami Beach, Bal Harbour and Surfside have their own room and food taxes
+
+- **Law:** s. 125.0104(3)(b) and s. 212.0306(2)(d), Fla. Stat.: the county's taxes do not apply in cities that impose the municipal resort tax.
+- **Says:** in the list, exactly these three places have a zone other than 0, and the zone is the position of the same name in the `place` input of the room and food tax rules.
+- **Why:** the rules take a number from 0 to 3. This ties the number to the name on both sides.
+
+```lean
+theorem zones_are_the_resort_cities :
+    (Places.filter fun p => !Nat.beq p.zone 0).map (fun p => (p.name, p.zone)) = [("Bal Harbour", 2), ("Miami Beach", 1), ("Surfside", 3)] ∧
+    MiamiDade.placeInput.unit = "choice:Elsewhere in the county,Miami Beach,Bal Harbour,Surfside"
+```
+
+### The lookup never guesses
+
+- **Law:** none.
+- **Says:** whenever the lookup gives a row of the property tax chart for a label, some place carries that label and has that row. For the labels "Miami", "Miami Beach" and "North Miami Beach", which have two rows each, and for "elsewhere" it gives none.
+- **Why:** the Go function returns an error where this table has no row.
+
+```lean
+theorem lookup_is_right : (∀ f ∈ Lookup, ∀ k, f.row = some k → ∃ p ∈ Places, f.label ∈ p.all ∧ k ∈ p.rows) ∧
+    (Lookup.filter fun f => f.row.isNone).map (·.label) = ["elsewhere", "Miami", "MIAMI", "Miami Beach", "MIAMI BEACH", "0201 Miami Beach", "miami-beach", "North Miami Beach", "NORTH MIAMI BEACH", "0701 North Miami Beach"]
+```
+
+
+## Plans: which rule, for which period, with which arguments
+
+Source: [`proofs/TaxKernel/Business/Plan.lean`](TaxKernel/Business/Plan.lean)
+
+A rule answers "how much is this tax on this amount". A plan answers a business question such as "what comes on top of this sale": it lists the taxes that apply, in order, with the condition under
+which each applies, the period it covers and the arguments it gets. A plan is data, like a rule. The same printer writes it as Go, and the theorems below hold for every plan that passes `Plan.safe`:
+
+* the Go code neither overflows nor panics, and it returns the values of the mathematical plan or refuses the input (`plan_go_correct`);
+* no rule is ever called outside the range for which it was proved (`plan_args_in_range`);
+* a total is the sum of the lines it stands for (`totals_add_up`).
+
+A plan contains no tax arithmetic of its own. Its expressions may add, subtract and compare; every rate, limit and rounding is inside a rule.
+
+### A total is the sum of the lines it stands for
+
+- **Law:** none.
+- **Says:** if step k of a plan passes the check `totals`, then for every accepted input its value is the sum, over the tax lines selected, of the amounts shown on those lines.
+- **Why:** totals used to be added up by hand-written Go, which had to select the lines a second time. Here a total cannot miss a line, count one twice or include a line of another payer.
+
+```lean
+theorem totals_add_up (p : Plan) (k : Nat) (pick : Step → Bool) (h : p.totals k pick = true) (ρ : Env) (rows : List Env) (out : Env) (hr : p.run ρ rows = some out) :
+    out.getD (p.first + k) 0 = addUp out (linesAt pick p.first p.steps)
+```
+
+Supporting lemmas: `_root_.TaxKernel.InRange.append`, `_root_.TaxKernel.FitsAll.append`, `fits_of_all`, `inDom_range`, `_root_.TaxKernel.InRange.tail`, `allWithin_sound`, `step_sound`, `steps_sound`, `addRow_sound`, `addRows_sound`, `start_range`, `sums_fit`, `plan_sound`, `run_vals`, `vals_prefix`, `vals_get`, `eval_fold`, `eval_sumVars`, `addUp_congr`, `addRow_length`, `addRows_length`, `inDom_length`.
+
+
+## What is proved about the plans
+
+Source: [`proofs/TaxKernel/Business/Correct.lean`](TaxKernel/Business/Correct.lean)
+
+The first theorems hold for every plan: the Go code computes the plan, no rule is called outside its range, no estimate is added up, totals are sums of lines. The others say, plan by plan, that the
+right taxes are there with the right arguments. Their right-hand sides are written independently of the plans, from the law or from rules proved elsewhere.
+
+### For every plan and every input, the Go code returns the planned amounts or refuses the input
+
+- **Law:** none; this carries the results about plans over to the program.
+- **Says:** running a plan with Go's int64 arithmetic never panics and never wraps. It refuses exactly the inputs that the mathematical plan refuses (a value outside its declared range, or a total too large), and otherwise every value, line and total is the exact one.
+- **Why:** the business layer used to be hand-written Go that no proof touched. Its additions, multiplications by a headcount and range checks are now inside the proved part.
+- **Limits:** as for single rules, this relies on the model of Go arithmetic, on the printer (checked by reading the printed Go back) and on the Go compiler.
+
+```lean
+theorem plan_go_correct : ∀ p ∈ Plans, ∀ ρ rows, p.runGo ρ rows = some (p.run ρ rows)
+```
+
+### A plan never calls a rule outside the range for which the rule was proved
+
+- **Law:** none.
+- **Says:** for every accepted input, whenever a step of a plan applies, the arguments it passes lie in the declared input range of the rule it calls.
+- **Why:** the plans call the proved functions directly, without their run-time range checks. This theorem is what makes that safe, and it means that every theorem about a rule applies to each call.
+
+```lean
+theorem plan_args_in_range : ∀ p ∈ Plans, ∀ ρ rows t, inDom p.inputs ρ = true → addRows p ρ p.start rows = some t → argsOk (ρ ++ t) p.steps
+```
+
+### Every amount of an answer is its rule applied to other amounts of the same answer
+
+- **Law:** none.
+- **Says:** take any accepted input of any plan and any of its steps. If the step's conditions hold for the values in the answer, its value is the result of its rule on arguments built from the values in the answer; otherwise it is zero.
+- **Why:** an answer explains itself. What a line says it was computed from is what it was computed from, and nothing hidden or outdated is used. The theorems about single plans below rest on this.
+
+```lean
+theorem answer_explains_itself (p : Plan) (hp : p ∈ Plans) (ρ : Env) (rows : List Env) (out : Env) (hr : p.run ρ rows = some out) (k : Nat) (s : Step) (hs : p.steps[k]? = some s) :
+    out.getD (p.first + k) 0 = s.value out
+```
+
+### Plans call shipped rules by their real names
+
+- **Law:** none.
+- **Says:** every function a plan calls is in the library, with the body that was proved; every rule behind a line is one of the listed taxes with a settlement period; and no value of a plan has the name of a function or constant of the library.
+- **Why:** the printed Go refers to rules by name. A local value with the name of a rule would silently replace it.
+
+```lean
+theorem plans_consistent : ∀ p ∈ Plans,
+    (∀ c ∈ planCalls p, ∃ q ∈ Rules, q.fn = c.1 ∧ q.body = c.2) ∧
+    (∀ s ∈ p.steps, ∀ t, s.source = some t → ∃ q ∈ Taxes, q.rule.fn = t.rule.fn ∧ q.covers = t.covers ∧ q.settles = t.settles) ∧
+    (p.names ++ p.rowInputs.map (·.name) ++ (Rules.map (lowerFirst ·.fn) ++ Params.map (·.name))).Nodup
+```
+
+### An estimate is never added up into the tax of a longer period
+
+- **Law:** the settlement periods quoted in `Taxes.lean`.
+- **Says:** in every plan, whenever a step reads a value that is an estimate, the step covers the same period as that value and is itself marked as an estimate. So a chain from a paycheck estimate can never end in a yearly amount, and an amount that is not marked depends on settled amounts only.
+- **Why:** this is the defect that started the work: a yearly tax added up from rounded paychecks looked like a settled amount.
+
+```lean
+theorem no_estimate_added_up : ∀ p ∈ Plans, ∀ (k : Nat) (s : Step), p.steps[k]? = some s → ∀ i ∈ reads s.val.expr, ∀ m, (p.marks[i]?).getD none = some m → m.estimate = true →
+    m.per = s.per ∧ ∃ n, p.markOf k = some n ∧ n.estimate = true
+```
+
+### Which amounts are estimates
+
+- **Law:** Forms 941, 940 and RT-6 for the employer's taxes on a paycheck; ss. 212.05 and 125.0104, Fla. Stat., for sales taxes, which are due on each sale.
+- **Says:** on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.
+- **Why:** the reader sees this mark. The list is written out here so that it cannot change unnoticed.
+
+```lean
+theorem estimates_listed : Plans.map (fun p => (p.name, p.estimates)) =
+    [("Paycheck", ["employerSocialSecurity", "employerMedicare", "futa", "reemployment", "employerTax", "employerCost"]), ("Sale", []), ("Closing", []), ("PropertyBill", []), ("PayrollYear", []),
+     ("BusinessYear", ["goodsStateTax", "goodsCountyTax", "roomsStateTax", "roomsCountyTax", "roomTourist", "roomSports", "roomConvention", "roomMiamiBeach", "roomBalHarbour", "roomSurfside",
+       "foodStateTax", "foodCountyTax", "foodHotel", "foodHomeless", "foodMiamiBeach", "foodBalHarbour", "foodSurfside", "floridaCollected", "countyCollected", "allCollected"])]
+```
+
+### The checks reject the mistakes they were made for
+
+- **Law:** none; these are planted errors.
+- **Says:** a plan that adds up FUTA over paychecks, a plan that puts two paycheck estimates into a yearly amount, and a plan that calls a paycheck rule with up to $10 billion are each rejected, the first two by the period check only and the third by the range check only.
+- **Why:** a check that accepts everything would also accept the shipped plans.
+
+```lean
+theorem planted_errors_rejected :
+    (addsPaychecks.safe = true ∧ addsPaychecks.periodsOk Taxes Measures = false) ∧ (usesPaycheck.safe = true ∧ usesPaycheck.periodsOk Taxes Measures = false) ∧
+    (outOfRange.safe = false ∧ outOfRange.periodsOk Taxes Measures = true)
+```
+
+### Every total adds up exactly the lines it stands for
+
+- **Law:** none.
+- **Says:** for each of the 20 totals of the plans, and every accepted input, the total is the sum of the amounts of the tax lines paid by the payer (and, in the business year, to the government) it names.
+- **Why:** a reader who adds the lines gets the total, to the cent, and no line is counted for the wrong payer.
+
+```lean
+theorem lines_add_up : ∀ t ∈ Totals, ∀ ρ rows out, t.1.run ρ rows = some out → t.1.get out t.2.1 = addUp out (linesAt t.2.2 t.1.first t.1.steps)
+```
+
+### In a business year, the business's taxes, the owner's taxes and the money collected are all the lines, each once
+
+- **Law:** none.
+- **Says:** for every accepted input the three grand totals together are the sum of all tax lines.
+- **Why:** a tax without a payer, or with two, would make the summary disagree with the list.
+
+```lean
+theorem year_totals_cover_all_lines (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) :
+    yearPlan.get out "allBusiness" + yearPlan.get out "allOwner" + yearPlan.get out "allCollected" = addUp out (linesAt anyLine yearPlan.first yearPlan.steps)
+```
+
+Supporting lemmas: `plans_checked`, `plain_congr`, `plainL_congr`, `value_congr`, `stepsScoped_get`, `value_of`, `addUp_split`, `linesAt_congr`.
+
+
+## Plan by plan: the right taxes, for the right place, on the right amount
+
+Source: [`proofs/TaxKernel/Business/Cases.lean`](TaxKernel/Business/Cases.lean)
+
+### A paycheck adds up, and its two totals are the ones proved for a single paycheck
+
+- **Law:** IRC 3102, 3402, 3403 (withholding); 3111, 3301, s. 443.131, Fla. Stat. (the employer's taxes).
+- **Says:** for every accepted paycheck, "withheld" equals the rule PaycheckTaxesWithheld, "employer tax" equals EmployerPayrollTaxes without a credit reduction, take-home pay plus the amount withheld is the gross pay whenever the taxes do not exceed it, and the cost to the employer is the gross pay plus the employer's taxes.
+- **Why:** the lines are listed one by one and the totals were proved on composite rules. This says that both are the same sum, so no tax is missing from the list.
+
+```lean
+theorem paycheck_adds_up (w p st bx o d c x y r : Int) (out : Env) (h : paycheckPlan.run [w, p, st, bx, o, d, c, x, y, r] [] = some out) (h0 : 0 ≤ w)
+    (h1 : 0 ≤ paycheckPlan.get out "withheld") (h2 : paycheckPlan.get out "withheld" ≤ w) :
+    paycheckPlan.get out "withheld" = Composite.withheld.run [w, p, st, bx, o, d, c, x, y] ∧
+    paycheckPlan.get out "employerTax" = Composite.employerTaxes.run [w, y, 0, r] ∧
+    paycheckPlan.get out "net" + paycheckPlan.get out "withheld" = w ∧
+    paycheckPlan.get out "employerCost" = w + paycheckPlan.get out "employerTax"
+```
+
+### On every sale exactly the taxes that the law puts there, and never another city's
+
+- **Law:** ss. 212.05, 212.054, 125.0104(3)(b) and (l), 212.0305(4)(b), 212.0306(1) and (2)(d), Fla. Stat.; the resort tax codes of Miami Beach, Bal Harbour and Surfside.
+- **Says:** for each of the 5 kinds of sale, 4 kinds of place, exempt or not, in a hotel or not, with or without alcohol, and for every price and every revenue of last year, the rules that apply are the ones in the table `lawful`, in this order. The table is written from the statutes, next to this theorem.
+- **Why:** this choice was made by `switch` statements in Go. Now it is compared with an independent table in all 160 cases, for all amounts.
+- **Limits:** the homeless and domestic violence tax is listed as applying wherever alcohol is served outside hotels; the $400,000 revenue test is inside its rule (`homelessTax_correct`), and the line is left out when the tax is zero.
+
+```lean
+theorem sale_has_exactly_the_lawful_taxes (kind : Fin 5) (place : Fin 4) (exempt hotel alcohol : Bool) (price last : Int) :
+    applied [(kind : Nat), price, (place : Nat), bit01 exempt, bit01 hotel, bit01 alcohol, last] salePlan.steps = lawful kind place exempt hotel alcohol
+```
+
+### The tax on a sale is the sum computed by the independent composite rules
+
+- **Law:** as for the lines; s. 212.12(10), Fla. Stat., for one rounding of the sales tax on a receipt.
+- **Says:** for every accepted sale that is not exempt, the total tax is: on one item, MiamiDadeSalesTax for a single item; on a service, the same without the $5,000 limit; on a room, AllRoomTaxes for that place; on food, MiamiDadeSalesTax plus the hotel tax or the homeless tax of that place plus the city's own food tax; on a boat, MiamiDadeBoatTax. The total price is the price plus this tax.
+- **Why:** AllRoomTaxes was proved against the published total rates (13%, 14% and 11%) before plans existed. Agreement ties the list of lines to those totals.
+
+```lean
+theorem sale_total_is_right (place : Fin 4) (hotel alcohol : Bool) (kind : Fin 5) (price last : Int) (out : Env)
+    (h : salePlan.run [(kind : Nat), price, (place : Nat), 0, bit01 hotel, bit01 alcohol, last] [] = some out) :
+    salePlan.get out "tax" = saleTotal kind place hotel alcohol price last ∧ salePlan.get out "total" = price + salePlan.get out "tax"
+```
+
+### A room or food tax without a place is refused, not guessed
+
+- **Law:** none.
+- **Says:** if the place is "Not stated" (4) and the sale is a room or food and not exempt, the plan gives no answer at all.
+- **Why:** an unknown place used to count as "elsewhere in the county", which charges the tourist taxes and leaves out the city's.
+
+```lean
+theorem place_must_be_stated (kind : Int) (hk : kind = 2 ∨ kind = 3) (price hotel alcohol last : Int) :
+    salePlan.run [kind, price, 4, 0, hotel, alcohol, last] [] = none
+```
+
+### Buying property: which taxes, and what they add up to
+
+- **Law:** ss. 201.02, 201.031 and 125.0167 (deed), 201.08 and 199.133 (mortgage), Fla. Stat.; IRC 1445 (foreign seller).
+- **Says:** for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.
+- **Why:** MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.
+
+```lean
+theorem closing_total (price debt home foreign_ lives : Int) (hh : home = 0 ∨ home = 1) (hf : foreign_ = 0 ∨ foreign_ = 1) (out : Env)
+    (h : closingPlan.run [price, debt, home, foreign_, lives] [] = some out) :
+    closingPlan.get out "total" = MiamiDade.deedTotal.run [price, home] + Florida.mortgage.rule.run [debt] + Florida.intangible.rule.run [debt] ∧
+    closingPlan.get out "withheld" = if foreign_ = 1 then firpta.run [price, lives] else 0
+```
+
+### The four parts of a property tax bill are for the same place, and match the total rate the county prints for it
+
+- **Law:** Property Appraiser, 2026 Adopted Millage Rates; s. 192.042, Fla. Stat.
+- **Says:** for every value and each of the 38 rows, the bill's four lines are the school, county, city and regional taxes of that one row and of the same value; their total is PropertyTaxBill2026 for that row; and it lies within seven cents (half a cent per levy, at most 14 levies) of the value times the "Total Millage" printed in the row whose quoted source carries the same place name (`table_rows_name_their_place`).
+- **Why:** an example once combined one city's name with another city's millage. With one row for all four lines and the printed total as a check, that cannot happen inside the plan.
+- **Limits:** that the property lies in the place the user chose is not checked.
+
+```lean
+theorem bill_is_for_one_place (value : Int) (area : Fin 38) (out : Env) (h : propertyPlan.run [value, (area.val : Int)] [] = some out) :
+    propertyPlan.get out "billSchools" = MiamiDade.chart26.schoolTax.run [value] ∧ propertyPlan.get out "billCounty" = MiamiDade.chart26.countyTax.run [value, area.val] ∧
+    propertyPlan.get out "billCity" = MiamiDade.chart26.cityTax.run [value, area.val] ∧ propertyPlan.get out "billRegional" = MiamiDade.chart26.regionalTax.run [value] ∧
+    propertyPlan.get out "total" = MiamiDade.chart26.bill.run [value, value, area.val] ∧
+    2 * (value * (MiamiDade.totals26[area.val]?.getD default).value) - 140000000 ≤ 20000000 * propertyPlan.get out "total" ∧
+    20000000 * propertyPlan.get out "total" ≤ 2 * (value * (MiamiDade.totals26[area.val]?.getD default).value) + 140000000
+```
+
+### A year of payroll for one group: withholding is per employee, the employer's taxes are per return
+
+- **Law:** IRC 3102(a) and 3402(a) (withholding from each payment); Forms 941 and RT-6 (each quarter) and 940 (the year) on the wages of all employees.
+- **Says:** for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.
+- **Why:** this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.
+
+```lean
+theorem payroll_year_settles (rate n a p st bx o d c x : Int) (hn : 1 ≤ n) (out : Env) (h : payrollPlan.run [rate] [[n, a, p, st, bx, o, d, c, x]] = some out) :
+    payrollPlan.get out "yearIncomeTax" = n * yearIncomeTax.run [a, p, st, bx, o, d, c, x] ∧
+    payrollPlan.get out "yearSocialSecurity" = n * yearSs.run [a, p] ∧ payrollPlan.get out "yearMedicare" = n * yearMedicare.run [a, p] ∧
+    payrollPlan.get out "yearEmployerSocialSecurity" = ssYear.run ([0, 1, 2, 3].map fun q => n * quarterSsWages.run [a, p, q]) ∧
+    payrollPlan.get out "yearEmployerMedicare" = medicareYear.run ([0, 1, 2, 3].map fun q => n * quarterWages.run [a, p, q]) ∧
+    payrollPlan.get out "yearFuta" = futaYear.run [n * futaWages.run [a], 0] ∧
+    payrollPlan.get out "yearReemployment" = rtYear.run ([0, 1, 2, 3].map (fun q => n * quarterRtWages.run [a, p, q]) ++ [rate])
+```
+
+### Equal employees may be listed together or in several groups
+
+- **Law:** Forms 941, 940 and RT-6 ask for the wages of all employees; nothing depends on how a business groups them.
+- **Says:** a group of m + n equal employees adds exactly the same to every total of the payroll plan as a group of m followed by a group of n. All taxes of the year are computed from these totals.
+- **Why:** here "n equal employees count n times" is true without any rounding error, because the totals are exact and rounding comes after them. In the old code the split could change the answer.
+
+```lean
+theorem groups_can_be_split (rate m n a p st bx o d c x : Int) (acc : Env) :
+    addRow ([rate] ++ [m + n, a, p, st, bx, o, d, c, x]) payrollPlan.sums acc =
+    addRow ([rate] ++ [n, a, p, st, bx, o, d, c, x]) payrollPlan.sums (addRow ([rate] ++ [m, a, p, st, bx, o, d, c, x]) payrollPlan.sums acc)
+```
+
+### The restaurant of the examples: nine employees, one year
+
+- **Law:** Forms 941, 940 and RT-6 for 2026.
+- **Says:** eight employees at $39,000 and one at $72,000, paid every two weeks, with a Florida rate of 2.7%: the employer owes $23,808.00 of Social Security, $5,568.00 of Medicare, $378.00 of FUTA and $1,701.00 of Florida reemployment tax; $23,807.94 of Social Security and $5,567.90 of Medicare were withheld from the paychecks.
+- **Why:** a complete case that can be checked by hand: 6.2% and 1.45% of $384,000, and 0.6% and 2.7% of nine times $7,000. The amounts withheld differ by a few cents, which is what line 7 of Form 941 is for. The old code gave the rounded paychecks also as the employer's share, and FUTA of $378.01 in its first version.
+
+```lean
+theorem restaurant_year :
+    (payrollPlan.run [2700] [[8, 3900000, 26, 0, 0, 0, 0, 0, 0], [1, 7200000, 26, 1, 0, 0, 0, 0, 0]]).map (fun o => ["yearEmployerSocialSecurity", "yearEmployerMedicare", "yearFuta", "yearReemployment",
+      "yearSocialSecurity", "yearMedicare"].map (payrollPlan.get o)) = some [2380800, 556800, 37800, 170100, 2380794, 556790]
+```
+
+### Florida first, then federal: the order of a corporation's income taxes
+
+- **Law:** IRC 164(a)(3) (state income tax is deductible); s. 220.13(1)(a)1., Fla. Stat. (added back for Florida's own tax).
+- **Says:** for a C corporation, whatever its other inputs, the plan's Florida tax is computed on the profit before income taxes; the plan's federal tax is the nearest cent to 21% of the profit less that same Florida tax (zero for a loss); and the line "Federal taxable income" shows exactly this difference.
+- **Why:** `corporate_order` proves this for the rules. This theorem says that the plan passes them the same profit and the same fraction, so that the lines on the screen belong together.
+
+```lean
+theorem corporation_order (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) (hc : isCorporation out) :
+    yearPlan.get out "floridaCorporate" = Florida.corporateTax.run [yearPlan.get out "profit", yearPlan.get out "fraction"] ∧
+    Nearest (yearPlan.get out "federalCorporate") (max 0 (yearPlan.get out "profit" - yearPlan.get out "floridaCorporate") * 21000) 100000 ∧
+    yearPlan.get out "federalTaxable" = yearPlan.get out "profit" - yearPlan.get out "floridaCorporate"
+```
+
+### No business owes both kinds of income tax
+
+- **Law:** IRC 11(a) (tax on corporations), 1363(a) (an S corporation is not subject to it), 1 (individuals).
+- **Says:** in every answer for a C corporation the owner's three lines (income tax, self-employment tax, Additional Medicare Tax) are zero, and in every other answer both corporate income taxes are zero.
+- **Why:** the choice of the tax by legal form was an `if` in Go.
+
+```lean
+theorem one_kind_of_income_tax (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) :
+    (yearPlan.get out "entity" = 2 → yearPlan.get out "ownIncomeTax" = 0 ∧ yearPlan.get out "ownSelfEmployment" = 0 ∧ yearPlan.get out "ownAdditionalMedicare" = 0) ∧
+    (yearPlan.get out "entity" ≠ 2 → yearPlan.get out "floridaCorporate" = 0 ∧ yearPlan.get out "federalCorporate" = 0)
+```
+
+### Profit before income taxes: every deductible tax comes off once, and only the deductible ones
+
+- **Law:** IRC 162(a), 164(a) (wages, payroll taxes and property taxes are deductible); IRC 4980H(c)(7) (the health coverage payment is not).
+- **Says:** in every answer, the profit is revenue less expenses, less wages, less the employer's four payroll taxes, less the eight property tax lines. Sales taxes collected and the payment for not offering health coverage do not enter.
+- **Why:** the amounts taken off are the lines shown, so a tax cannot be shown and forgotten, or taken off twice.
+
+```lean
+theorem profit_takes_each_tax_once (ρ : Env) (rows : List Env) (out : Env) (h : yearPlan.run ρ rows = some out) :
+    let get := yearPlan.get out
+    get "profit" = get "revenue" - get "expenses" - get "totalWages" -
+        (get "yearEmployerSocialSecurity" + get "yearEmployerMedicare" + get "yearFuta" + get "yearReemployment") -
+        (get "landSchools" + get "landCounty" + get "landCity" + get "landRegional" + get "equipmentSchools" + get "equipmentCounty" + get "equipmentCity" + get "equipmentRegional")
+```
+
+Supporting lemmas: `fin5`, `fin4`, `sale_cases`, `county_part`, `sale_sums`, `sale_lines`, `sale_composite`, `payroll_vals`, `payroll_lines`, `payroll_group`, `group_adds`, `addRow_twice`, `year_value`.
+
+
 ## Fast name checks
 
 Source: [`proofs/TaxKernel/Names.lean`](TaxKernel/Names.lean)
@@ -5771,3 +6375,19 @@ Rules built from a family are covered by the family's theorems, which hold for e
 | `LocalBusinessTaxTransferFee` | its own theorems |
 | `MiamiDadeSalesTaxCountyPart` | its own theorems |
 | `MiamiDadeBoatTax` | its own theorems |
+| `QuarterWages` | its own theorems |
+| `QuarterSocialSecurityWages` | its own theorems |
+| `QuarterReemploymentWages` | its own theorems |
+| `YearFutaWages` | its own theorems |
+| `SocialSecurityEmployerQuarter` | its own theorems |
+| `MedicareEmployerQuarter` | its own theorems |
+| `SocialSecurityEmployerYear` | its own theorems |
+| `MedicareEmployerYear` | its own theorems |
+| `FloridaReemploymentTaxQuarter` | its own theorems |
+| `FloridaReemploymentTaxYear` | its own theorems |
+| `FutaTaxYear` | its own theorems |
+| `YearSocialSecurityWithheld` | its own theorems |
+| `YearMedicareWithheld` | its own theorems |
+| `YearAdditionalMedicareWithheld` | its own theorems |
+| `YearIncomeTaxWithheld` | its own theorems |
+| `AcaPaymentNoCoverageYear` | its own theorems |

@@ -1,0 +1,122 @@
+elsewhere|0|-1
+Unincorporated Miami-Dade|0|31
+UNINCORPORATED MIAMI-DADE|0|31
+MIAMI-DADE (UNICORPORATED)|0|31
+3000 Uninc. County|0|31
+unincorporated|0|31
+Aventura|0|30
+AVENTURA|0|30
+2800 Aventura|0|30
+Bal Harbour|2|14
+BAL HARBOUR|2|14
+BAL HARBOUR VILLAGE|2|14
+1200 Bal Harbour|2|14
+bal-harbour|2|14
+Bay Harbor Islands|0|15
+BAY HARBOR ISLANDS|0|15
+BAY HARBOR ISLAND|0|15
+1300 Bay Harbor Island|0|15
+Biscayne Park|0|19
+BISCAYNE PARK|0|19
+1700 Biscayne Park|0|19
+Coral Gables|0|4
+CORAL GABLES|0|4
+0300 Coral Gables|0|4
+Cutler Bay|0|37
+CUTLER BAY|0|37
+3600 Cutler Bay|0|37
+Doral|0|36
+DORAL|0|36
+3500 Doral|0|36
+El Portal|0|20
+EL PORTAL|0|20
+EL PORTAL VILLAGE|0|20
+1800 El Portal|0|20
+Florida City|0|18
+FLORIDA CITY|0|18
+1600 Florida City|0|18
+Golden Beach|0|21
+GOLDEN BEACH|0|21
+1900 Golden Beach|0|21
+Hialeah|0|5
+HIALEAH|0|5
+0400 Hialeah|0|5
+Hialeah Gardens|0|29
+HIALEAH GARDENS|0|29
+2700 Hialeah Gardens|0|29
+Homestead|0|12
+HOMESTEAD|0|12
+1000 Homestead|0|12
+Indian Creek|0|23
+INDIAN CREEK|0|23
+INDIAN CREEK VILLAGE|0|23
+2100 Indian Creek|0|23
+Key Biscayne|0|26
+KEY BISCAYNE|0|26
+2400 Key Biscayne|0|26
+Medley|0|24
+MEDLEY|0|24
+2200 Medley|0|24
+Miami|0|-1
+MIAMI|0|-1
+0100 Miami|0|0
+0101 Miami (DDA)|0|1
+Miami Beach|1|-1
+MIAMI BEACH|1|-1
+0200 Miami Beach|1|2
+0201 Miami Beach (special district)|1|3
+0201 Miami Beach|1|-1
+miami-beach|1|-1
+Miami Gardens|0|35
+MIAMI GARDENS|0|35
+3400 Miami Gardens|0|35
+Miami Lakes|0|33
+MIAMI LAKES|0|33
+3200 Miami Lakes|0|33
+Miami Shores|0|13
+MIAMI SHORES|0|13
+MIAMI SHORES VILLAGE|0|13
+1100 Miami Shores|0|13
+Miami Springs|0|6
+MIAMI SPRINGS|0|6
+0500 Miami Springs|0|6
+North Bay Village|0|25
+NORTH BAY VILLAGE|0|25
+2300 North Bay Village|0|25
+North Miami|0|7
+NORTH MIAMI|0|7
+0600 North Miami|0|7
+North Miami Beach|0|-1
+NORTH MIAMI BEACH|0|-1
+0700 North Miami Beach|0|8
+0701 North Miami Beach (city debt levy only)|0|9
+0701 North Miami Beach|0|-1
+Opa-Locka|0|10
+OPA-LOCKA|0|10
+0800 Opa-Locka|0|10
+Palmetto Bay|0|34
+PALMETTO BAY|0|34
+3300 Palmetto Bay|0|34
+Pinecrest|0|22
+PINECREST|0|22
+2000 Pinecrest|0|22
+South Miami|0|11
+SOUTH MIAMI|0|11
+0900 South Miami|0|11
+Sunny Isles Beach|0|32
+SUNNY ISLES BEACH|0|32
+3100 Sunny Isles|0|32
+Surfside|3|16
+SURFSIDE|3|16
+1400 Surfside|3|16
+surfside|3|16
+Sweetwater|0|27
+SWEETWATER|0|27
+2500 Sweetwater|0|27
+Virginia Gardens|0|28
+VIRGINIA GARDENS|0|28
+VIRGINIA GARDENS VILLAGE|0|28
+2600 Virginia Gardens|0|28
+West Miami|0|17
+WEST MIAMI|0|17
+1500 West Miami|0|17

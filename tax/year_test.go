@@ -1,6 +1,8 @@
 package tax
 
 import (
+	"errors"
+	"reflect"
 	"testing"
 )
 
@@ -12,7 +14,7 @@ func restaurant(e Entity) YearInput {
 			{Employees: 8, AnnualWages: 36_000_00, Frequency: Biweekly, ReemploymentRate: 2700},
 			{Employees: 1, AnnualWages: 70_000_00, Frequency: Biweekly, ReemploymentRate: 2700},
 		},
-		FoodSales: 1_200_000_00, ServesAlcohol: true, RevenueLastYear: 900_000_00, Area: 31, Equipment: 85_000_00,
+		FoodSales: 1_200_000_00, ServesAlcohol: true, RevenueLastYear: 900_000_00, Area: "3000 Uninc. County", Place: Elsewhere, Equipment: 85_000_00,
 		OwnerStatus: 1, OwnerOtherIncome: 40_000_00, OwnerWages: 40_000_00,
 	}
 }
@@ -63,12 +65,12 @@ func TestSale(t *testing.T) {
 		{"one item over the surtax limit", SaleInput{Kind: Goods, Price: 7_000_00}, 470_00, 2},
 		{"service has no limit", SaleInput{Kind: Service, Price: 7_000_00}, 490_00, 2},
 		{"exempt", SaleInput{Kind: Goods, Price: 7_000_00, Exempt: true}, 0, 0},
-		{"room outside the resort cities, 13%", SaleInput{Kind: Room, Price: 200_00}, 26_00, 5},
+		{"room outside the resort cities, 13%", SaleInput{Kind: Room, Price: 200_00, Place: Elsewhere}, 26_00, 5},
 		{"room in Miami Beach, 14%", SaleInput{Kind: Room, Price: 200_00, Place: MiamiBeach}, 28_00, 4},
 		{"room in Surfside, 11%", SaleInput{Kind: Room, Price: 200_00, Place: Surfside}, 22_00, 3},
-		{"dinner with wine, 8%", SaleInput{Kind: Food, Price: 100_00, ServesAlcohol: true, RevenueLastYear: 400_000_01}, 8_00, 3},
-		{"small restaurant, 7%", SaleInput{Kind: Food, Price: 100_00, ServesAlcohol: true, RevenueLastYear: 400_000_00}, 7_00, 2},
-		{"hotel restaurant, 9%", SaleInput{Kind: Food, Price: 100_00, InHotel: true}, 9_00, 3},
+		{"dinner with wine, 8%", SaleInput{Kind: Food, Price: 100_00, Place: Elsewhere, ServesAlcohol: true, RevenueLastYear: 400_000_01}, 8_00, 3},
+		{"small restaurant, 7%", SaleInput{Kind: Food, Price: 100_00, Place: Elsewhere, ServesAlcohol: true, RevenueLastYear: 400_000_00}, 7_00, 2},
+		{"hotel restaurant, 9%", SaleInput{Kind: Food, Price: 100_00, Place: Elsewhere, InHotel: true}, 9_00, 3},
 		{"yacht at the limit", SaleInput{Kind: Boat, Price: 1_000_000_00}, 18_000_00, 1},
 	} {
 		s, err := ComputeSale(c.in)
@@ -82,6 +84,44 @@ func TestSale(t *testing.T) {
 	}
 	if _, err := ComputeSale(SaleInput{Kind: "gift", Price: 1}); err == nil {
 		t.Error("an unknown kind of sale must be an error")
+	}
+}
+
+// A place that is missing or unknown is an error where a tax depends on it, never a default. An earlier version read a missing place as "elsewhere" and a
+// missing area as the first row of the chart, the City of Miami.
+func TestPlacesAreNeverGuessed(t *testing.T) {
+	for _, k := range []SaleKind{Room, Food} {
+		for _, p := range []Place{"", "Miami Bech", "miami beach"} {
+			if s, err := ComputeSale(SaleInput{Kind: k, Price: 100_00, Place: p}); err == nil {
+				t.Errorf("%s at place %q: got %v, want an error", k, p, s.Tax)
+			}
+		}
+	}
+	if _, err := ComputeSale(SaleInput{Kind: Goods, Price: 100_00}); err != nil {
+		t.Errorf("goods need no place: %v", err)
+	}
+	for _, area := range []string{"", "Miami Bech", "Miami"} {
+		if y, err := ComputeYear(YearInput{Entity: CCorporation, RealProperty: 1_000_000_00, Area: area}); err == nil {
+			t.Errorf("property in area %q: got %v, want an error", area, y.Business)
+		}
+	}
+	if _, err := ComputeYear(YearInput{Entity: CCorporation, Revenue: 1}); err != nil {
+		t.Errorf("a business without property or room and food sales needs no place: %v", err)
+	}
+	if _, err := ComputeYear(YearInput{Entity: CCorporation, FoodSales: 100_00}); err == nil {
+		t.Error("food sales without a place were accepted")
+	}
+	// Every label of the list that is offered to the user is accepted, and the bill is the one of that row.
+	for i, a := range Areas() {
+		b, err := ComputePropertyBill(1_000_000_00, a)
+		if err != nil {
+			t.Fatalf("%s: %v", a, err)
+		}
+		for _, l := range b.Lines {
+			if len(l.Args) == 2 && l.Args[1] != int64(i) {
+				t.Errorf("%s: %s uses row %d, want %d", a, l.Name, l.Args[1], i)
+			}
+		}
 	}
 }
 
@@ -101,39 +141,137 @@ func TestClosing(t *testing.T) {
 	}
 }
 
-// The unemployment taxes follow their return periods, not the paychecks: nine workers above the wage base owe exactly 9 × $42 of FUTA.
-func TestUnemploymentTaxesByPeriod(t *testing.T) {
+// The employer's taxes follow their returns, not the paychecks and not the single employee. The expected amounts are worked out by hand from the forms: 6.2% and
+// 1.45% of all wages for each quarter (Form 941, lines 5a and 5c), 0.6% of the FUTA wages of the year (Form 940, line 8) and the Florida rate on the taxable wages
+// of each quarter (Form RT-6).
+func TestEmployerTaxesFollowTheReturns(t *testing.T) {
+	type amounts map[string]Money
+	group := func(n int64, wages Money, f PayFrequency) PayrollYearInput {
+		return PayrollYearInput{Employees: n, AnnualWages: wages, Frequency: f, ReemploymentRate: 2700}
+	}
 	for _, c := range []struct {
-		wages        Money
-		periods      PayFrequency
-		futa, florid Money
+		name   string
+		groups []PayrollYearInput
+		want   amounts
 	}{
-		{36_000_00, Biweekly, 42_00 * 9, 189_00 * 9},
-		{36_000_00, 366, 42_00 * 9, 189_00 * 9},
-		{1_000_00, 52, 6_00 * 9, 27_00 * 9},
-		{200_000_000_00, 1, 42_00 * 9, 189_00 * 9}, // above the range of one paycheck rule only when paid at once
+		{"nine workers above the wage base", []PayrollYearInput{group(9, 36_000_00, Biweekly)}, amounts{"FutaTaxYear": 378_00, "FloridaReemploymentTaxYear": 1_701_00}},
+		{"the same, paid every day", []PayrollYearInput{group(9, 36_000_00, 366)}, amounts{"FutaTaxYear": 378_00, "FloridaReemploymentTaxYear": 1_701_00}},
+		// Nine people with 7, 6, 7 and 6 paydays of $1,923.08 (the last eight $1,923.07) earn $121,154.04, $103,846.32, $121,153.86 and $103,845.78 in the four
+		// quarters. 1.45% of each is $1,756.73, $1,505.77, $1,756.73 and $1,505.76. Rounded paychecks gave $27,899.82 and $6,523.92.
+		{"wages that do not divide evenly", []PayrollYearInput{group(9, 50_000_00, Biweekly)}, amounts{"SocialSecurityEmployerYear": 27_900_00, "MedicareEmployerYear": 6_524_99}},
+		// 9 x $1,000.90 = $9,008.10. Rounding for each employee gave FUTA of $54.09, and rounded paychecks gave Social Security of $559.26.
+		{"small wages", []PayrollYearInput{group(9, 1_000_90, Biweekly)}, amounts{"FutaTaxYear": 54_05, "SocialSecurityEmployerYear": 558_50}},
+		// $384,000 in all: 6.2% is $23,808 and 1.45% is $5,568.
+		{"a restaurant", []PayrollYearInput{group(8, 39_000_00, Biweekly), group(1, 72_000_00, Biweekly)},
+			amounts{"SocialSecurityEmployerYear": 23_808_00, "MedicareEmployerYear": 5_568_00, "FutaTaxYear": 378_00, "FloridaReemploymentTaxYear": 1_701_00}},
 	} {
-		y, err := ComputePayrollYear(PayrollYearInput{Employees: 9, AnnualWages: c.wages, Frequency: c.periods, ReemploymentRate: 2700})
-		if c.wages > 100_000_000_00 {
-			if err == nil {
-				t.Errorf("a paycheck of %v was accepted", c.wages)
-			}
-			continue
-		}
+		y, err := ComputePayrollYear(c.groups...)
 		if err != nil {
-			t.Fatal(err)
+			t.Fatalf("%s: %v", c.name, err)
 		}
 		var sum Money
 		for _, l := range y.Lines {
 			if l.PaidBy == Business {
 				sum += l.Amount
 			}
-			if want, ok := map[string]Money{"FutaTax": c.futa, "FloridaReemploymentTax": c.florid}[l.Rule]; ok && l.Amount != want {
-				t.Errorf("%v over %d periods, %s: got %v, want %v", c.wages, c.periods, l.Name, l.Amount, want)
+			if l.Estimate {
+				t.Errorf("%s: %s is marked as an estimate", c.name, l.Name)
+			}
+			if want, ok := c.want[l.Rule]; ok && l.Amount != want {
+				t.Errorf("%s, %s: got %v, want %v", c.name, l.Name, l.Amount, want)
 			}
 		}
 		if sum != y.EmployerTax {
-			t.Errorf("lines add up to %v, total says %v", sum, y.EmployerTax)
+			t.Errorf("%s: lines add up to %v, total says %v", c.name, sum, y.EmployerTax)
+		}
+	}
+	// How a business groups equal employees makes no difference.
+	one, err1 := ComputePayrollYear(group(9, 1_000_90, Weekly))
+	two, err2 := ComputePayrollYear(group(4, 1_000_90, Weekly), group(5, 1_000_90, Weekly))
+	if err1 != nil || err2 != nil || !reflect.DeepEqual(one, two) {
+		t.Errorf("one group of nine: %+v, %v; groups of four and five: %+v, %v", one, err1, two, err2)
+	}
+	for _, rate := range []int64{0, 1000} {
+		other := group(1, 50_000_00, Weekly)
+		other.ReemploymentRate = rate
+		if _, err := ComputePayrollYear(other, group(1, 50_000_00, Weekly)); !errors.Is(err, ErrRates) {
+			t.Errorf("rates of %d and 2700 for one employer: %v", rate, err)
+		}
+	}
+	if _, err := ComputePayrollYear(PayrollYearInput{Employees: 1, AnnualWages: 50_000_00, Frequency: Weekly}); err == nil {
+		t.Error("an employer without a rate was accepted")
+	}
+	if _, err := ComputePayrollYear(group(1, 100_000_001_00, Weekly)); err == nil {
+		t.Error("pay above the proved range was accepted")
+	}
+}
+
+// Estimates cannot be added up. The amounts withheld from paychecks can, and give the yearly line.
+func TestEstimatesDoNotAddUp(t *testing.T) {
+	var futa, medicare []Line
+	for i := range 26 {
+		p, err := ComputePaycheck(PaycheckInput{Wages: 1_500_00, YTDWages: Money(i) * 1_500_00, Frequency: Biweekly, ReemploymentRate: 2700})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !p.Estimate {
+			t.Error("the employer's cost of one paycheck is an estimate")
+		}
+		for _, l := range p.Lines {
+			if l.Estimate != (l.PaidBy == Business) || l.Estimate != (l.Period != l.Settles) {
+				t.Errorf("%s: estimate %v, covers a %s, settled by %s", l.Name, l.Estimate, l.Period, l.Settles)
+			}
+			switch l.Rule {
+			case "FutaTax":
+				futa = append(futa, l)
+			case "MedicareEmployee":
+				medicare = append(medicare, l)
+			}
+		}
+	}
+	if m, err := AddPeriods(futa...); !errors.Is(err, ErrEstimate) {
+		t.Errorf("FUTA of 26 paychecks added up to %v, %v", m, err)
+	}
+	y, err := ComputePayrollYear(PayrollYearInput{Employees: 1, AnnualWages: 39_000_00, Frequency: Biweekly, ReemploymentRate: 2700})
+	if err != nil {
+		t.Fatal(err)
+	}
+	m, err := AddPeriods(medicare...)
+	for _, l := range y.Lines {
+		if l.Rule == "YearMedicareWithheld" && (err != nil || l.Amount != m) {
+			t.Errorf("Medicare withheld: paychecks %v, %v; year %v", m, err, l.Amount)
+		}
+	}
+	if _, err := AddPeriods(medicare[0], futa[0]); err == nil {
+		t.Error("two different taxes were added up")
+	}
+}
+
+// The calendar has a return for each form that the answer mentions. Its dates are written in Go and are not proved.
+func TestCalendar(t *testing.T) {
+	for _, c := range []struct {
+		place          Place
+		resort, county string // a date of the city's and of the county's return for February, empty if there is none
+	}{{Elsewhere, "", "2026-03-20"}, {MiamiBeach, "2026-03-20", ""}, {BalHarbour, "2026-03-20", ""}, {Surfside, "2026-03-30", ""}} {
+		in := restaurant(CCorporation)
+		in.Place = c.place
+		y, err := ComputeYear(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		dates := map[string][]string{}
+		for _, d := range y.Calendar {
+			dates[d.Form] = append(dates[d.Form], d.Date)
+		}
+		for form, n := range map[string]int{"Form 941": 4, "Form 940": 1, "Form RT-6": 4, formSales: 12, "Form 1120": 1, "Form F-1120": 1, "Form 1040": 0} {
+			if len(dates[form]) != n {
+				t.Errorf("%s, %s: %d dates, want %d", c.place, form, len(dates[form]), n)
+			}
+		}
+		for form, want := range map[string]string{formResort: c.resort, formTourist: c.county} {
+			if want == "" && len(dates[form]) != 0 || want != "" && (len(dates[form]) != 12 || dates[form][1] != want) {
+				t.Errorf("%s, %s: got %v, want 12 dates with %s, or none", c.place, form, dates[form], want)
+			}
 		}
 	}
 }

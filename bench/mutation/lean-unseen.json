@@ -1,0 +1,9274 @@
+[
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 35,
+  "rule": "spirits",
+  "op": "wrong constant",
+  "from": "spiritsFull",
+  "to": "spiritsNextRate",
+  "a": 3014,
+  "b": 3025,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 32,
+  "rule": "spirits",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 2776,
+  "b": 2777,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 35,
+  "rule": "spirits",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 3045,
+  "b": 3046,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 33,
+  "rule": "spirits",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 2837,
+  "b": 2838,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 32,
+  "rule": "spirits",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 2773,
+  "b": 2778,
+  "changed": [
+   "DistilledSpiritsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "spirits_edges",
+   "spirits_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 104,
+  "rule": "wine",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 10388,
+  "b": 10389,
+  "changed": [
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wine_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 104,
+  "rule": "wine",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 10362,
+  "b": 10372,
+  "changed": [
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wine_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 104,
+  "rule": "wine",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 10374,
+  "b": 10384,
+  "changed": [
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wine_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 104,
+  "rule": "wine",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "a": 10391,
+  "b": 10393,
+  "changed": [
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wine_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 104,
+  "rule": "wine",
+  "op": "number off by one",
+  "from": "10",
+  "to": "11",
+  "a": 10402,
+  "b": 10404,
+  "changed": [
+   "WineTax",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wine_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "wrong constant",
+  "from": "creditA",
+  "to": "spiritsNext",
+  "a": 11295,
+  "b": 11302,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 112,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 11330,
+  "b": 11331,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_small",
+   "wineCredit_edges",
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 113,
+  "rule": "wineCredit",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "2",
+  "a": 11457,
+  "b": 11458,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 111,
+  "rule": "wineCredit",
+  "op": "branches swapped",
+  "from": "creditThird ciderThird",
+  "to": "ciderThird creditThird",
+  "a": 11233,
+  "b": 11255,
+  "changed": [
+   "WineProducerCredit",
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 12121,
+  "b": 12122,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 12101,
+  "b": 12102,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 119,
+  "rule": "wineAfter",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 12075,
+  "b": 12076,
+  "changed": [
+   "WineTaxAfterCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "wineAfter_bounds",
+   "wineAfter_small"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerSmall",
+  "to": "spiritsLow",
+  "a": 25413,
+  "b": 25422,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 271,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerFirstRate",
+  "to": "beerSmallRate",
+  "a": 25465,
+  "b": 25478,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "wrong constant",
+  "from": "beerFull",
+  "to": "beerFirstRate",
+  "a": 25649,
+  "b": 25657,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "branches swapped",
+  "from": "(.min (v 0) (100 * beerFirst.e) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull) (v 0 * beerFull)",
+  "to": "(v 0 * beerFull) (.min (v 0) (100 * beerFirst.e) * beerFirstRate + .max 0 (v 0 - 100 * beerFirst.e) * beerFull)",
+  "a": 25547,
+  "b": 25658,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 272,
+  "rule": "beer",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 25545,
+  "b": 25546,
+  "changed": [
+   "BeerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beer_edges",
+   "beer_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 331,
+  "rule": "sticks",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 31423,
+  "b": 31424,
+  "changed": [
+   "SmallCigarCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "sticks_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 331,
+  "rule": "sticks",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 31473,
+  "b": 31474,
+  "changed": [
+   "SmallCigarCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "sticks_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 331,
+  "rule": "sticks",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 31453,
+  "b": 31463,
+  "changed": [
+   "SmallCigarCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "sticks_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 331,
+  "rule": "sticks",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 31426,
+  "b": 31427,
+  "changed": [
+   "SmallCigarCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "sticks_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 354,
+  "rule": "cigars",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 33581,
+  "b": 33582,
+  "changed": [
+   "LargeCigarTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "cigars_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 35850,
+  "b": 35851,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "papers_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 35893,
+  "b": 35894,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "papers_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 375,
+  "rule": "papers",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 35832,
+  "b": 35833,
+  "changed": [
+   "CigarettePaperTubeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Alcohol.lean",
+  "line": 405,
+  "rule": "tobaccoYear",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "1",
+  "a": 39066,
+  "b": 39067,
+  "changed": [
+   "TobaccoOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoYear_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 33,
+  "rule": "additionalMedicareLiability",
+  "op": "wrong constant",
+  "from": "addMedJoint",
+  "to": "gambFrom",
+  "a": 2559,
+  "b": 2570,
+  "changed": [
+   "AdditionalMedicareLiability",
+   "AmtTaxableExcess",
+   "BaseErosionTax",
+   "BonusDepreciation",
+   "BuiltInGainCarriedForward",
+   "BuiltInGainTaxed",
+   "BuiltInGainsTax",
+   "CorporateAlternativeMinimumTax",
+   "DepositShortfallAllowed",
+   "ExcessBusinessLoss",
+   "ExcessNetPassiveIncome",
+   "ExcessPassiveIncomeTax",
+   "FarmWagesTaxable",
+   "ForeignPartnerWithholding",
+   "ForeignPersonWithholding",
+   "ForeignSellerWithholding",
+   "FutaCreditAdjustment",
+   "FutaTaxForYear",
+   "GamblingWinningsWithheld",
+   "HealthPlanResearchFee",
+   "IndividualAlternativeMinimumTax",
+   "IndividualIncomeTaxWithGains",
+   "IsNextDayDepositDue",
+   "IsSemiweeklyDepositor",
+   "MayPayWithForm941",
+   "MeetsCorporateAmtIncomeTest",
+   "MisclassifiedWorkerTax",
+   "NetInvestmentIncomeTax",
+   "NonresidentAlienAddOn",
+   "OrdinaryTaxScaled",
+   "OwesBaseErosionTax",
+   "QbiDeduction",
+   "TipCredit",
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 33,
+  "rule": "additionalMedicareLiability",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 2573,
+  "b": 2574,
+  "changed": [
+   "AdditionalMedicareLiability"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "additionalMedicareLiability_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 34,
+  "rule": "additionalMedicareLiability",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 2620,
+  "b": 2621,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicareLiability_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 34,
+  "rule": "additionalMedicareLiability",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 2625,
+  "b": 2626,
+  "changed": [
+   "AdditionalMedicareLiability"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "additionalMedicareLiability_correct",
+   "additionalMedicare_two_earners"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 34,
+  "rule": "additionalMedicareLiability",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 2634,
+  "b": 2635,
+  "changed": [
+   "AdditionalMedicareLiability"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "additionalMedicareLiability_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 45,
+  "rule": "netInvestment",
+  "op": "wrong constant",
+  "from": "niitOther",
+  "to": "niitJoint",
+  "a": 4258,
+  "b": 4267,
+  "changed": [
+   "NetInvestmentIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "netInvestment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 74,
+  "rule": "withGains",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "6",
+  "a": 7232,
+  "b": 7233,
+  "changed": [
+   "IndividualIncomeTaxWithGains"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "gain_can_cost_more",
+   "withGains_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 78,
+  "rule": "withGains",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 7473,
+  "b": 7474,
+  "changed": [
+   "IndividualIncomeTaxWithGains"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "withGains_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 80,
+  "rule": "withGains",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 7670,
+  "b": 7671,
+  "changed": [
+   "IndividualIncomeTaxWithGains"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "withGains_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 80,
+  "rule": "withGains",
+  "op": "wrong variable",
+  "from": "7",
+  "to": "4",
+  "a": 7674,
+  "b": 7675,
+  "changed": [
+   "IndividualIncomeTaxWithGains"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gain_can_cost_more",
+   "gain_ceiling_binds",
+   "withGains_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 81,
+  "rule": "withGains",
+  "op": "wrong variable",
+  "from": "9",
+  "to": "2",
+  "a": 7766,
+  "b": 7767,
+  "changed": [
+   "IndividualIncomeTaxWithGains"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gain_can_cost_more",
+   "gain_ceiling_binds",
+   "withGains_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 116,
+  "rule": "individualAmt",
+  "op": "boundary by one",
+  "from": "(v 3)",
+  "to": "((v 3) + 1)",
+  "a": 11457,
+  "b": 11462,
+  "changed": [
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individualAmt_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 116,
+  "rule": "individualAmt",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 11479,
+  "b": 11480,
+  "changed": [
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individualAmt_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 116,
+  "rule": "individualAmt",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 11498,
+  "b": 11499,
+  "changed": [
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individualAmt_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 117,
+  "rule": "individualAmt",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 11531,
+  "b": 11534,
+  "changed": [
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "amt_marginal_42",
+   "individualAmt_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 117,
+  "rule": "individualAmt",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 11563,
+  "b": 11564,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "individualAmt_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 117,
+  "rule": "individualAmt",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 11570,
+  "b": 11571,
+  "changed": [
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "individualAmt_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 118,
+  "rule": "individualAmt",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 11610,
+  "b": 11613,
+  "changed": [
+   "IndividualAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "amt_marginal_42",
+   "individualAmt_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 137,
+  "rule": "qbiFull",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "16",
+  "a": 14139,
+  "b": 14140,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 139,
+  "rule": "qbiFull",
+  "op": "wrong variable",
+  "from": "10",
+  "to": "1",
+  "a": 14279,
+  "b": 14281,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 144,
+  "rule": "qbiFull",
+  "op": "wrong variable",
+  "from": "14",
+  "to": "13",
+  "a": 14648,
+  "b": 14650,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 145,
+  "rule": "qbiFull",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 14765,
+  "b": 14766,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_examples",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 146,
+  "rule": "qbiFull",
+  "op": "branches swapped",
+  "from": "(.max (v 17) qbiMin) (v 17)",
+  "to": "(v 17) (.max (v 17) qbiMin)",
+  "a": 14831,
+  "b": 14858,
+  "changed": [
+   "QbiDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "qbiFull_eval",
+   "qbi_at_threshold",
+   "qbi_at_top",
+   "qbi_le_simple",
+   "qbi_phase_in",
+   "qbi_service"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 165,
+  "rule": "builtInTax",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 17215,
+  "b": 17216,
+  "changed": [
+   "BuiltInGainsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "builtInTax_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 165,
+  "rule": "builtInTax",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "5",
+  "a": 17220,
+  "b": 17221,
+  "changed": [
+   "BuiltInGainsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "builtInTax_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 165,
+  "rule": "builtInTax",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 17231,
+  "b": 17232,
+  "changed": [
+   "BuiltInGainsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "builtInTax_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 175,
+  "rule": "excessPassive",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 18383,
+  "b": 18384,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "excessPassive_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 180,
+  "rule": "passiveTax",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 19011,
+  "b": 19012,
+  "changed": [
+   "ExcessPassiveIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "passiveTax_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 180,
+  "rule": "passiveTax",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 19026,
+  "b": 19027,
+  "changed": [
+   "ExcessPassiveIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "passiveTax_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 194,
+  "rule": "camtTest",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 20701,
+  "b": 20706,
+  "changed": [
+   "MeetsCorporateAmtIncomeTest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "camtTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 194,
+  "rule": "camtTest",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 20704,
+  "b": 20705,
+  "changed": [
+   "MeetsCorporateAmtIncomeTest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "camtTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 194,
+  "rule": "camtTest",
+  "op": "branches swapped",
+  "from": "1 0",
+  "to": "0 1",
+  "a": 20740,
+  "b": 20743,
+  "changed": [
+   "MeetsCorporateAmtIncomeTest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "camtTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 194,
+  "rule": "camtTest",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 20745,
+  "b": 20746,
+  "changed": [
+   "MeetsCorporateAmtIncomeTest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "camtTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 199,
+  "rule": "camt",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 21411,
+  "b": 21414,
+  "changed": [
+   "CorporateAlternativeMinimumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "camt_correct",
+   "camt_zero_when"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 212,
+  "rule": "beatTest",
+  "op": "boundary by one",
+  "from": "(v 3)",
+  "to": "((v 3) + 1)",
+  "a": 23737,
+  "b": 23742,
+  "changed": [
+   "OwesBaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beatTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 212,
+  "rule": "beatTest",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "4",
+  "a": 23740,
+  "b": 23741,
+  "changed": [
+   "OwesBaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "beatTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 220,
+  "rule": "beat",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 24877,
+  "b": 24878,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 222,
+  "rule": "beat",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "6",
+  "a": 25021,
+  "b": 25022,
+  "changed": [
+   "BaseErosionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beat_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 233,
+  "rule": "bonus",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 25908,
+  "b": 25909,
+  "changed": [
+   "BonusDepreciation"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "bonus_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 241,
+  "rule": "excessLoss",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 27008,
+  "b": 27009,
+  "changed": [
+   "ExcessBusinessLoss"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excessLoss_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 247,
+  "rule": "ubit",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 27915,
+  "b": 27916,
+  "changed": [
+   "UnrelatedBusinessIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ubit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 260,
+  "rule": "tipCredit",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 29537,
+  "b": 29538,
+  "changed": [
+   "TipCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "tipCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 286,
+  "rule": "misclassified",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 32832,
+  "b": 32833,
+  "changed": [
+   "MisclassifiedWorkerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "misclassified_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 287,
+  "rule": "misclassified",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 32901,
+  "b": 32902,
+  "changed": [
+   "MisclassifiedWorkerTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "misclassified_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 310,
+  "rule": "alienAddOn",
+  "op": "branches swapped",
+  "from": "(v 2) 1",
+  "to": "1 (v 2)",
+  "a": 36269,
+  "b": 36276,
+  "changed": [
+   "NonresidentAlienAddOn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "alien_days"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 310,
+  "rule": "alienAddOn",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 36272,
+  "b": 36273,
+  "changed": [
+   "NonresidentAlienAddOn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "alien_days",
+   "alien_tables"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 322,
+  "rule": "gambling",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 37772,
+  "b": 37773,
+  "changed": [
+   "GamblingWinningsWithheld"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gambling_correct",
+   "gambling_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 338,
+  "rule": "futaAdjust",
+  "op": "wrong variable",
+  "from": "7",
+  "to": "0",
+  "a": 39333,
+  "b": 39334,
+  "changed": [
+   "FutaCreditAdjustment",
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaAdjust_eval",
+   "futa_irs_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 339,
+  "rule": "futaAdjust",
+  "op": "wrong variable",
+  "from": "7",
+  "to": "1",
+  "a": 39386,
+  "b": 39387,
+  "changed": [
+   "FutaCreditAdjustment",
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaAdjust_eval",
+   "futa_irs_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 345,
+  "rule": "futaYear",
+  "op": "boundary by one",
+  "from": "(v 5)",
+  "to": "((v 5) + 1)",
+  "a": 40183,
+  "b": 40188,
+  "changed": [
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaYear_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 346,
+  "rule": "futaYear",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 40315,
+  "b": 40316,
+  "changed": [
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaYear_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 346,
+  "rule": "futaYear",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 40333,
+  "b": 40334,
+  "changed": [
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaYear_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 346,
+  "rule": "futaYear",
+  "op": "wrong variable",
+  "from": "6",
+  "to": "0",
+  "a": 40337,
+  "b": 40338,
+  "changed": [
+   "FutaTaxForYear"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "futaYear_bounds"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 354,
+  "rule": "farmTest",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 41622,
+  "b": 41623,
+  "changed": [
+   "FarmWagesTaxable"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "farmTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 354,
+  "rule": "farmTest",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 41646,
+  "b": 41647,
+  "changed": [
+   "FarmWagesTaxable"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "farmTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 377,
+  "rule": "withReturn",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 45251,
+  "b": 45252,
+  "changed": [
+   "MayPayWithForm941"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "deposit_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 377,
+  "rule": "withReturn",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 45284,
+  "b": 45285,
+  "changed": [
+   "MayPayWithForm941"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "deposit_edges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 401,
+  "rule": "firpta",
+  "op": "boundary by one",
+  "from": "(v 0)",
+  "to": "((v 0) + 1)",
+  "a": 48618,
+  "b": 48623,
+  "changed": [
+   "ForeignSellerWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "firpta_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 401,
+  "rule": "firpta",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 48647,
+  "b": 48648,
+  "changed": [
+   "ForeignSellerWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "firpta_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Business.lean",
+  "line": 401,
+  "rule": "firpta",
+  "op": "wrong constant",
+  "from": "firptaMid",
+  "to": "addMedOther",
+  "a": 48650,
+  "b": 48659,
+  "changed": [
+   "ForeignSellerWithholding"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "firpta_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 52,
+  "rule": "highwayFuel",
+  "op": "wrong constant",
+  "from": "emulsionRate",
+  "to": "petroleumRate",
+  "a": 3766,
+  "b": 3778,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 67,
+  "rule": "aviationFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "gasolineRate",
+  "a": 5361,
+  "b": 5365,
+  "changed": [
+   "AviationFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 68,
+  "rule": "aviationFuel",
+  "op": "wrong constant",
+  "from": "jetAirlineRate",
+  "to": "nfaDealer",
+  "a": 5507,
+  "b": 5521,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 69,
+  "rule": "aviationFuel",
+  "op": "wrong constant",
+  "from": "lust",
+  "to": "coalDeep",
+  "a": 5603,
+  "b": 5607,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 69,
+  "rule": "aviationFuel",
+  "op": "wrong constant",
+  "from": "fractionalRate",
+  "to": "airAlaska",
+  "a": 5672,
+  "b": 5686,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 85,
+  "rule": "alternativeFuel",
+  "op": "wrong constant",
+  "from": "cngRate",
+  "to": "jetPrivateRate",
+  "a": 7268,
+  "b": 7275,
+  "changed": [
+   "AlternativeFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 85,
+  "rule": "alternativeFuel",
+  "op": "wrong constant",
+  "from": "lngRate",
+  "to": "jetPrivateRate",
+  "a": 7335,
+  "b": 7342,
+  "changed": [
+   "AlternativeFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form",
+   "lng_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 86,
+  "rule": "alternativeFuel",
+  "op": "wrong constant",
+  "from": "gasolineRate",
+  "to": "shipRate",
+  "a": 7395,
+  "b": 7407,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 103,
+  "rule": "equivalents",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 9341,
+  "b": 9342,
+  "changed": [
+   "AlternativeFuelEquivalents"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "equivalents_nearest",
+   "lng_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 103,
+  "rule": "equivalents",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 9344,
+  "b": 9345,
+  "changed": [
+   "AlternativeFuelEquivalents"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "equivalents_nearest",
+   "lng_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 113,
+  "rule": "waterway",
+  "op": "wrong constant",
+  "from": "waterwayRate",
+  "to": "fractionalRate",
+  "a": 10424,
+  "b": 10436,
+  "changed": [
+   "InlandWaterwayFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuel_rates_match_form"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "branches swapped",
+  "from": "(.ifLe (v 0) hvTop (hvBase + ceilDiv.app [.max 0 (v 0 - hvFrom), hvPounds] * hvStep) hvFlat) 0",
+  "to": "0 (.ifLe (v 0) hvTop (hvBase + ceilDiv.app [.max 0 (v 0 - hvFrom), hvPounds] * hvStep) hvFlat)",
+  "a": 17104,
+  "b": 17198,
+  "changed": [
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyAnnual_edges",
+   "heavyAnnual_eval",
+   "heavy_examples",
+   "logging_rounding_evidence"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "boundary by one",
+  "from": "(v 0)",
+  "to": "((v 0) + 1)",
+  "a": 17111,
+  "b": 17116,
+  "changed": [
+   "HeavyVehicleAnnualTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyAnnual_edges",
+   "heavyAnnual_eval",
+   "logging_rounding_evidence"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "wrong constant",
+  "from": "hvBase",
+  "to": "rodCap",
+  "a": 17124,
+  "b": 17130,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 17131,
+  "b": 17132,
+  "changed": [
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "form2290_tables",
+   "heavyAnnual_edges",
+   "heavyAnnual_eval",
+   "heavy_examples",
+   "logging_rounding_evidence"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "wrong constant",
+  "from": "hvPounds",
+  "to": "hvFrom",
+  "a": 17169,
+  "b": 17177,
+  "changed": [
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "form2290_tables",
+   "heavyAnnual_edges",
+   "heavyAnnual_eval",
+   "heavy_examples",
+   "logging_rounding_evidence"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 187,
+  "rule": "heavyAnnual",
+  "op": "wrong constant",
+  "from": "hvStep",
+  "to": "bettingLegal",
+  "a": 17181,
+  "b": 17187,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 348,
+  "rule": "truckSale",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 31279,
+  "b": 31280,
+  "changed": [
+   "HeavyTruckRetailTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckSale_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 348,
+  "rule": "truckSale",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 31292,
+  "b": 31293,
+  "changed": [
+   "HeavyTruckRetailTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckSale_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 354,
+  "rule": "truckParts",
+  "op": "wrong constant",
+  "from": "truckPartsFrom",
+  "to": "hvFlat",
+  "a": 31878,
+  "b": 31892,
+  "changed": [
+   "HeavyTruckPartsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckParts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 354,
+  "rule": "truckParts",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) truckPartsRate",
+  "to": "ceilDiv.app [(v 0) * truckPartsRate, rateScale]",
+  "a": 31896,
+  "b": 31923,
+  "changed": [
+   "HeavyTruckPartsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "truckParts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "boundary by one",
+  "from": "(v 2)",
+  "to": "((v 2) + 1)",
+  "a": 35310,
+  "b": 35315,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 35391,
+  "b": 35392,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 389,
+  "rule": "tires",
+  "op": "wrong constant",
+  "from": "tirePounds",
+  "to": "hvFrom",
+  "a": 35394,
+  "b": 35404,
+  "changed": [
+   "HighwayTireTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tires_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 505,
+  "rule": "airTicket",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 45561,
+  "b": 45562,
+  "changed": [
+   "AirTicketTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "airTicket_correct",
+   "airTicket_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 505,
+  "rule": "airTicket",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 45565,
+  "b": 45566,
+  "changed": [
+   "AirTicketTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "airTicket_correct",
+   "airTicket_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 514,
+  "rule": "airCargo",
+  "op": "wrong constant",
+  "from": "airCargoRate",
+  "to": "pistolRate",
+  "a": 46577,
+  "b": 46589,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 516,
+  "rule": "tanning",
+  "op": "wrong constant",
+  "from": "tanningRate",
+  "to": "truckPartsRate",
+  "a": 47328,
+  "b": 47339,
+  "changed": [
+   "IndoorTanningTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excise_rates",
+   "tanningIncluded_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 522,
+  "rule": "tanningIncluded",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 47859,
+  "b": 47860,
+  "changed": [
+   "IndoorTanningTaxIncluded"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tanningIncluded_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 51391,
+  "b": 51392,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval",
+   "coal_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "branches swapped",
+  "from": "coalDeep coalSurface",
+  "to": "coalSurface coalDeep",
+  "a": 51396,
+  "b": 51416,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval",
+   "coal_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong constant",
+  "from": "coalDeep",
+  "to": "cngRate",
+  "a": 51396,
+  "b": 51404,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval",
+   "coal_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong constant",
+  "from": "coalSurface",
+  "to": "nfaTransfer",
+  "a": 51405,
+  "b": 51416,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 51422,
+  "b": 51425,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "coal_eval",
+   "coal_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 561,
+  "rule": "coal",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "0",
+  "a": 51447,
+  "b": 51448,
+  "changed": [
+   "CoalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "coal_eval",
+   "coal_example"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 588,
+  "rule": "vaccine",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 53971,
+  "b": 53972,
+  "changed": [
+   "VaccineTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "vaccine_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 608,
+  "rule": "petroleum",
+  "op": "wrong constant",
+  "from": "petroleumRate",
+  "to": "nfaBig",
+  "a": 55916,
+  "b": 55929,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 64850,
+  "b": 64851,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "4",
+  "a": 64894,
+  "b": 64895,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 64920,
+  "b": 64930,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ozone_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "4",
+  "a": 64934,
+  "b": 64935,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 64940,
+  "b": 64941,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "1",
+  "a": 64946,
+  "b": 64947,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 708,
+  "rule": "ozone",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 64949,
+  "b": 64952,
+  "changed": [
+   "OzoneChemicalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ozone_correct",
+   "ozone_eval",
+   "ozone_printed_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 768,
+  "rule": "sport",
+  "op": "wrong constant",
+  "from": "bowRate",
+  "to": "tackleRate",
+  "a": 72463,
+  "b": 72470,
+  "changed": [
+   "SportFishingArcheryTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excise_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 776,
+  "rule": "rod",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 73026,
+  "b": 73029,
+  "changed": [
+   "FishingRodTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "rod_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 776,
+  "rule": "rod",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 73068,
+  "b": 73069,
+  "changed": [
+   "FishingRodTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "rod_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 797,
+  "rule": "guns",
+  "op": "wrong constant",
+  "from": "pistolRate",
+  "to": "remittanceRate",
+  "a": 75091,
+  "b": 75101,
+  "changed": [
+   "AirCargoTax",
+   "AirTicketTax",
+   "AlternativeFuelEquivalents",
+   "AlternativeFuelTax",
+   "ArrowShaftTax",
+   "AviationFuelTax",
+   "CoalTax",
+   "FirearmsAmmunitionTax",
+   "FishingRodTax",
+   "ForeignInsuranceTax",
+   "GasGuzzlerTax",
+   "HarborMaintenanceTax",
+   "HeavyTruckPartsTax",
+   "HeavyTruckRetailTax",
+   "HeavyVehicleAnnualTax",
+   "HeavyVehicleUseTax",
+   "HighwayFuelTax",
+   "HighwayTireTax",
+   "IndoorTanningTax",
+   "IndoorTanningTaxIncluded",
+   "InlandWaterwayFuelTax",
+   "InternationalAirTax",
+   "LocalTelephoneTax",
+   "NfaOccupationalTax",
+   "NfaTransferMakingTax",
+   "OzoneChemicalTax",
+   "OzoneImportedProductTax",
+   "RemittanceTransferTax",
+   "ShipPassengerTax",
+   "SportFishingArcheryTax",
+   "SuperfundChemicalTax",
+   "SuperfundPetroleumTax",
+   "UnregisteredObligationTax",
+   "VaccineTax",
+   "WageringOccupationalTax",
+   "WageringTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 811,
+  "rule": "nfa",
+  "op": "wrong constant",
+  "from": "nfaMake",
+  "to": "waterwayRate",
+  "a": 76707,
+  "b": 76714,
+  "changed": [
+   "NfaTransferMakingTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 823,
+  "rule": "nfaYear",
+  "op": "wrong constant",
+  "from": "nfaBig",
+  "to": "shaftRate",
+  "a": 77906,
+  "b": 77912,
+  "changed": [
+   "NfaOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 823,
+  "rule": "nfaYear",
+  "op": "wrong constant",
+  "from": "nfaSmall",
+  "to": "fractionalRate",
+  "a": 78001,
+  "b": 78009,
+  "changed": [
+   "NfaOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 823,
+  "rule": "nfaYear",
+  "op": "wrong constant",
+  "from": "nfaDealer",
+  "to": "avgasRate",
+  "a": 78027,
+  "b": 78036,
+  "changed": [
+   "NfaOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "piece_taxes_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 863,
+  "rule": "foreignInsurance",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 82346,
+  "b": 82347,
+  "changed": [
+   "ForeignInsuranceTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excise_rates",
+   "foreignInsurance_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 863,
+  "rule": "foreignInsurance",
+  "op": "wrong rounding",
+  "from": "ceilDiv.app",
+  "to": "halfUp.app",
+  "a": 82372,
+  "b": 82383,
+  "changed": [
+   "ForeignInsuranceTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "foreignInsurance_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 884,
+  "rule": "bearer",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 84414,
+  "b": 84415,
+  "changed": [
+   "UnregisteredObligationTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "bearer_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 899,
+  "rule": "remittance",
+  "op": "wrong constant",
+  "from": "remittanceRate",
+  "to": "gunRate",
+  "a": 86102,
+  "b": 86116,
+  "changed": [
+   "RemittanceTransferTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excise_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 911,
+  "rule": "wager",
+  "op": "wrong constant",
+  "from": "wagerLegal",
+  "to": "archeryRate",
+  "a": 87158,
+  "b": 87168,
+  "changed": [
+   "WageringTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "excise_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 88511,
+  "b": 88512,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "branches swapped",
+  "from": "bettingLegal bettingOther",
+  "to": "bettingOther bettingLegal",
+  "a": 88516,
+  "b": 88541,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Excise.lean",
+  "line": 921,
+  "rule": "betting",
+  "op": "wrong constant",
+  "from": "bettingOther",
+  "to": "rodCap",
+  "a": 88529,
+  "b": 88541,
+  "changed": [
+   "WageringOccupationalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "betting_correct",
+   "betting_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 38,
+  "rule": "corporate",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 3226,
+  "b": 3229,
+  "changed": [
+   "FederalCorporateIncomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corporate_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 53,
+  "rule": "nol",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 4972,
+  "b": 4973,
+  "changed": [
+   "NetOperatingLossDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 53,
+  "rule": "nol",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 4994,
+  "b": 4995,
+  "changed": [
+   "NetOperatingLossDeduction"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nol_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 59,
+  "rule": "interest",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 5859,
+  "b": 5860,
+  "changed": [
+   "BusinessInterestAllowed"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "interest_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 162,
+  "rule": "qbi",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 15696,
+  "b": 15697,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "qbi_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 188,
+  "rule": "aleSize",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 18630,
+  "b": 18631,
+  "changed": [
+   "AcaAverageEmployees",
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff",
+   "ale_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 193,
+  "rule": "aleTest",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 19126,
+  "b": 19127,
+  "changed": [
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 193,
+  "rule": "aleTest",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 19128,
+  "b": 19129,
+  "changed": [
+   "AcaIsLargeEmployer"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aleTest_iff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 198,
+  "rule": "acaNoOffer",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 19703,
+  "b": 19713,
+  "changed": [
+   "AcaPaymentInadequateCoverage",
+   "AcaPaymentNoCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 203,
+  "rule": "acaOffer",
+  "op": "number off by one",
+  "from": "12",
+  "to": "13",
+  "a": 20441,
+  "b": 20443,
+  "changed": [
+   "AcaPaymentInadequateCoverage"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "aca_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Income.lean",
+  "line": 215,
+  "rule": "lateDeposit",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 21565,
+  "b": 21566,
+  "changed": [
+   "LateDepositPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateDeposit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 36,
+  "rule": "lateReturn",
+  "op": "wrong constant",
+  "from": "ftpRate",
+  "to": "addLarge",
+  "a": 3813,
+  "b": 3820,
+  "changed": [
+   "CorporateEstimatedInstallment",
+   "EstimatedTaxAddition",
+   "InformationReturnPenalty",
+   "IntentionalInformationReturnPenalty",
+   "IrsInterestRate",
+   "LatePassThroughReturn",
+   "LatePaymentPenalty",
+   "LateReturnPenalty",
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 37,
+  "rule": "lateReturn",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 3849,
+  "b": 3859,
+  "changed": [
+   "LateReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateReturn_eval",
+   "late_both"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 37,
+  "rule": "lateReturn",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "2",
+  "a": 3871,
+  "b": 3872,
+  "changed": [
+   "LateReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateReturn_eval",
+   "late_both",
+   "late_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 37,
+  "rule": "lateReturn",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 3873,
+  "b": 3874,
+  "changed": [
+   "LateReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateReturn_eval",
+   "late_both",
+   "late_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 38,
+  "rule": "lateReturn",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "0",
+  "a": 3911,
+  "b": 3912,
+  "changed": [
+   "LateReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateReturn_eval",
+   "late_both"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 38,
+  "rule": "lateReturn",
+  "op": "branches swapped",
+  "from": "(.max (v 7) (.min ftfLeast (v 0))) (v 7)",
+  "to": "(v 7) (.max (v 7) (.min ftfLeast (v 0)))",
+  "a": 3916,
+  "b": 3956,
+  "changed": [
+   "LateReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateReturn_eval",
+   "late_both",
+   "late_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 38,
+  "rule": "lateReturn",
+  "op": "wrong variable",
+  "from": "7",
+  "to": "1",
+  "a": 3925,
+  "b": 3926,
+  "changed": [
+   "LateReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateReturn_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 38,
+  "rule": "lateReturn",
+  "op": "wrong variable",
+  "from": "7",
+  "to": "4",
+  "a": 3954,
+  "b": 3955,
+  "changed": [
+   "LateReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "lateReturn_eval",
+   "late_both",
+   "late_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) (.min (v 1 * ftpRate + v 2 * ftpLevy + v 3 * ftpPlan) ftpMax)",
+  "to": "ceilDiv.app [(v 0) * (.min (v 1 * ftpRate + v 2 * ftpLevy + v 3 * ftpPlan) ftpMax), rateScale]",
+  "a": 4766,
+  "b": 4840,
+  "changed": [
+   "LatePaymentPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "latePayment_correct",
+   "late_both"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 4776,
+  "b": 4777,
+  "changed": [
+   "LatePaymentPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "latePayment_correct",
+   "late_both",
+   "late_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 4781,
+  "b": 4784,
+  "changed": [
+   "LatePaymentPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "latePayment_correct",
+   "late_both",
+   "late_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 4788,
+  "b": 4789,
+  "changed": [
+   "LatePaymentPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "latePayment_correct",
+   "late_both",
+   "late_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "wrong constant",
+  "from": "ftpRate",
+  "to": "ftfMax",
+  "a": 4792,
+  "b": 4799,
+  "changed": [
+   "LatePaymentPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "latePayment_correct",
+   "late_both",
+   "late_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 4804,
+  "b": 4805,
+  "changed": [
+   "LatePaymentPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "latePayment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "wrong constant",
+  "from": "ftpLevy",
+  "to": "infoIntentRate",
+  "a": 4808,
+  "b": 4815,
+  "changed": [
+   "CorporateEstimatedInstallment",
+   "EstimatedTaxAddition",
+   "InformationReturnPenalty",
+   "IntentionalInformationReturnPenalty",
+   "IrsInterestRate",
+   "LatePassThroughReturn",
+   "LatePaymentPenalty",
+   "LateReturnPenalty",
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 4820,
+  "b": 4821,
+  "changed": [
+   "LatePaymentPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "latePayment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 45,
+  "rule": "latePayment",
+  "op": "wrong constant",
+  "from": "ftpPlan",
+  "to": "ftpRate",
+  "a": 4824,
+  "b": 4831,
+  "changed": [
+   "LatePaymentPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "latePayment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 58,
+  "rule": "corpInstallment",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 6543,
+  "b": 6548,
+  "changed": [
+   "CorporateEstimatedInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corpInstallment_edges",
+   "corpInstallment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 59,
+  "rule": "corpInstallment",
+  "op": "wrong constant",
+  "from": "estLarge",
+  "to": "estAgiMfs",
+  "a": 6615,
+  "b": 6623,
+  "changed": [
+   "CorporateEstimatedInstallment",
+   "EstimatedTaxAddition",
+   "InformationReturnPenalty",
+   "IntentionalInformationReturnPenalty",
+   "IrsInterestRate",
+   "LatePassThroughReturn",
+   "LatePaymentPenalty",
+   "LateReturnPenalty",
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 61,
+  "rule": "corpInstallment",
+  "op": "wrong variable",
+  "from": "6",
+  "to": "7",
+  "a": 6728,
+  "b": 6729,
+  "changed": [
+   "CorporateEstimatedInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corpInstallment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 62,
+  "rule": "corpInstallment",
+  "op": "wrong constant",
+  "from": "estCorpLeast",
+  "to": "sCorpLate",
+  "a": 6758,
+  "b": 6770,
+  "changed": [
+   "CorporateEstimatedInstallment",
+   "EstimatedTaxAddition",
+   "InformationReturnPenalty",
+   "IntentionalInformationReturnPenalty",
+   "IrsInterestRate",
+   "LatePassThroughReturn",
+   "LatePaymentPenalty",
+   "LateReturnPenalty",
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 62,
+  "rule": "corpInstallment",
+  "op": "branches swapped",
+  "from": "(.ifEq (v 4) 1 (v 7) (.ifEq (v 4) 2 (v 8 + (v 8 - v 7)) (v 8))) 0",
+  "to": "0 (.ifEq (v 4) 1 (v 7) (.ifEq (v 4) 2 (v 8 + (v 8 - v 7)) (v 8)))",
+  "a": 6777,
+  "b": 6842,
+  "changed": [
+   "CorporateEstimatedInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corpInstallment_edges",
+   "corpInstallment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 62,
+  "rule": "corpInstallment",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "1",
+  "a": 6808,
+  "b": 6809,
+  "changed": [
+   "CorporateEstimatedInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corpInstallment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 62,
+  "rule": "corpInstallment",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 6811,
+  "b": 6812,
+  "changed": [
+   "CorporateEstimatedInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corpInstallment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 62,
+  "rule": "corpInstallment",
+  "op": "wrong variable",
+  "from": "8",
+  "to": "0",
+  "a": 6823,
+  "b": 6824,
+  "changed": [
+   "CorporateEstimatedInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corpInstallment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 62,
+  "rule": "corpInstallment",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 6825,
+  "b": 6826,
+  "changed": [
+   "CorporateEstimatedInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corpInstallment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 76,
+  "rule": "ownerAnnual",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "6",
+  "a": 9139,
+  "b": 9140,
+  "changed": [
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "ownerAnnual_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 76,
+  "rule": "ownerAnnual",
+  "op": "number off by one",
+  "from": "3",
+  "to": "4",
+  "a": 9142,
+  "b": 9143,
+  "changed": [
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 76,
+  "rule": "ownerAnnual",
+  "op": "branches swapped",
+  "from": "estAgiMfs estAgi",
+  "to": "estAgi estAgiMfs",
+  "a": 9144,
+  "b": 9160,
+  "changed": [
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval",
+   "owner_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 76,
+  "rule": "ownerAnnual",
+  "op": "wrong constant",
+  "from": "estAgi",
+  "to": "estCorpLeast",
+  "a": 9154,
+  "b": 9160,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval",
+   "owner_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 77,
+  "rule": "ownerAnnual",
+  "op": "wrong variable",
+  "from": "6",
+  "to": "3",
+  "a": 9206,
+  "b": 9207,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval",
+   "owner_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 77,
+  "rule": "ownerAnnual",
+  "op": "branches swapped",
+  "from": "estPrior estPriorHigh",
+  "to": "estPriorHigh estPrior",
+  "a": 9209,
+  "b": 9230,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval",
+   "ownerInstallment_correct",
+   "owner_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 77,
+  "rule": "ownerAnnual",
+  "op": "wrong constant",
+  "from": "estPriorHigh",
+  "to": "irsQ1",
+  "a": 9218,
+  "b": 9230,
+  "changed": [
+   "CorporateEstimatedInstallment",
+   "EstimatedTaxAddition",
+   "InformationReturnPenalty",
+   "IntentionalInformationReturnPenalty",
+   "IrsInterestRate",
+   "LatePassThroughReturn",
+   "LatePaymentPenalty",
+   "LateReturnPenalty",
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 78,
+  "rule": "ownerAnnual",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) estCurrent",
+  "to": "ceilDiv.app [(v 0) * estCurrent, rateScale]",
+  "a": 9262,
+  "b": 9285,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 79,
+  "rule": "ownerAnnual",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "1",
+  "a": 9321,
+  "b": 9322,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval",
+   "ownerInstallment_correct",
+   "owner_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 79,
+  "rule": "ownerAnnual",
+  "op": "branches swapped",
+  "from": "(.min (v 8) (atRate (v 1) (v 7))) (v 8)",
+  "to": "(v 8) (.min (v 8) (atRate (v 1) (v 7)))",
+  "a": 9326,
+  "b": 9365,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval",
+   "ownerInstallment_correct",
+   "owner_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 79,
+  "rule": "ownerAnnual",
+  "op": "wrong variable",
+  "from": "7",
+  "to": "4",
+  "a": 9355,
+  "b": 9356,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval",
+   "ownerInstallment_correct",
+   "owner_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 80,
+  "rule": "ownerAnnual",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "1",
+  "a": 9400,
+  "b": 9401,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 80,
+  "rule": "ownerAnnual",
+  "op": "wrong variable",
+  "from": "9",
+  "to": "8",
+  "a": 9406,
+  "b": 9407,
+  "changed": [
+   "OwnerEstimatedInstallment",
+   "OwnerEstimatedTaxRequired"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "ownerAnnual_eval",
+   "ownerInstallment_correct",
+   "owner_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 84,
+  "rule": "ownerInstallment",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "0",
+  "a": 9914,
+  "b": 9915,
+  "changed": [
+   "OwnerEstimatedInstallment"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 111,
+  "rule": "irsRates",
+  "op": "wrong constant",
+  "from": "irsQ3",
+  "to": "addCorp",
+  "a": 13472,
+  "b": 13477,
+  "changed": [
+   "IrsInterestRate"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "irsRate_published"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 111,
+  "rule": "irsRates",
+  "op": "wrong constant",
+  "from": "irsQ4",
+  "to": "addLarge",
+  "a": 13520,
+  "b": 13525,
+  "changed": [
+   "IrsInterestRate"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "irsRate_published"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 112,
+  "rule": "irsKinds",
+  "op": "wrong constant",
+  "from": "addUnder",
+  "to": "irsQ3",
+  "a": 13640,
+  "b": 13648,
+  "changed": [],
+  "outcome": "same"
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 112,
+  "rule": "irsKinds",
+  "op": "wrong constant",
+  "from": "addLarge",
+  "to": "ftpRate",
+  "a": 13736,
+  "b": 13744,
+  "changed": [
+   "IrsInterestRate"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "irsRate_published"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 121,
+  "rule": "irsRate",
+  "op": "wrong constant",
+  "from": "addUnder",
+  "to": "estPrior",
+  "a": 14982,
+  "b": 14990,
+  "changed": [
+   "IrsInterestRate"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "irsRate_published"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 121,
+  "rule": "irsRate",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 14995,
+  "b": 14996,
+  "changed": [
+   "IrsInterestRate"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "irsRate_published"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 129,
+  "rule": "estAddition",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 16068,
+  "b": 16078,
+  "changed": [
+   "EstimatedTaxAddition"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "estAddition_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 129,
+  "rule": "estAddition",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 16089,
+  "b": 16090,
+  "changed": [
+   "EstimatedTaxAddition"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "estAddition_correct",
+   "estAddition_year"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 129,
+  "rule": "estAddition",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "1",
+  "a": 16131,
+  "b": 16132,
+  "changed": [
+   "EstimatedTaxAddition"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "estAddition_correct",
+   "estAddition_year"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 140,
+  "rule": "passThroughLate",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 17597,
+  "b": 17598,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "passThrough_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 140,
+  "rule": "passThroughLate",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 17600,
+  "b": 17601,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "passThrough_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 140,
+  "rule": "passThroughLate",
+  "op": "branches swapped",
+  "from": "partnerLate sCorpLate",
+  "to": "sCorpLate partnerLate",
+  "a": 17602,
+  "b": 17623,
+  "changed": [],
+  "outcome": "same"
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 140,
+  "rule": "passThroughLate",
+  "op": "wrong constant",
+  "from": "sCorpLate",
+  "to": "estAgiMfs",
+  "a": 17614,
+  "b": 17623,
+  "changed": [
+   "LatePassThroughReturn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "passThrough_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 140,
+  "rule": "passThroughLate",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 17630,
+  "b": 17631,
+  "changed": [
+   "LatePassThroughReturn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "passThrough_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 140,
+  "rule": "passThroughLate",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 17642,
+  "b": 17643,
+  "changed": [
+   "LatePassThroughReturn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "passThrough_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 140,
+  "rule": "passThroughLate",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 17664,
+  "b": 17665,
+  "changed": [
+   "LatePassThroughReturn"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "passThrough_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 164,
+  "rule": "infoReturns",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "4",
+  "a": 20614,
+  "b": 20615,
+  "changed": [
+   "InformationReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "infoReturns_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 165,
+  "rule": "infoReturns",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "6",
+  "a": 20664,
+  "b": 20665,
+  "changed": [
+   "InformationReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "infoReturns_correct",
+   "infoReturns_sooner_costs_more"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 165,
+  "rule": "infoReturns",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "5",
+  "a": 20693,
+  "b": 20694,
+  "changed": [
+   "InformationReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "infoReturns_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Penalties.lean",
+  "line": 165,
+  "rule": "infoReturns",
+  "op": "wrong variable",
+  "from": "6",
+  "to": "1",
+  "a": 20716,
+  "b": 20717,
+  "changed": [
+   "InformationReturnPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "infoReturns_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 31,
+  "rule": "trustFund",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "3",
+  "a": 2851,
+  "b": 2852,
+  "changed": [
+   "TrustFundRecoveryPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "trustFund_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 31,
+  "rule": "trustFund",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 2859,
+  "b": 2860,
+  "changed": [
+   "TrustFundRecoveryPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "trustFund_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 61,
+  "rule": "substantial",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 7567,
+  "b": 7568,
+  "changed": [
+   "IsSubstantialUnderstatement"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "substantial_correct",
+   "substantial_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 62,
+  "rule": "substantial",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "6",
+  "a": 7628,
+  "b": 7629,
+  "changed": [
+   "IsSubstantialUnderstatement"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "substantial_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 62,
+  "rule": "substantial",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "6",
+  "a": 7642,
+  "b": 7643,
+  "changed": [
+   "IsSubstantialUnderstatement"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "substantial_correct",
+   "substantial_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 62,
+  "rule": "substantial",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "2",
+  "a": 7675,
+  "b": 7676,
+  "changed": [
+   "IsSubstantialUnderstatement"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "substantial_correct",
+   "substantial_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 88,
+  "rule": "prohibited",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 10731,
+  "b": 10732,
+  "changed": [
+   "ProhibitedTransactionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "prohibited_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 118,
+  "rule": "parachute",
+  "op": "branches swapped",
+  "from": "0 (.ifLe (v 2 * paraMultiple) (v 1) (.max 0 (v 0 - .max (v 2) (v 3))) 0)",
+  "to": "(.ifLe (v 2 * paraMultiple) (v 1) (.max 0 (v 0 - .max (v 2) (v 3))) 0) 0",
+  "a": 14811,
+  "b": 14883,
+  "changed": [
+   "ExcessParachutePayment",
+   "GoldenParachuteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "golden_cliff",
+   "golden_correct",
+   "parachute_eval",
+   "parachute_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 118,
+  "rule": "parachute",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 14811,
+  "b": 14812,
+  "changed": [
+   "ExcessParachutePayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "golden_correct",
+   "parachute_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 118,
+  "rule": "parachute",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 14853,
+  "b": 14854,
+  "changed": [
+   "ExcessParachutePayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "golden_correct",
+   "parachute_eval",
+   "parachute_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 141,
+  "rule": "selfDeal",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 17692,
+  "b": 17693,
+  "changed": [
+   "SelfDealingTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "dealing_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 141,
+  "rule": "selfDeal",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 17695,
+  "b": 17696,
+  "changed": [
+   "SelfDealingTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "dealing_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 182,
+  "rule": "endowment",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "4",
+  "a": 23440,
+  "b": 23441,
+  "changed": [
+   "UniversityEndowmentTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "endowment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 182,
+  "rule": "endowment",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 23560,
+  "b": 23561,
+  "changed": [
+   "UniversityEndowmentTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "endowment_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 218,
+  "rule": "factoring",
+  "op": "boundary by one",
+  "from": "(v 2)",
+  "to": "((v 2) + 1)",
+  "a": 28356,
+  "b": 28361,
+  "changed": [
+   "StructuredSettlementFactoringTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "factoring_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 218,
+  "rule": "factoring",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 28364,
+  "b": 28365,
+  "changed": [
+   "StructuredSettlementFactoringTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "factoring_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 218,
+  "rule": "factoring",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 28376,
+  "b": 28379,
+  "changed": [
+   "StructuredSettlementFactoringTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "factoring_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 218,
+  "rule": "factoring",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 28380,
+  "b": 28381,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "factoring_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 218,
+  "rule": "factoring",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 28391,
+  "b": 28392,
+  "changed": [
+   "StructuredSettlementFactoringTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "factoring_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 242,
+  "rule": "cobra",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 31906,
+  "b": 31907,
+  "changed": [
+   "CobraFailureTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cobra_eval",
+   "healthFailure_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 244,
+  "rule": "cobra",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 32005,
+  "b": 32006,
+  "changed": [
+   "CobraFailureTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cobra_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 245,
+  "rule": "cobra",
+  "op": "branches swapped",
+  "from": "0 (.ifEq (v 3) 1 cobraLeast cobraLeastMore)",
+  "to": "(.ifEq (v 3) 1 cobraLeast cobraLeastMore) 0",
+  "a": 32057,
+  "b": 32100,
+  "changed": [
+   "CobraFailureTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cobra_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 255,
+  "rule": "planFailure",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "5",
+  "a": 33000,
+  "b": 33001,
+  "changed": [
+   "HealthPlanFailureTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "planFailure_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 262,
+  "rule": "failureCap",
+  "op": "branches swapped",
+  "from": "cobraCapRate planCapRate",
+  "to": "planCapRate cobraCapRate",
+  "a": 33827,
+  "b": 33851,
+  "changed": [],
+  "outcome": "same"
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 293,
+  "rule": "rail1Employee",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 37516,
+  "b": 37517,
+  "changed": [
+   "RailroadTier1Employee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "railTier1_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 304,
+  "rule": "rail2",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 38745,
+  "b": 38746,
+  "changed": [
+   "RailroadTier2"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "railTier2_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 305,
+  "rule": "rail2",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 38844,
+  "b": 38845,
+  "changed": [
+   "RailroadTier2"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "railTier2_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 305,
+  "rule": "rail2",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "2",
+  "a": 38856,
+  "b": 38857,
+  "changed": [
+   "RailroadTier2"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "railTier2_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 327,
+  "rule": "smallInsurer",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 41752,
+  "b": 41753,
+  "changed": [
+   "SmallInsuranceCompanyTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "smallInsurer_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 327,
+  "rule": "smallInsurer",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "2",
+  "a": 41831,
+  "b": 41832,
+  "changed": [
+   "SmallInsuranceCompanyTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "smallInsurer_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 334,
+  "rule": "imputed",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 42647,
+  "b": 42648,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "imputed_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 334,
+  "rule": "imputed",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 42652,
+  "b": 42653,
+  "changed": [
+   "ImputedUnderpayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "imputed_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 343,
+  "rule": "baseIncome",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 43933,
+  "b": 43934,
+  "changed": [
+   "NetBaseYearIncome"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "baseIncome_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 343,
+  "rule": "baseIncome",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 43935,
+  "b": 43936,
+  "changed": [
+   "NetBaseYearIncome"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "baseIncome_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 350,
+  "rule": "electPay",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 44834,
+  "b": 44835,
+  "changed": [
+   "FiscalYearRequiredPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "baseIncome_correct",
+   "electPay_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 350,
+  "rule": "electPay",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 44838,
+  "b": 44839,
+  "changed": [
+   "FiscalYearRequiredPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "baseIncome_correct",
+   "electPay_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 360,
+  "rule": "branchAmount",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 45900,
+  "b": 45901,
+  "changed": [
+   "BranchProfitsTax",
+   "DividendEquivalentAmount"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "branchAmount_eval",
+   "branch_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 361,
+  "rule": "branchAmount",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "0",
+  "a": 45980,
+  "b": 45981,
+  "changed": [
+   "BranchProfitsTax",
+   "DividendEquivalentAmount"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "branchAmount_eval",
+   "branch_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 383,
+  "rule": "payoutBody",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 48817,
+  "b": 48818,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "payout_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 383,
+  "rule": "payoutBody",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 48839,
+  "b": 48840,
+  "changed": [
+   "FundDistributionTax",
+   "ReitDistributionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "payout_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 433,
+  "rule": "mpf",
+  "op": "branches swapped",
+  "from": "mpfManual26 mpfManual27",
+  "to": "mpfManual27 mpfManual26",
+  "a": 54700,
+  "b": 54723,
+  "changed": [
+   "MerchandiseProcessingFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "mpf_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 434,
+  "rule": "mpf",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "0",
+  "a": 54757,
+  "b": 54758,
+  "changed": [
+   "MerchandiseProcessingFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "customs_edges",
+   "mpf_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 434,
+  "rule": "mpf",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "1",
+  "a": 54826,
+  "b": 54827,
+  "changed": [
+   "MerchandiseProcessingFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "mpf_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 457,
+  "rule": "healthCredit",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "6",
+  "a": 58011,
+  "b": 58012,
+  "changed": [
+   "SmallEmployerHealthCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "healthCredit_eval",
+   "healthCredit_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 461,
+  "rule": "healthCredit",
+  "op": "wrong variable",
+  "from": "8",
+  "to": "7",
+  "a": 58371,
+  "b": 58372,
+  "changed": [
+   "SmallEmployerHealthCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "healthCredit_eval",
+   "healthCredit_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 461,
+  "rule": "healthCredit",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 58374,
+  "b": 58375,
+  "changed": [
+   "SmallEmployerHealthCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "healthCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 475,
+  "rule": "startupCredit",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 60638,
+  "b": 60639,
+  "changed": [
+   "PensionStartupCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "startupCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 476,
+  "rule": "startupCredit",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 60679,
+  "b": 60682,
+  "changed": [
+   "PensionStartupCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "startupCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 490,
+  "rule": "contribCredit",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 62447,
+  "b": 62448,
+  "changed": [
+   "PensionContributionCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "contribCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 490,
+  "rule": "contribCredit",
+  "op": "branches swapped",
+  "from": "contribFull (.ifEq (v 1) 3 contrib2 (.ifEq (v 1) 4 contrib3 (.ifEq (v 1) 5 contrib4 0)))",
+  "to": "(.ifEq (v 1) 3 contrib2 (.ifEq (v 1) 4 contrib3 (.ifEq (v 1) 5 contrib4 0))) contribFull",
+  "a": 62452,
+  "b": 62540,
+  "changed": [
+   "PensionContributionCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "contribCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 490,
+  "rule": "contribCredit",
+  "op": "number off by one",
+  "from": "3",
+  "to": "4",
+  "a": 62477,
+  "b": 62478,
+  "changed": [
+   "PensionContributionCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "contribCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 503,
+  "rule": "leaveCredit",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 64372,
+  "b": 64373,
+  "changed": [
+   "PaidLeaveCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "leaveCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 515,
+  "rule": "careCredit",
+  "op": "boundary by one",
+  "from": "(v 2)",
+  "to": "((v 2) + 1)",
+  "a": 66060,
+  "b": 66065,
+  "changed": [
+   "ChildCareCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "careDuty_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 515,
+  "rule": "careCredit",
+  "op": "branches swapped",
+  "from": "careRateSmall careRate",
+  "to": "careRate careRateSmall",
+  "a": 66068,
+  "b": 66090,
+  "changed": [
+   "ChildCareCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "careDuty_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 517,
+  "rule": "careCredit",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 66163,
+  "b": 66166,
+  "changed": [
+   "ChildCareCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "careDuty_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 544,
+  "rule": "researchSimple",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 69828,
+  "b": 69829,
+  "changed": [
+   "ResearchCreditSimplified"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "research_correct",
+   "research_newcomer"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 545,
+  "rule": "researchSimple",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "5",
+  "a": 69903,
+  "b": 69904,
+  "changed": [
+   "ResearchCreditSimplified"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "research_correct",
+   "research_newcomer"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 545,
+  "rule": "researchSimple",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "4",
+  "a": 69919,
+  "b": 69920,
+  "changed": [
+   "ResearchCreditSimplified"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "research_correct",
+   "research_newcomer"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 545,
+  "rule": "researchSimple",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "2",
+  "a": 69933,
+  "b": 69934,
+  "changed": [
+   "ResearchCreditSimplified"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "research_correct",
+   "research_newcomer"
+  ]
+ },
+ {
+  "file": "TaxKernel/Federal/Special.lean",
+  "line": 554,
+  "rule": "giftAfterFloor",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 70861,
+  "b": 70864,
+  "changed": [
+   "CharitableDeductionAfterFloor"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "giftAfterFloor_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 49,
+  "rule": "interest",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 4020,
+  "b": 4021,
+  "changed": [
+   "FloridaInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "interest_eval",
+   "interest_official"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 49,
+  "rule": "interest",
+  "op": "wrong constant",
+  "from": "interestYear",
+  "to": "discDays",
+  "a": 4105,
+  "b": 4117,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 125,
+  "rule": "collectionFee",
+  "op": "wrong constant",
+  "from": "feeRate",
+  "to": "lateReal",
+  "a": 11592,
+  "b": 11599,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 150,
+  "rule": "installment",
+  "op": "branches swapped",
+  "from": "0 (halfUp.app [v 0 * v 1, estimateParts] - halfUp.app [v 0 * (v 1 - 1), estimateParts])",
+  "to": "(halfUp.app [v 0 * v 1, estimateParts] - halfUp.app [v 0 * (v 1 - 1), estimateParts]) 0",
+  "a": 14046,
+  "b": 14133,
+  "changed": [
+   "FloridaCorporateInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "installment_sum"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 150,
+  "rule": "installment",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 14069,
+  "b": 14070,
+  "changed": [
+   "FloridaCorporateInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "installment_sum"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 150,
+  "rule": "installment",
+  "op": "wrong constant",
+  "from": "estimateParts",
+  "to": "discDays",
+  "a": 14072,
+  "b": 14085,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 150,
+  "rule": "installment",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 14110,
+  "b": 14111,
+  "changed": [
+   "FloridaCorporateInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "installment_sum"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 150,
+  "rule": "installment",
+  "op": "wrong constant",
+  "from": "estimateParts",
+  "to": "rtLateDays",
+  "a": 14118,
+  "b": 14131,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 155,
+  "rule": "underpayment",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 14702,
+  "b": 14705,
+  "changed": [
+   "FloridaCorporateUnderpayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "underpayment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 155,
+  "rule": "underpayment",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 14706,
+  "b": 14707,
+  "changed": [
+   "FloridaCorporateUnderpayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "underpayment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 155,
+  "rule": "underpayment",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 14773,
+  "b": 14774,
+  "changed": [
+   "FloridaCorporateUnderpayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "underpayment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 160,
+  "rule": "estimatePenalty",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 15433,
+  "b": 15434,
+  "changed": [
+   "FloridaEstimatedTaxPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "estimate_charges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 160,
+  "rule": "estimatePenalty",
+  "op": "wrong constant",
+  "from": "estimatePenaltyRate",
+  "to": "discJan",
+  "a": 15443,
+  "b": 15462,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 160,
+  "rule": "estimatePenalty",
+  "op": "wrong constant",
+  "from": "interestYear",
+  "to": "estimateParts",
+  "a": 15476,
+  "b": 15488,
+  "changed": [
+   "FloridaEstimatedTaxPenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "estimate_charges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 164,
+  "rule": "estimateInterest",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 15974,
+  "b": 15975,
+  "changed": [
+   "FloridaEstimatedTaxInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "estimate_charges"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 164,
+  "rule": "estimateInterest",
+  "op": "wrong constant",
+  "from": "interestYear",
+  "to": "rtLateDays",
+  "a": 16018,
+  "b": 16030,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 210,
+  "rule": "corpLateTax",
+  "op": "wrong constant",
+  "from": "corpLateRate",
+  "to": "tppNoReturnRate",
+  "a": 20829,
+  "b": 20841,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 215,
+  "rule": "corpLate",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 21465,
+  "b": 21466,
+  "changed": [
+   "FloridaCorporateLatePenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "corpLate_not_monotone"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 242,
+  "rule": "rtLate",
+  "op": "wrong rounding",
+  "from": "ceilDiv.app",
+  "to": "halfUp.app",
+  "a": 24164,
+  "b": 24175,
+  "changed": [
+   "FloridaReemploymentLatePenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "rtLate_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 263,
+  "rule": "leased",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "2",
+  "a": 26350,
+  "b": 26351,
+  "changed": [
+   "FloridaLeasedWorkerReemploymentTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "leased_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 263,
+  "rule": "leased",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "1",
+  "a": 26364,
+  "b": 26365,
+  "changed": [
+   "FloridaLeasedWorkerReemploymentTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "leased_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 263,
+  "rule": "leased",
+  "op": "wrong variable",
+  "from": "5",
+  "to": "3",
+  "a": 26401,
+  "b": 26402,
+  "changed": [
+   "FloridaLeasedWorkerReemploymentTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "leased_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 295,
+  "rule": "LateLeast.rule",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 28399,
+  "b": 28404,
+  "changed": [
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaStampTaxLatePenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "LateLeast.correct",
+   "lateLeast_conflict"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 295,
+  "rule": "LateLeast.rule",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 28405,
+  "b": 28406,
+  "changed": [
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaStampTaxLatePenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "LateLeast.correct",
+   "filing_rates",
+   "lateLeast_conflict"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 295,
+  "rule": "LateLeast.rule",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 28407,
+  "b": 28408,
+  "changed": [
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaStampTaxLatePenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "LateLeast.correct",
+   "lateLeast_conflict"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 295,
+  "rule": "LateLeast.rule",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 28436,
+  "b": 28437,
+  "changed": [
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaStampTaxLatePenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "LateLeast.correct",
+   "filing_rates",
+   "lateLeast_conflict"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 356,
+  "rule": "levy",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 35273,
+  "b": 35283,
+  "changed": [
+   "FloridaPropertyLevy",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "levy_correct",
+   "levy_split",
+   "tpp_exemption"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 356,
+  "rule": "levy",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 35293,
+  "b": 35294,
+  "changed": [
+   "FloridaPropertyLevy",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "levy_correct",
+   "levy_split",
+   "tpp_exemption"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 386,
+  "rule": "nonHomestead",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 38668,
+  "b": 38669,
+  "changed": [
+   "FloridaNonHomesteadAssessedValue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nonHomestead_eval",
+   "nonHomestead_recapture"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 386,
+  "rule": "nonHomestead",
+  "op": "wrong constant",
+  "from": "cap27",
+  "to": "lateRealLeast",
+  "a": 38679,
+  "b": 38684,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 386,
+  "rule": "nonHomestead",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 38703,
+  "b": 38704,
+  "changed": [
+   "FloridaNonHomesteadAssessedValue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nonHomestead_eval",
+   "nonHomestead_recapture"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 386,
+  "rule": "nonHomestead",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 38705,
+  "b": 38706,
+  "changed": [
+   "FloridaNonHomesteadAssessedValue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nonHomestead_eval",
+   "nonHomestead_recapture"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 386,
+  "rule": "nonHomestead",
+  "op": "wrong rounding",
+  "from": "atRate (v 1) (v 3)",
+  "to": "ceilDiv.app [(v 1) * (v 3), rateScale]",
+  "a": 38707,
+  "b": 38725,
+  "changed": [
+   "FloridaNonHomesteadAssessedValue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "nonHomestead_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 386,
+  "rule": "nonHomestead",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "1",
+  "a": 38723,
+  "b": 38724,
+  "changed": [
+   "FloridaNonHomesteadAssessedValue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "nonHomestead_eval",
+   "nonHomestead_recapture"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 478,
+  "rule": "discountRate",
+  "op": "number off by one",
+  "from": "30",
+  "to": "31",
+  "a": 48860,
+  "b": 48862,
+  "changed": [
+   "FloridaPropertyDiscountRate"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "discountRate_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 478,
+  "rule": "discountRate",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 48866,
+  "b": 48867,
+  "changed": [
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyTaxPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "discountRate_eval",
+   "discounted_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 478,
+  "rule": "discountRate",
+  "op": "wrong constant",
+  "from": "discDays",
+  "to": "estimateParts",
+  "a": 48871,
+  "b": 48879,
+  "changed": [
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyTaxPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "discountRate_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 478,
+  "rule": "discountRate",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 48880,
+  "b": 48881,
+  "changed": [
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyTaxPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "discountRate_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 478,
+  "rule": "discountRate",
+  "op": "wrong constant",
+  "from": "discNov",
+  "to": "discDec",
+  "a": 48887,
+  "b": 48894,
+  "changed": [
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyTaxPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "discountRate_eval",
+   "discounted_correct",
+   "plan_vs_november"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 478,
+  "rule": "discountRate",
+  "op": "wrong constant",
+  "from": "discJan",
+  "to": "planFirst",
+  "a": 48939,
+  "b": 48946,
+  "changed": [
+   "FloridaAnnualReportFee",
+   "FloridaCollectionFee",
+   "FloridaCorporateInstallment",
+   "FloridaCorporateLatePenalty",
+   "FloridaCorporateLatePenaltyOnTax",
+   "FloridaCorporateUnderpayment",
+   "FloridaDailyInterestFactor",
+   "FloridaEstimatedTaxInterest",
+   "FloridaEstimatedTaxPenalty",
+   "FloridaGrossReceiptsLatePenalty",
+   "FloridaInterest",
+   "FloridaLeasedWorkerReemploymentTax",
+   "FloridaNonHomesteadAssessedValue",
+   "FloridaPropertyDelinquencyInterest",
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyInstallment",
+   "FloridaPropertyLevy",
+   "FloridaPropertyTaxPayment",
+   "FloridaReemploymentLatePenalty",
+   "FloridaStampTaxLatePenalty",
+   "FloridaTangibleLatePenalty",
+   "FloridaTangibleNoReturnPenalty",
+   "FloridaTangibleOmittedPenalty",
+   "FloridaTangiblePropertyTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 478,
+  "rule": "discountRate",
+  "op": "wrong constant",
+  "from": "discMar",
+  "to": "corpLateCeiling",
+  "a": 48974,
+  "b": 48981,
+  "changed": [
+   "FloridaPropertyDiscountRate",
+   "FloridaPropertyTaxPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "discountRate_eval",
+   "discounted_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 483,
+  "rule": "discounted",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 49396,
+  "b": 49397,
+  "changed": [
+   "FloridaPropertyTaxPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "discounted_correct",
+   "plan_vs_november"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 483,
+  "rule": "discounted",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 49437,
+  "b": 49438,
+  "changed": [
+   "FloridaPropertyTaxPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "discounted_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 527,
+  "rule": "plan",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 54050,
+  "b": 54051,
+  "changed": [
+   "FloridaPropertyInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "planTotal_eval",
+   "plan_total",
+   "plan_vs_november"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 527,
+  "rule": "plan",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 54053,
+  "b": 54054,
+  "changed": [
+   "FloridaPropertyInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "planTotal_eval",
+   "plan_total",
+   "plan_vs_november"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 527,
+  "rule": "plan",
+  "op": "wrong constant",
+  "from": "planFirst",
+  "to": "cap27",
+  "a": 54087,
+  "b": 54096,
+  "changed": [
+   "FloridaPropertyInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "planTotal_eval",
+   "plan_total",
+   "plan_vs_november"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 528,
+  "rule": "plan",
+  "op": "number off by one",
+  "from": "3",
+  "to": "4",
+  "a": 54214,
+  "b": 54215,
+  "changed": [
+   "FloridaPropertyInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "planTotal_eval",
+   "plan_total"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 528,
+  "rule": "plan",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 54249,
+  "b": 54250,
+  "changed": [
+   "FloridaPropertyInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "planTotal_eval",
+   "plan_total",
+   "plan_vs_november"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 528,
+  "rule": "plan",
+  "op": "wrong constant",
+  "from": "planThird",
+  "to": "planSecond",
+  "a": 54267,
+  "b": 54276,
+  "changed": [
+   "FloridaPropertyInstallment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "planTotal_eval",
+   "plan_total",
+   "plan_vs_november"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 575,
+  "rule": "delinquency",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 59085,
+  "b": 59090,
+  "changed": [
+   "FloridaPropertyDelinquencyInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "delinquency_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 575,
+  "rule": "delinquency",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 59107,
+  "b": 59108,
+  "changed": [
+   "FloridaPropertyDelinquencyInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "delinquency_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 575,
+  "rule": "delinquency",
+  "op": "branches swapped",
+  "from": "(.max (halfUp.app [v 0 * v 1 * lateReal, 12 * rateScale]) (atRate (v 0) lateRealLeast)) (halfUp.app [v 0 * v 1 * lateTangible, 12 * rateScale])",
+  "to": "(halfUp.app [v 0 * v 1 * lateTangible, 12 * rateScale]) (.max (halfUp.app [v 0 * v 1 * lateReal, 12 * rateScale]) (atRate (v 0) lateRealLeast))",
+  "a": 59112,
+  "b": 59255,
+  "changed": [
+   "FloridaPropertyDelinquencyInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "delinquency_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 575,
+  "rule": "delinquency",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 59114,
+  "b": 59117,
+  "changed": [
+   "FloridaPropertyDelinquencyInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "delinquency_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 575,
+  "rule": "delinquency",
+  "op": "wrong constant",
+  "from": "lateReal",
+  "to": "corpLateCeiling",
+  "a": 59143,
+  "b": 59151,
+  "changed": [
+   "FloridaPropertyDelinquencyInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "delinquency_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 575,
+  "rule": "delinquency",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) lateRealLeast",
+  "to": "ceilDiv.app [(v 0) * lateRealLeast, rateScale]",
+  "a": 59171,
+  "b": 59197,
+  "changed": [
+   "FloridaPropertyDelinquencyInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "delinquency_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 575,
+  "rule": "delinquency",
+  "op": "wrong constant",
+  "from": "lateRealLeast",
+  "to": "estimateShare",
+  "a": 59184,
+  "b": 59197,
+  "changed": [
+   "FloridaPropertyDelinquencyInterest"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "delinquency_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 623,
+  "rule": "annualReport",
+  "op": "number off by one",
+  "from": "2",
+  "to": "3",
+  "a": 64646,
+  "b": 64647,
+  "changed": [
+   "FloridaAnnualReportFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "annualReport_printed"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 623,
+  "rule": "annualReport",
+  "op": "wrong constant",
+  "from": "reportNonprofit",
+  "to": "reportSupplement",
+  "a": 64657,
+  "b": 64672,
+  "changed": [
+   "FloridaAnnualReportFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "annualReport_printed"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 624,
+  "rule": "annualReport",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 64702,
+  "b": 64703,
+  "changed": [
+   "FloridaAnnualReportFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "annualReport_printed"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Filing.lean",
+  "line": 624,
+  "rule": "annualReport",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 64733,
+  "b": 64734,
+  "changed": [
+   "FloridaAnnualReportFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "annualReport_printed"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 51,
+  "rule": "pollutants",
+  "op": "wrong constant",
+  "from": "polInland",
+  "to": "polAmmonia",
+  "a": 4494,
+  "b": 4503,
+  "changed": [
+   "FloridaPollutantsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "inland_monotone_and_columns",
+   "pollutants_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 52,
+  "rule": "pollutants",
+  "op": "wrong constant",
+  "from": "polAmmonia",
+  "to": "lakeBeltRate",
+  "a": 4666,
+  "b": 4676,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 53,
+  "rule": "pollutants",
+  "op": "wrong constant",
+  "from": "polSolvent",
+  "to": "sulfurRate25",
+  "a": 4846,
+  "b": 4856,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 61,
+  "rule": "perchloroethylene",
+  "op": "wrong constant",
+  "from": "polPerc",
+  "to": "lowSolvent",
+  "a": 5400,
+  "b": 5407,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 69,
+  "rule": "highRest",
+  "op": "wrong constant",
+  "from": "polAmmonia",
+  "to": "farmBasin",
+  "a": 6377,
+  "b": 6387,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 80,
+  "rule": "waterQuality",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 7446,
+  "b": 7447,
+  "changed": [
+   "FloridaWaterQualityTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "waterQuality_levels"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 80,
+  "rule": "waterQuality",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 7464,
+  "b": 7465,
+  "changed": [
+   "FloridaWaterQualityTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "inland_monotone_and_columns",
+   "perchloroethylene_correct",
+   "waterQuality_levels"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 98,
+  "rule": "inland",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 9519,
+  "b": 9524,
+  "changed": [
+   "FloridaInlandProtectionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "inland_correct",
+   "inland_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 98,
+  "rule": "inland",
+  "op": "wrong constant",
+  "from": "fund50",
+  "to": "admissionLeast",
+  "a": 9525,
+  "b": 9531,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 98,
+  "rule": "inland",
+  "op": "wrong constant",
+  "from": "polInland",
+  "to": "sulfurRate25",
+  "a": 9532,
+  "b": 9541,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 98,
+  "rule": "inland",
+  "op": "wrong constant",
+  "from": "fund150",
+  "to": "asphaltNow",
+  "a": 9606,
+  "b": 9613,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 201,
+  "rule": "tieredOil",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 20597,
+  "b": 20607,
+  "changed": [
+   "FloridaTieredOilTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tieredOil_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 201,
+  "rule": "tieredOil",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 20611,
+  "b": 20612,
+  "changed": [
+   "FloridaTieredOilTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tieredOil_correct",
+   "tieredOil_eval",
+   "tieredOil_monotone"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 201,
+  "rule": "tieredOil",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 20663,
+  "b": 20664,
+  "changed": [
+   "FloridaTieredOilTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tieredOil_correct",
+   "tieredOil_eval",
+   "tieredOil_monotone"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 201,
+  "rule": "tieredOil",
+  "op": "wrong constant",
+  "from": "tierLow",
+  "to": "asphaltBefore",
+  "a": 20667,
+  "b": 20674,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 201,
+  "rule": "tieredOil",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 20716,
+  "b": 20717,
+  "changed": [
+   "FloridaTieredOilTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "industry_safe",
+   "tieredOil_correct",
+   "tieredOil_eval",
+   "tieredOil_monotone"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 201,
+  "rule": "tieredOil",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 20728,
+  "b": 20729,
+  "changed": [
+   "FloridaTieredOilTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "industry_safe",
+   "tieredOil_correct",
+   "tieredOil_eval",
+   "tieredOil_monotone"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 272,
+  "rule": "sulfurProduction",
+  "op": "wrong constant",
+  "from": "sulfurRate25",
+  "to": "polAmmonia",
+  "a": 27835,
+  "b": 27847,
+  "changed": [
+   "FloridaSulfurProductionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gas_sulfur_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 333,
+  "rule": "farmRest",
+  "op": "wrong constant",
+  "from": "farm30",
+  "to": "aircraftCap",
+  "a": 34960,
+  "b": 34966,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 386,
+  "rule": "citrus",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "3",
+  "a": 40750,
+  "b": 40751,
+  "changed": [
+   "FloridaCitrusAssessment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "citrus_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 386,
+  "rule": "citrus",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "3",
+  "a": 40771,
+  "b": 40772,
+  "changed": [
+   "FloridaCitrusAssessment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "citrus_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 392,
+  "rule": "citrusWeight",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "0",
+  "a": 41428,
+  "b": 41429,
+  "changed": [
+   "FloridaCitrusAssessmentByWeight"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "citrus_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 424,
+  "rule": "premiumTax",
+  "op": "wrong constant",
+  "from": "premiumGeneral",
+  "to": "compDisability26",
+  "a": 45535,
+  "b": 45549,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 435,
+  "rule": "salaryCredit",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 47050,
+  "b": 47051,
+  "changed": [
+   "FloridaInsurerSalaryCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "salaryCredit_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 442,
+  "rule": "premiumNet",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 48015,
+  "b": 48016,
+  "changed": [
+   "FloridaPremiumTaxAfterCredits"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "premiumNet_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 442,
+  "rule": "premiumNet",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 48017,
+  "b": 48018,
+  "changed": [
+   "FloridaPremiumTaxAfterCredits"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "premiumNet_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 442,
+  "rule": "premiumNet",
+  "op": "wrong rounding",
+  "from": "atRate (v 5) creditCeiling",
+  "to": "ceilDiv.app [(v 5) * creditCeiling, rateScale]",
+  "a": 48045,
+  "b": 48071,
+  "changed": [
+   "FloridaPremiumTaxAfterCredits"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "premiumNet_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 442,
+  "rule": "premiumNet",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 48098,
+  "b": 48099,
+  "changed": [
+   "FloridaPremiumTaxAfterCredits"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "premiumNet_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 500,
+  "rule": "fireMarshal",
+  "op": "wrong constant",
+  "from": "fireRate",
+  "to": "commAllowance",
+  "a": 54933,
+  "b": 54941,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 533,
+  "rule": "cityFireTax",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 58794,
+  "b": 58795,
+  "changed": [
+   "FloridaFirefighterPremiumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cityPremium_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 533,
+  "rule": "cityFireTax",
+  "op": "wrong constant",
+  "from": "cityFire",
+  "to": "admissionRate",
+  "a": 58799,
+  "b": 58807,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 533,
+  "rule": "cityFireTax",
+  "op": "wrong constant",
+  "from": "cityFireShare",
+  "to": "cardBefore",
+  "a": 58812,
+  "b": 58825,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 539,
+  "rule": "cityPoliceTax",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 59449,
+  "b": 59450,
+  "changed": [
+   "FloridaPolicePremiumTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cityPremium_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 611,
+  "rule": "cigarettes",
+  "op": "number off by one",
+  "from": "3",
+  "to": "4",
+  "a": 68868,
+  "b": 68869,
+  "changed": [
+   "FloridaCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigarettes_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 611,
+  "rule": "cigarettes",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "4",
+  "a": 68873,
+  "b": 68874,
+  "changed": [
+   "FloridaCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigarettes_eval",
+   "cigarettes_packs",
+   "industry_safe"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 611,
+  "rule": "cigarettes",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "4",
+  "a": 68941,
+  "b": 68942,
+  "changed": [
+   "FloridaCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigarettes_eval",
+   "cigarettes_packs",
+   "industry_safe"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 612,
+  "rule": "cigarettes",
+  "op": "branches swapped",
+  "from": "cigSmall (.ifEq (v 2) 1 cigLarge (.ifEq (v 2) 2 cigLong (cigOther.e * 10)))",
+  "to": "(.ifEq (v 2) 1 cigLarge (.ifEq (v 2) 2 cigLong (cigOther.e * 10))) cigSmall",
+  "a": 68983,
+  "b": 69058,
+  "changed": [
+   "FloridaCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigarettes_correct",
+   "cigarettes_eval",
+   "cigarettes_packs",
+   "stampDiscount_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 612,
+  "rule": "cigarettes",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 69094,
+  "b": 69095,
+  "changed": [
+   "FloridaCigaretteTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cigarettes_correct",
+   "cigarettes_eval",
+   "cigarettes_packs",
+   "stampDiscount_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 656,
+  "rule": "stampDiscount",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 73936,
+  "b": 73946,
+  "changed": [
+   "FloridaCigaretteStampDiscount"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "stampDiscount_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 674,
+  "rule": "tobaccoProducts",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 75912,
+  "b": 75922,
+  "changed": [
+   "FloridaTobaccoProductsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "tobaccoProducts_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 711,
+  "rule": "beverages",
+  "op": "branches swapped",
+  "from": "(v 6) beerBulk",
+  "to": "beerBulk (v 6)",
+  "a": 80937,
+  "b": 80951,
+  "changed": [
+   "FloridaBeverageTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beverages_correct",
+   "beverages_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 712,
+  "rule": "beverages",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "5",
+  "a": 81042,
+  "b": 81043,
+  "changed": [
+   "FloridaBeverageTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "beverages_correct",
+   "beverages_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 846,
+  "rule": "cardroomTax",
+  "op": "wrong constant",
+  "from": "cardNow",
+  "to": "cityFire",
+  "a": 95525,
+  "b": 95532,
+  "changed": [
+   "FloridaCardroomTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gaming_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 869,
+  "rule": "slotFees",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 98815,
+  "b": 98816,
+  "changed": [
+   "FloridaSlotMachineYearlyFees"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gamingFees_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 875,
+  "rule": "slotShare",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 99504,
+  "b": 99507,
+  "changed": [
+   "FloridaSlotShortfallShare"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gamingFees_correct",
+   "industry_safe"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 875,
+  "rule": "slotShare",
+  "op": "plus/minus",
+  "from": "-",
+  "to": "+",
+  "a": 99515,
+  "b": 99516,
+  "changed": [
+   "FloridaSlotShortfallShare"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "gamingFees_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 879,
+  "rule": "cardroomTables",
+  "op": "wrong constant",
+  "from": "tableFee",
+  "to": "asphaltNow",
+  "a": 99879,
+  "b": 99887,
+  "changed": [
+   "FloridaAsphaltTax",
+   "FloridaBasinFarmTax",
+   "FloridaBeerContainerTax",
+   "FloridaBeerMetricContainerTax",
+   "FloridaBeverageTax",
+   "FloridaBreakageDeduction",
+   "FloridaCardroomAdmissionTax",
+   "FloridaCardroomTableFee",
+   "FloridaCardroomTax",
+   "FloridaCigaretteStampDiscount",
+   "FloridaCigaretteTax",
+   "FloridaCitrusAssessment",
+   "FloridaCitrusAssessmentByWeight",
+   "FloridaCommercialFireSurcharge",
+   "FloridaCommunicationsAllowance",
+   "FloridaCompAdministrationAssessment",
+   "FloridaDealerPlateTax",
+   "FloridaDistributorAllowance",
+   "FloridaEvergladesFarmTax",
+   "FloridaFireMarshalAssessment",
+   "FloridaFirePremiumPart",
+   "FloridaFirefighterPremiumTax",
+   "FloridaFractionalAircraftTax",
+   "FloridaGasProductionTax",
+   "FloridaInlandProtectionTax",
+   "FloridaInsurancePremiumTax",
+   "FloridaInsurerSalaryCredit",
+   "FloridaMineralTonnageTax",
+   "FloridaOilTax",
+   "FloridaPerchloroethyleneTax",
+   "FloridaPolicePremiumTax",
+   "FloridaPollutantsTax",
+   "FloridaPremiumTaxAfterCredits",
+   "FloridaSlotMachineTax",
+   "FloridaSlotMachineYearlyFees",
+   "FloridaSlotShortfallShare",
+   "FloridaSolidMineralsTax",
+   "FloridaSpecialDisabilityAssessment",
+   "FloridaStorageTankFee",
+   "FloridaSulfurProductionTax",
+   "FloridaTieredOilTax",
+   "FloridaTobaccoProductsTax",
+   "FloridaVehicleWarrantyFee",
+   "FloridaWaterQualityTax",
+   "MiamiDadeLakeBeltFee",
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 909,
+  "rule": "cardroomAdmission",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 102897,
+  "b": 102902,
+  "changed": [
+   "FloridaCardroomAdmissionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cardroomAdmission_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 909,
+  "rule": "cardroomAdmission",
+  "op": "branches swapped",
+  "from": "0 (.max (atRate (v 1) admissionRate) admissionLeast)",
+  "to": "(.max (atRate (v 1) admissionRate) admissionLeast) 0",
+  "a": 102905,
+  "b": 102957,
+  "changed": [
+   "FloridaCardroomAdmissionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cardroomAdmission_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 909,
+  "rule": "cardroomAdmission",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 102909,
+  "b": 102912,
+  "changed": [
+   "FloridaCardroomAdmissionTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "cardroomAdmission_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 978,
+  "rule": "asphalt",
+  "op": "wrong variable",
+  "from": "4",
+  "to": "3",
+  "a": 110321,
+  "b": 110322,
+  "changed": [
+   "FloridaAsphaltTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "asphalt_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 978,
+  "rule": "asphalt",
+  "op": "branches swapped",
+  "from": "asphaltNow asphaltBefore",
+  "to": "asphaltBefore asphaltNow",
+  "a": 110326,
+  "b": 110350,
+  "changed": [
+   "FloridaAsphaltTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "asphalt_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 978,
+  "rule": "asphalt",
+  "op": "boundary by one",
+  "from": "(v 5)",
+  "to": "((v 5) + 1)",
+  "a": 110377,
+  "b": 110382,
+  "changed": [
+   "FloridaAsphaltTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "asphalt_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 978,
+  "rule": "asphalt",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 110383,
+  "b": 110384,
+  "changed": [
+   "FloridaAsphaltTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "asphalt_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 978,
+  "rule": "asphalt",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 110385,
+  "b": 110386,
+  "changed": [
+   "FloridaAsphaltTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "asphalt_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 979,
+  "rule": "asphalt",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 110424,
+  "b": 110425,
+  "changed": [
+   "FloridaAsphaltTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "asphalt_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 1024,
+  "rule": "storageTanks",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 115956,
+  "b": 115957,
+  "changed": [
+   "FloridaStorageTankFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "storageTanks_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 1024,
+  "rule": "storageTanks",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "3",
+  "a": 115977,
+  "b": 115978,
+  "changed": [
+   "FloridaStorageTankFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "storageTanks_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 1041,
+  "rule": "miamiParking",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 117820,
+  "b": 117821,
+  "changed": [
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "miamiParking_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/Industry.lean",
+  "line": 1041,
+  "rule": "miamiParking",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 117832,
+  "b": 117833,
+  "changed": [
+   "MiamiParkingSurcharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "miamiParking_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 43,
+  "rule": "serviceTax",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 3804,
+  "b": 3805,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "serviceTax_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 43,
+  "rule": "serviceTax",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 3861,
+  "b": 3862,
+  "changed": [
+   "FloridaServiceAndRentalTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "serviceTax_correct",
+   "serviceTax_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 81,
+  "rule": "useTax",
+  "op": "min/max",
+  "from": "max",
+  "to": "min",
+  "a": 6977,
+  "b": 6980,
+  "changed": [
+   "FloridaUseTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "useTax_tops_up"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 107,
+  "rule": "cashTotal",
+  "op": "wrong constant",
+  "from": "nickel",
+  "to": "memberPerDay",
+  "a": 9116,
+  "b": 9122,
+  "changed": [
+   "FloridaAmusementMachineTax",
+   "FloridaBatteryFee",
+   "FloridaBoatTax",
+   "FloridaCashChange",
+   "FloridaCashTotal",
+   "FloridaCommercialElectricityTax",
+   "FloridaCommercialRentTax",
+   "FloridaConcessionStandTax",
+   "FloridaDryCleaningTax",
+   "FloridaLeaseFactor2026",
+   "FloridaLeaseholdIntangibleTax",
+   "FloridaLeaseholdTaxPayment",
+   "FloridaLeaseholdValue",
+   "FloridaMixedDrinksTax",
+   "FloridaMixedDrinksTaxIncluded",
+   "FloridaNewMobileHomeTax",
+   "FloridaNewTireFee",
+   "FloridaPackageStoreTax",
+   "FloridaPackageStoreTaxIncluded",
+   "FloridaPrepaidWirelessFee",
+   "FloridaRemoteSellerMustRegister",
+   "FloridaRentalCarSurcharge",
+   "FloridaSalesTaxLatePenalty",
+   "FloridaServiceAndRentalTax",
+   "FloridaUndisclosedSalesTaxPenalty",
+   "FloridaUseTax",
+   "FloridaVendingFoodTax",
+   "FloridaVendingOtherTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 114,
+  "rule": "cashChange",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 9619,
+  "b": 9620,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "cashChange_agrees",
+   "cashChange_pennies"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 469,
+  "rule": "mobileHome",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 40258,
+  "b": 40259,
+  "changed": [
+   "FloridaNewMobileHomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "mobileHome_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 469,
+  "rule": "mobileHome",
+  "op": "min/max",
+  "from": "min",
+  "to": "max",
+  "a": 40261,
+  "b": 40264,
+  "changed": [
+   "FloridaNewMobileHomeTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "mobileHome_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 489,
+  "rule": "boatTax",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 42419,
+  "b": 42420,
+  "changed": [
+   "FloridaBoatTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "boatTax_binds",
+   "boatTax_correct",
+   "boatTax_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 522,
+  "rule": "commercialRent",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 45676,
+  "b": 45677,
+  "changed": [
+   "FloridaCommercialRentTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 522,
+  "rule": "commercialRent",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 45672,
+  "b": 45673,
+  "changed": [
+   "FloridaCommercialRentTax"
+  ],
+  "outcome": "invalid"
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 522,
+  "rule": "commercialRent",
+  "op": "branches swapped",
+  "from": "0 (halfUp.app [v 0 * (oldRentRate + v 1), rateScale])",
+  "to": "(halfUp.app [v 0 * (oldRentRate + v 1), rateScale]) 0",
+  "a": 45638,
+  "b": 45691,
+  "changed": [
+   "FloridaCommercialRentTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "commercialRent_zero"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 540,
+  "rule": "remoteSeller",
+  "op": "boundary by one",
+  "from": "(v 0)",
+  "to": "((v 0) + 1)",
+  "a": 47553,
+  "b": 47558,
+  "changed": [
+   "FloridaRemoteSellerMustRegister"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "remoteSeller_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 565,
+  "rule": "carSurcharge",
+  "op": "wrong constant",
+  "from": "memberPerUse",
+  "to": "remoteThreshold",
+  "a": 50455,
+  "b": 50467,
+  "changed": [
+   "FloridaRentalCarSurcharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "carSurcharge_member"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 564,
+  "rule": "carSurcharge",
+  "op": "wrong variable",
+  "from": "2",
+  "to": "1",
+  "a": 50325,
+  "b": 50326,
+  "changed": [
+   "FloridaRentalCarSurcharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "carSurcharge_correct",
+   "carSurcharge_member"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 564,
+  "rule": "carSurcharge",
+  "op": "number off by one",
+  "from": "0",
+  "to": "1",
+  "a": 50302,
+  "b": 50303,
+  "changed": [
+   "FloridaRentalCarSurcharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "carSurcharge_correct",
+   "carSurcharge_member"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 756,
+  "rule": "leaseholdValue",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 64980,
+  "b": 64981,
+  "changed": [
+   "FloridaLeaseholdIntangibleTax",
+   "FloridaLeaseholdValue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "leaseholdValue_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 756,
+  "rule": "leaseholdValue",
+  "op": "wrong rounding",
+  "from": "halfUp.app",
+  "to": "ceilDiv.app",
+  "a": 64966,
+  "b": 64976,
+  "changed": [
+   "FloridaLeaseholdValue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "leaseholdValue_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 763,
+  "rule": "leaseholdTax",
+  "op": "boundary by one",
+  "from": "leaseholdLeast",
+  "to": "(leaseholdLeast + 1)",
+  "a": 65543,
+  "b": 65557,
+  "changed": [],
+  "outcome": "proof",
+  "theorems": [
+   "leaseholdTax_cliff"
+  ]
+ },
+ {
+  "file": "TaxKernel/Florida/SalesMore.lean",
+  "line": 775,
+  "rule": "leaseholdPayment",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "2",
+  "a": 66821,
+  "b": 66822,
+  "changed": [
+   "FloridaLeaseholdTaxPayment"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "leaseholdPayment_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 387,
+  "rule": "sportsTax",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "0",
+  "a": 45630,
+  "b": 45631,
+  "changed": [
+   "AllRoomTaxes",
+   "LocalRoomTaxes",
+   "ProfessionalSportsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "county_room_rounding",
+   "major_fraction",
+   "room_tax_areas",
+   "room_total_rates",
+   "sportsTax_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 387,
+  "rule": "sportsTax",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 45646,
+  "b": 45647,
+  "changed": [
+   "AllRoomTaxes",
+   "LocalRoomTaxes",
+   "ProfessionalSportsTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "county_room_rounding",
+   "major_fraction",
+   "room_tax_areas",
+   "room_total_rates",
+   "sportsTax_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 392,
+  "rule": "conventionTax",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 46182,
+  "b": 46183,
+  "changed": [
+   "AllRoomTaxes",
+   "ConventionDevelopmentTax",
+   "LocalRoomTaxes"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "conventionTax_eval",
+   "county_room_rounding",
+   "room_tax_areas",
+   "room_total_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 392,
+  "rule": "conventionTax",
+  "op": "boundary by one",
+  "from": "(v 1)",
+  "to": "((v 1) + 1)",
+  "a": 46163,
+  "b": 46168,
+  "changed": [
+   "AllRoomTaxes",
+   "ConventionDevelopmentTax",
+   "LocalRoomTaxes"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "conventionTax_eval",
+   "room_tax_areas",
+   "room_total_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 399,
+  "rule": "balFood",
+  "op": "wrong constant",
+  "from": "balFoodRate",
+  "to": "homelessRate",
+  "a": 47602,
+  "b": 47613,
+  "changed": [
+   "BalHarbourResortTaxFood"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "city_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 400,
+  "rule": "surfRooms",
+  "op": "wrong constant",
+  "from": "surfRoomRate",
+  "to": "balCommission",
+  "a": 47804,
+  "b": 47816,
+  "changed": [
+   "AllRoomTaxes",
+   "LocalRoomTaxes",
+   "SurfsideResortTaxRooms"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "city_rates",
+   "roomTaxesLocal_eval",
+   "room_total_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 412,
+  "rule": "roomTaxesLocal",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 49006,
+  "b": 49007,
+  "changed": [
+   "AllRoomTaxes",
+   "LocalRoomTaxes"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "county_room_rounding",
+   "roomTaxesLocal_eval",
+   "room_total_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 412,
+  "rule": "roomTaxesLocal",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 49033,
+  "b": 49034,
+  "changed": [
+   "AllRoomTaxes",
+   "LocalRoomTaxes"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "county_room_rounding",
+   "roomTaxesLocal_eval",
+   "room_total_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 412,
+  "rule": "roomTaxesLocal",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 49064,
+  "b": 49065,
+  "changed": [
+   "AllRoomTaxes",
+   "LocalRoomTaxes"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "roomTaxesLocal_eval",
+   "room_total_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 411,
+  "rule": "roomTaxesLocal",
+  "op": "branches swapped",
+  "from": "(balRooms.rule.app [v 0]) (.ifEq (v 1) 3 (surfRooms.rule.app [v 0]) 0)",
+  "to": "(.ifEq (v 1) 3 (surfRooms.rule.app [v 0]) 0) (balRooms.rule.app [v 0])",
+  "a": 48898,
+  "b": 48968,
+  "changed": [
+   "AllRoomTaxes",
+   "LocalRoomTaxes"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "county_room_rounding",
+   "roomTaxesLocal_eval",
+   "room_total_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 411,
+  "rule": "roomTaxesLocal",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 48853,
+  "b": 48854,
+  "changed": [
+   "AllRoomTaxes",
+   "LocalRoomTaxes"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "roomTaxesLocal_eval",
+   "room_total_rates"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 418,
+  "rule": "salesTaxHere",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 49755,
+  "b": 49756,
+  "changed": [
+   "AllRoomTaxes",
+   "MiamiDadeSalesTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "roomTaxesAll_eval",
+   "room_total_rates",
+   "salesTaxHere_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 433,
+  "rule": "homelessTax",
+  "op": "branches swapped",
+  "from": "0 (atRate (v 0) homelessRate)",
+  "to": "(atRate (v 0) homelessRate) 0",
+  "a": 51223,
+  "b": 51252,
+  "changed": [
+   "HomelessDomesticViolenceTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "homelessTax_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 439,
+  "rule": "homelessStart",
+  "op": "wrong constant",
+  "from": "startDays",
+  "to": "dealerFirst",
+  "a": 51907,
+  "b": 51916,
+  "changed": [
+   "HomelessTaxNewBusinessMustContinue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "homelessStart_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 439,
+  "rule": "homelessStart",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 51920,
+  "b": 51921,
+  "changed": [
+   "HomelessTaxNewBusinessMustContinue"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "homelessStart_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 444,
+  "rule": "hotelFoodTax",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) hotelFoodRate",
+  "to": "ceilDiv.app [(v 0) * hotelFoodRate, rateScale]",
+  "a": 52384,
+  "b": 52410,
+  "changed": [
+   "HotelFoodBeverageTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "food_tax_exclusive"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 453,
+  "rule": "dealerCredit",
+  "op": "wrong constant",
+  "from": "dealerFirst",
+  "to": "startDays",
+  "a": 53258,
+  "b": 53269,
+  "changed": [
+   "CountyTouristTaxDealerCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "dealerCredit_correct",
+   "dealerCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 453,
+  "rule": "dealerCredit",
+  "op": "wrong constant",
+  "from": "dealerLimit",
+  "to": "stormRate",
+  "a": 53307,
+  "b": 53318,
+  "changed": [
+   "CountyTouristTaxDealerCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "dealerCredit_correct",
+   "dealerCredit_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 457,
+  "rule": "surfCredit",
+  "op": "wrong rounding",
+  "from": "atRate (v 0) surfCreditRate",
+  "to": "ceilDiv.app [(v 0) * surfCreditRate, rateScale]",
+  "a": 53827,
+  "b": 53854,
+  "changed": [
+   "SurfsideResortTaxCredit"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "operator_credits"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 469,
+  "rule": "resortPenalty",
+  "op": "number off by one",
+  "from": "1",
+  "to": "2",
+  "a": 55260,
+  "b": 55261,
+  "changed": [
+   "BalHarbourResortTaxLatePenalty",
+   "SurfsideResortTaxLatePenalty"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "balHarbour_second_fee",
+   "resort_penalty_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 491,
+  "rule": "deedState",
+  "op": "wrong constant",
+  "from": "deedStateRate",
+  "to": "stormRate",
+  "a": 58136,
+  "b": 58149,
+  "changed": [
+   "MiamiDadeDeedStateTax",
+   "MiamiDadeDeedTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "city_rates",
+   "deed_compared",
+   "deed_correct",
+   "deed_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 495,
+  "rule": "deedSurtax",
+  "op": "wrong constant",
+  "from": "deedSurtaxRate",
+  "to": "surfCreditCap",
+  "a": 58759,
+  "b": 58773,
+  "changed": [
+   "MiamiDadeDeedSurtax",
+   "MiamiDadeDeedTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "city_rates",
+   "deed_compared",
+   "deed_correct",
+   "deed_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 500,
+  "rule": "deedTotal",
+  "op": "plus/minus",
+  "from": "+",
+  "to": "-",
+  "a": 59570,
+  "b": 59571,
+  "changed": [
+   "MiamiDadeDeedTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "deed_compared",
+   "deed_correct",
+   "deed_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 500,
+  "rule": "deedTotal",
+  "op": "branches swapped",
+  "from": "(deedState.rule.app [v 0]) (deedState.rule.app [v 0] + deedSurtax.rule.app [v 0])",
+  "to": "(deedState.rule.app [v 0] + deedSurtax.rule.app [v 0]) (deedState.rule.app [v 0])",
+  "a": 59517,
+  "b": 59598,
+  "changed": [
+   "MiamiDadeDeedTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "deed_compared",
+   "deed_correct",
+   "deed_examples"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 507,
+  "rule": "localFuel",
+  "op": "wrong constant",
+  "from": "gasAdditional",
+  "to": "sewerCharge",
+  "a": 60380,
+  "b": 60393,
+  "changed": [
+   "MiamiDadeLocalFuelTax"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "localFuel_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 527,
+  "rule": "fuelOilTax",
+  "op": "wrong constant",
+  "from": "fuelOilCap",
+  "to": "gasAdditional",
+  "a": 63127,
+  "b": 63137,
+  "changed": [
+   "MiamiDadeUtilityTaxFuelOil"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuelOil_correct",
+   "fuelOil_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 527,
+  "rule": "fuelOilTax",
+  "op": "wrong variable",
+  "from": "0",
+  "to": "1",
+  "a": 63098,
+  "b": 63099,
+  "changed": [
+   "MiamiDadeUtilityTaxFuelOil"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuelOil_correct",
+   "fuelOil_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 527,
+  "rule": "fuelOilTax",
+  "op": "wrong variable",
+  "from": "3",
+  "to": "0",
+  "a": 63104,
+  "b": 63105,
+  "changed": [
+   "MiamiDadeUtilityTaxFuelOil"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   ":",
+   "fuelOil_correct",
+   "fuelOil_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 527,
+  "rule": "fuelOilTax",
+  "op": "wrong variable",
+  "from": "1",
+  "to": "3",
+  "a": 63123,
+  "b": 63124,
+  "changed": [
+   "MiamiDadeUtilityTaxFuelOil"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "fuelOil_correct",
+   "fuelOil_eval"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 544,
+  "rule": "stormwater",
+  "op": "number off by one",
+  "from": "100",
+  "to": "101",
+  "a": 65458,
+  "b": 65461,
+  "changed": [
+   "MiamiDadeStormwaterFee"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "stormwater_correct"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 549,
+  "rule": "connection",
+  "op": "wrong constant",
+  "from": "waterCharge",
+  "to": "dieselNinth",
+  "a": 66059,
+  "b": 66070,
+  "changed": [
+   "MiamiDadeWaterSewerConnectionCharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "connection_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 550,
+  "rule": "connection",
+  "op": "wrong constant",
+  "from": "waterCharge",
+  "to": "gasNinth",
+  "a": 66115,
+  "b": 66126,
+  "changed": [
+   "MiamiDadeWaterSewerConnectionCharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "connection_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 550,
+  "rule": "connection",
+  "op": "wrong constant",
+  "from": "sewerGrayCharge",
+  "to": "dieselNinth",
+  "a": 66200,
+  "b": 66215,
+  "changed": [
+   "MiamiDadeWaterSewerConnectionCharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "connection_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 550,
+  "rule": "connection",
+  "op": "wrong constant",
+  "from": "waterCharge",
+  "to": "sewerGrayCharge",
+  "a": 66266,
+  "b": 66277,
+  "changed": [
+   "MiamiDadeWaterSewerConnectionCharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "connection_exact"
+  ]
+ },
+ {
+  "file": "TaxKernel/MiamiDade/Local.lean",
+  "line": 550,
+  "rule": "connection",
+  "op": "wrong constant",
+  "from": "sewerGrayCharge",
+  "to": "sewerCharge",
+  "a": 66280,
+  "b": 66295,
+  "changed": [
+   "MiamiDadeWaterSewerConnectionCharge"
+  ],
+  "outcome": "proof",
+  "theorems": [
+   "connection_exact"
+  ]
+ }
+]

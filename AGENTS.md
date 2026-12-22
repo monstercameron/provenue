@@ -14,8 +14,9 @@ The theorem language is **Lean 4** (project owner's choice). Do not introduce an
 
 ## Non-negotiable rules
 
-1. **Order of work: law -> research record -> `Param` with verbatim quote -> rule -> proof -> generated Go.** Never the reverse. Do not write a
-   tax formula in Go by hand, anywhere.
+1. **Order of work: law -> blind list of facts by a second author -> inputs and conditions -> `Param` with verbatim quote -> rule -> second specification -> theorem that fixes the
+   answer -> generated Go** (`proofs/PROCESS.md`). Never the reverse. Do not write a tax formula in Go by hand, anywhere. An exemption or condition is an input or a `Condition` with its passage, never only a sentence in a
+   description. "Proved" is never shown as "correct": show the marks of `proofs/PROCESS.md`.
 2. **Never edit generated files** (`kernel/*_gen.go`, `kernel/testdata/*`). Change the Lean source and run `make generate`.
 3. **No `sorry`, no `axiom`, no `native_decide`, no `unsafe` in `proofs/`.** `make verify` prints the axioms used and fails on anything
    beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`).

@@ -1,0 +1,13 @@
+# Task: plant the update mistakes (second part of the experiment)
+
+Read `bench/update2027/DESIGN.md`, section "Second part", and `SPEC.md`. You carry out that section. Do not read anything about the invented act (`task-act.md`, `act-task.md`, results of runs 3, 4 and 11 to 16): it is not needed and must stay unknown.
+
+Three correct 2027 programs are in the directory named in your order: `P` (proofs), `Sa` and `Sb` (strong tests). They come from the first run of the strong model on the real change in each arm; each was scored 0 wrong of 18. Do not change them; work on copies.
+
+1. **List** (`bench/update2027/planted/list.json`), before anything is planted: at least 40 mistakes, spread over all quantities that changed from 2026 to 2027 and as many that did not change but have a neighbour that is easy to take instead. Kinds as in the design. For each: the function, the legal quantity, right value, wrong value, kind, one input where the answer differs from the right one, and for each arm the exact places (file, old text, new text) for way 1 (code only) and way 2 (code, theorem statements and hand-written expected values as an author with the same misreading would have written them; not archived documents, not outside tables). Way 2 in two forms where the documents allow it: with the quote kept, and with a real quote from the documents that fits the wrong value. Do not look at what the checks notice while you make the list. Stop there and commit the list to your branch with its SHA-256 in the message.
+2. **Script** (`bench/update2027/planted/run.py`): applies one mistake to a fresh copy, shows that the answer at the given input is wrong (or that it does not compile), runs `./check -v` and records which steps failed, sorted into proof, quote check, own test, outside table, compiler, other. An untouched copy must pass. If a mistake turns out not to apply, record it as left out with the reason; do not replace it.
+3. **Run** all of them and write `results.json` and a table in `planted/README.md`: per arm, way and form, how many were noticed and by what; list each one that nothing noticed, with one sentence why. Report the results whichever arm they favour. Say plainly what they do not show.
+
+Lean builds: one at a time, under `systemd-run --user --scope -q -p MemoryMax=6G`. Put copies under `$HOME/.cache/provenue-tmp/planted-work` and set `TMPDIR` and `GOTMPDIR` there; delete it at the end. Commit in your branch only; do not push. The message ends with `Co-Authored-By: Claude Code <noreply@anthropic.com>`. No sub-agents. No home paths or personal names in files.
+
+Final message: at most 20 lines with the numbers, the branch, and what surprised you.

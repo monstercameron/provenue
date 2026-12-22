@@ -89,7 +89,7 @@ def Expr.calls : Expr → List (String × Expr)
   | .lit _ | .cst _ _ | .var _ => []
   | .add a b | .sub a b | .mul a b | .div a b | .min a b | .max a b => a.calls ++ b.calls
   | .ifLe a b t e | .ifEq a b t e => a.calls ++ b.calls ++ t.calls ++ e.calls
-  | .letE _ v b => v.calls ++ b.calls
+  | .letE _ v b | .sum _ v b => v.calls ++ b.calls
   | .call f b as => (f, b) :: callsL as
 def callsL : List Expr → List (String × Expr)
   | [] => []
@@ -102,7 +102,7 @@ def Expr.csts : Expr → List (String × Int)
   | .lit _ | .var _ => []
   | .add a b | .sub a b | .mul a b | .div a b | .min a b | .max a b => a.csts ++ b.csts
   | .ifLe a b t e | .ifEq a b t e => a.csts ++ b.csts ++ t.csts ++ e.csts
-  | .letE _ v b => v.csts ++ b.csts
+  | .letE _ v b | .sum _ v b => v.csts ++ b.csts
   | .call _ _ as => cstsL as
 def cstsL : List Expr → List (String × Int)
   | [] => []
@@ -116,7 +116,7 @@ def Expr.scoped (n : Nat) : Expr → Bool
   | .var i => i < n
   | .add a b | .sub a b | .mul a b | .div a b | .min a b | .max a b => a.scoped n && b.scoped n
   | .ifLe a b t e | .ifEq a b t e => a.scoped n && b.scoped n && t.scoped n && e.scoped n
-  | .letE _ v b => v.scoped n && b.scoped (n+1)
+  | .letE _ v b | .sum _ v b => v.scoped n && b.scoped (n+1)
   | .call _ _ as => scopedL n as
 def scopedL (n : Nat) : List Expr → Bool
   | [] => true

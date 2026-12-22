@@ -3137,6 +3137,14 @@
     "why": "official worked example for the rate of 0.015.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Special.lean"
+   },
+   {
+    "name": "estimates_listed",
+    "title": "Which amounts are estimates",
+    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
+    "why": "the reader sees this mark. The list is written out here so that it cannot change unnoticed.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Correct.lean"
    }
   ],
   "constants": [
@@ -4425,6 +4433,14 @@
     "why": "the overall limit in (b)(2) is what makes offering some coverage never worse than offering none; the proof confirms the rule respects it for every headcount.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Income.lean"
+   },
+   {
+    "name": "acaYear_correct",
+    "title": "The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments",
+    "says": "with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.",
+    "why": "the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
    }
   ],
   "constants": [
@@ -4791,6 +4807,14 @@
     "why": "the two bases refer to each other, and spreadsheets often solve this by iteration or ignore the deduction. The add-back removes the circle.",
     "limits": "",
     "file": "proofs/TaxKernel/Composite.lean"
+   },
+   {
+    "name": "corporation_order",
+    "title": "Florida first, then federal: the order of a corporation's income taxes",
+    "says": "for a C corporation, whatever its other inputs, the plan's Florida tax is computed on the profit before income taxes; the plan's federal tax is the nearest cent to 21% of the profit less that same Florida tax (zero for a loss); and the line \"Federal taxable income\" shows exactly this difference.",
+    "why": "`corporate_order` proves this for the rules. This theorem says that the plan passes them the same profit and the same fraction, so that the lines on the screen belong together.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -4843,6 +4867,14 @@
     "why": "checks rules proved in other files against numbers computed by the state. The proofs show that code and formula agree; examples like these are evidence that the formula is the law's.",
     "limits": "",
     "file": "proofs/TaxKernel/Florida/Filing.lean"
+   },
+   {
+    "name": "estimates_listed",
+    "title": "Which amounts are estimates",
+    "says": "on a paycheck the estimates are the employer's four taxes, their total and the cost that includes it. A sale, a purchase, a property tax bill and a year of payroll have none. In the business year they are the sales, room and food taxes, which are computed on the year's total instead of each receipt, and the totals of money collected that include them; the business's and the owner's own taxes are not among them.",
+    "why": "the reader sees this mark. The list is written out here so that it cannot change unnoticed.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Correct.lean"
    }
   ],
   "constants": [
@@ -4963,6 +4995,14 @@
     "file": "proofs/TaxKernel/Florida/Documents.lean"
    },
    {
+    "name": "closing_total",
+    "title": "Buying property: which taxes, and what they add up to",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
     "name": "PerHundred.correct",
     "title": "\"On each $100 or fraction thereof\": a started hundred counts in full",
     "says": "the tax is the rate times the number of hundreds, where that number is the amount divided by $100 rounded up.",
@@ -5044,6 +5084,14 @@
     "file": "proofs/TaxKernel/Florida/Filing.lean"
    },
    {
+    "name": "closing_total",
+    "title": "Buying property: which taxes, and what they add up to",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
     "name": "Flat.correct",
     "title": "Every flat-rate tax is its rate times the amount, to the nearest cent",
     "says": "for every amount, the result is the unique whole number of cents nearest to amount times rate, halves up.",
@@ -5095,6 +5143,22 @@
     "why": "a system-wide check over all four rules at once. Sign errors, unit errors or an overlap between the Social Security and Additional Medicare ranges would break it.",
     "limits": "other income (Step 4a) and extra withholding (Step 4c) can exceed a small paycheck; they are excluded here.",
     "file": "proofs/TaxKernel/Composite.lean"
+   },
+   {
+    "name": "paycheck_adds_up",
+    "title": "A paycheck adds up, and its two totals are the ones proved for a single paycheck",
+    "says": "for every accepted paycheck, \"withheld\" equals the rule PaycheckTaxesWithheld, \"employer tax\" equals EmployerPayrollTaxes without a credit reduction, take-home pay plus the amount withheld is the gross pay whenever the taxes do not exceed it, and the cost to the employer is the gross pay plus the employer's taxes.",
+    "why": "the lines are listed one by one and the totals were proved on composite rules. This says that both are the same sum, so no tax is missing from the list.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
+    "name": "closing_total",
+    "title": "Buying property: which taxes, and what they add up to",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -6985,6 +7049,14 @@
     "why": "gives a business a safe upper limit for budgeting, valid for any employee.",
     "limits": "",
     "file": "proofs/TaxKernel/Composite.lean"
+   },
+   {
+    "name": "paycheck_adds_up",
+    "title": "A paycheck adds up, and its two totals are the ones proved for a single paycheck",
+    "says": "for every accepted paycheck, \"withheld\" equals the rule PaycheckTaxesWithheld, \"employer tax\" equals EmployerPayrollTaxes without a credit reduction, take-home pay plus the amount withheld is the gross pay whenever the taxes do not exceed it, and the cost to the employer is the gross pay plus the employer's taxes.",
+    "why": "the lines are listed one by one and the totals were proved on composite rules. This says that both are the same sum, so no tax is missing from the list.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -8984,6 +9056,14 @@
     "why": "gives the range of what a missed state payment can cost: ten times the normal tax.",
     "limits": "no credit reduction state (Florida is none for 2026).",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -9188,6 +9268,14 @@
     "why": "the lower rates apply to the whole price, not to a slice, and the buyer is liable for a shortfall.",
     "limits": "",
     "file": "proofs/TaxKernel/Federal/Business.lean"
+   },
+   {
+    "name": "closing_total",
+    "title": "Buying property: which taxes, and what they add up to",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -25130,6 +25218,14 @@
     "why": "relates two rules with different sources, and gives the figure to use when comparing locations.",
     "limits": "",
     "file": "proofs/TaxKernel/MiamiDade/Local.lean"
+   },
+   {
+    "name": "closing_total",
+    "title": "Buying property: which taxes, and what they add up to",
+    "says": "for every accepted purchase the buyer's total is MiamiDadeDeedTax for that kind of property plus the mortgage stamp tax and the intangible tax on the debt; and the amount withheld is ForeignSellerWithholding if the seller is a foreign person, otherwise zero.",
+    "why": "MiamiDadeDeedTax was proved on the county's official examples with and without the surtax. The plan must agree with it.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
    }
   ],
   "constants": [
@@ -27930,6 +28026,1489 @@
     "cite": "s. 212.05(1)(a)1.a., Fla. Stat. (2026)",
     "source": "florida/statutes/txt/ch212.txt",
     "quote": "At the rate of 6 percent of the sales price of each item or article of tangible personal property when sold at retail in this state"
+   }
+  ]
+ },
+ "QuarterWages": {
+  "theorems": [
+   {
+    "name": "quarters_add_up",
+    "title": "The four quarters of a year add up to the year, whatever the pay schedule",
+    "says": "for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida wages to min(pay, $7,000).",
+    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.",
+    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it.",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": []
+ },
+ "QuarterSocialSecurityWages": {
+  "theorems": [
+   {
+    "name": "quarters_add_up",
+    "title": "The four quarters of a year add up to the year, whatever the pay schedule",
+    "says": "for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida wages to min(pay, $7,000).",
+    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.",
+    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it.",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "paychecks_drift",
+    "title": "Adding up rounded paychecks misses the settled tax by at most half a cent per paycheck, and it does miss",
+    "says": "for one employee with n paydays, FUTA added up from paychecks differs from FutaTaxYear by at most (n + 1) half-cents. It is not zero in general. With $36,000 a year paid every two weeks the paychecks add up to $42.01 of FUTA and the return says $42.00. For nine people who earn $50,000 each, the paychecks add up to $27,899.82 of employer Social Security and the four quarterly returns to $27,900.00.",
+    "why": "this is the reason why per-paycheck employer taxes are marked as estimates and may not be added up. The bound says how wrong such a sum can be, the examples that it happens with ordinary numbers.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "ssWageBase",
+    "shown": "$184,500",
+    "cite": "Social Security Act 230; 90 FR (Nov. 2025), SSA notice for 2026",
+    "source": "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+    "quote": "The OASDI contribution and benefit base is $184,500 for remuneration paid in 2026 and self-employment income earned in tax years beginning in 2026."
+   }
+  ]
+ },
+ "QuarterReemploymentWages": {
+  "theorems": [
+   {
+    "name": "quarters_add_up",
+    "title": "The four quarters of a year add up to the year, whatever the pay schedule",
+    "says": "for any yearly pay and any number of paydays, one employee's quarterly wages add up to the yearly pay, the quarterly Social Security wages to min(pay, $184,500) and the quarterly Florida wages to min(pay, $7,000).",
+    "why": "the limits are yearly and the returns quarterly. If a quarter forgot the pay of the quarters before it, the limit would be applied four times.",
+    "limits": "which payday falls in which quarter is an assumption of the model (see the top of this file). The total does not depend on it.",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "flReemploymentWageBase",
+    "shown": "$7,000",
+    "cite": "s. 443.1217(2)(b)2., Fla. Stat. (2026)",
+    "source": "florida/statutes/txt/ch443.txt",
+    "quote": "during a calendar year in excess of the first $7,000 of remuneration paid to the individual by an employer or his or her predecessor during that calendar year"
+   }
+  ]
+ },
+ "YearFutaWages": {
+  "theorems": [
+   {
+    "name": "futa_split_independent",
+    "title": "The yearly federal unemployment tax does not depend on how pay is split into paychecks",
+    "says": "take any two sequences of payments to an employee with the same total, equal or not, weekly or once. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total, so FutaTaxYear returns the same tax for both.",
+    "why": "this is what \"a yearly tax\" means. The first version of the business layer added up 26 rounded paychecks and got $378.01 where Form 940 gives $378.00.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "paychecks_drift",
+    "title": "Adding up rounded paychecks misses the settled tax by at most half a cent per paycheck, and it does miss",
+    "says": "for one employee with n paydays, FUTA added up from paychecks differs from FutaTaxYear by at most (n + 1) half-cents. It is not zero in general. With $36,000 a year paid every two weeks the paychecks add up to $42.01 of FUTA and the return says $42.00. For nine people who earn $50,000 each, the paychecks add up to $27,899.82 of employer Social Security and the four quarterly returns to $27,900.00.",
+    "why": "this is the reason why per-paycheck employer taxes are marked as estimates and may not be added up. The bound says how wrong such a sum can be, the examples that it happens with ordinary numbers.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "futaWageBase",
+    "shown": "$7,000",
+    "cite": "IRC 3306(b)(1)",
+    "source": "federal/usc/sections/s3306.txt",
+    "quote": "equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year"
+   }
+  ]
+ },
+ "SocialSecurityEmployerQuarter": {
+  "theorems": [
+   {
+    "name": "quarter_split_independent",
+    "title": "Quarterly payroll taxes depend only on what was paid by the end of each quarter",
+    "says": "split one quarter's pay into any two sequences of payments with the same total, after the same earlier pay `y`. The Social Security wages and the Florida taxable wages of the quarter are the same, and so are SocialSecurityEmployerQuarter and FloridaReemploymentTaxQuarter.",
+    "why": "a business that moves from weekly to monthly pay should not see its quarterly returns change.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "employer_return_correct",
+    "title": "The employer's returns are 6.2%, 1.45%, the state rate and the FUTA rate of all taxable wages together, rounded once",
+    "says": "each quarterly or yearly tax is the nearest cent to its rate times the total taxable wages of all employees.",
+    "why": "correctness statement. The base is a total, so the rounding error is at most half a cent for the whole return, not half a cent per employee and paycheck.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "employer_year",
+    "title": "A year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "form941_shares",
+    "title": "The employer's share agrees with lines 5a and 5c of Form 941, and the FUTA tax with line 8 of Form 940",
+    "says": "twice the employer's Social Security and Medicare tax for a quarter differs from line 5a plus line 5c by at most three cents, for any wages, and line 8 of Form 940 is exactly FutaTaxYear without a credit reduction.",
+    "why": "the forms print combined rates and never the employer's half. The constants 0.124, 0.029 and 0.006 are read from the forms and the rule uses the statutes' 6.2%, 1.45% and 6% less 5.4%, so a wrong rate on either side would break the statement.",
+    "limits": "the form does not say which half gets an odd cent.",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "equal_employees",
+    "title": "n equal employees owe n times the tax only where the tax is rounded per person",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "headcount_counterexample",
+    "title": "Nine employees do not always owe nine times the tax of one",
+    "says": "nine employees with $1,000.90 of FUTA wages each owe $54.05 on Form 940, while nine times the rounded $6.01 is $54.09. For Social Security on the same wages it is $558.50 against 9 x $62.06 = $558.54.",
+    "why": "a counterexample with ordinary numbers. The old business layer gave the larger amounts.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "ssRateEmployer",
+    "shown": "6.2 percent",
+    "cite": "IRC 3111(a)",
+    "source": "federal/usc/sections/s3111.txt",
+    "quote": "with respect to having individuals in his employ, equal to 6.2 percent of the wages"
+   }
+  ]
+ },
+ "MedicareEmployerQuarter": {
+  "theorems": [
+   {
+    "name": "employer_return_correct",
+    "title": "The employer's returns are 6.2%, 1.45%, the state rate and the FUTA rate of all taxable wages together, rounded once",
+    "says": "each quarterly or yearly tax is the nearest cent to its rate times the total taxable wages of all employees.",
+    "why": "correctness statement. The base is a total, so the rounding error is at most half a cent for the whole return, not half a cent per employee and paycheck.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "employer_year",
+    "title": "A year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "form941_shares",
+    "title": "The employer's share agrees with lines 5a and 5c of Form 941, and the FUTA tax with line 8 of Form 940",
+    "says": "twice the employer's Social Security and Medicare tax for a quarter differs from line 5a plus line 5c by at most three cents, for any wages, and line 8 of Form 940 is exactly FutaTaxYear without a credit reduction.",
+    "why": "the forms print combined rates and never the employer's half. The constants 0.124, 0.029 and 0.006 are read from the forms and the rule uses the statutes' 6.2%, 1.45% and 6% less 5.4%, so a wrong rate on either side would break the statement.",
+    "limits": "the form does not say which half gets an odd cent.",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "equal_employees",
+    "title": "n equal employees owe n times the tax only where the tax is rounded per person",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "medicareRateEmployer",
+    "shown": "1.45 percent",
+    "cite": "IRC 3111(b)",
+    "source": "federal/usc/sections/s3111.txt",
+    "quote": "with respect to having individuals in his employ, equal to 1.45 percent of the wages"
+   }
+  ]
+ },
+ "SocialSecurityEmployerYear": {
+  "theorems": [
+   {
+    "name": "employer_year",
+    "title": "A year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "paychecks_drift",
+    "title": "Adding up rounded paychecks misses the settled tax by at most half a cent per paycheck, and it does miss",
+    "says": "for one employee with n paydays, FUTA added up from paychecks differs from FutaTaxYear by at most (n + 1) half-cents. It is not zero in general. With $36,000 a year paid every two weeks the paychecks add up to $42.01 of FUTA and the return says $42.00. For nine people who earn $50,000 each, the paychecks add up to $27,899.82 of employer Social Security and the four quarterly returns to $27,900.00.",
+    "why": "this is the reason why per-paycheck employer taxes are marked as estimates and may not be added up. The bound says how wrong such a sum can be, the examples that it happens with ordinary numbers.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "ssRateEmployer",
+    "shown": "6.2 percent",
+    "cite": "IRC 3111(a)",
+    "source": "federal/usc/sections/s3111.txt",
+    "quote": "with respect to having individuals in his employ, equal to 6.2 percent of the wages"
+   }
+  ]
+ },
+ "MedicareEmployerYear": {
+  "theorems": [
+   {
+    "name": "employer_year",
+    "title": "A year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "medicareRateEmployer",
+    "shown": "1.45 percent",
+    "cite": "IRC 3111(b)",
+    "source": "federal/usc/sections/s3111.txt",
+    "quote": "with respect to having individuals in his employ, equal to 1.45 percent of the wages"
+   }
+  ]
+ },
+ "FloridaReemploymentTaxQuarter": {
+  "theorems": [
+   {
+    "name": "quarter_split_independent",
+    "title": "Quarterly payroll taxes depend only on what was paid by the end of each quarter",
+    "says": "split one quarter's pay into any two sequences of payments with the same total, after the same earlier pay `y`. The Social Security wages and the Florida taxable wages of the quarter are the same, and so are SocialSecurityEmployerQuarter and FloridaReemploymentTaxQuarter.",
+    "why": "a business that moves from weekly to monthly pay should not see its quarterly returns change.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "employer_return_correct",
+    "title": "The employer's returns are 6.2%, 1.45%, the state rate and the FUTA rate of all taxable wages together, rounded once",
+    "says": "each quarterly or yearly tax is the nearest cent to its rate times the total taxable wages of all employees.",
+    "why": "correctness statement. The base is a total, so the rounding error is at most half a cent for the whole return, not half a cent per employee and paycheck.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "employer_year",
+    "title": "A year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "rt89_example",
+    "title": "Florida's own example, Form RT-89: four employees over four quarters",
+    "says": "the wages still below $7,000 a year add up to $15,000, $8,000, $3,000 and $2,000, and the tax on line 5 is $405.00, $216.00, $81.00 and $54.00, as printed.",
+    "why": "an official worked example that covers the yearly limit, the quarterly period and the total over employees at once.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   }
+  ],
+  "constants": []
+ },
+ "FloridaReemploymentTaxYear": {
+  "theorems": [
+   {
+    "name": "employer_year",
+    "title": "A year is four quarterly returns, not one yearly product",
+    "says": "the yearly employer amounts are the four quarterly taxes added up, so they lie within two cents of the rate on the year's taxable wages.",
+    "why": "the four returns are the settled amounts. The year is their sum, and this bounds what the four roundings can add.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": []
+ },
+ "FutaTaxYear": {
+  "theorems": [
+   {
+    "name": "futa_split_independent",
+    "title": "The yearly federal unemployment tax does not depend on how pay is split into paychecks",
+    "says": "take any two sequences of payments to an employee with the same total, equal or not, weekly or once. The taxable parts of the payments add up to the same amount, namely YearFutaWages of the total, so FutaTaxYear returns the same tax for both.",
+    "why": "this is what \"a yearly tax\" means. The first version of the business layer added up 26 rounded paychecks and got $378.01 where Form 940 gives $378.00.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "employer_return_correct",
+    "title": "The employer's returns are 6.2%, 1.45%, the state rate and the FUTA rate of all taxable wages together, rounded once",
+    "says": "each quarterly or yearly tax is the nearest cent to its rate times the total taxable wages of all employees.",
+    "why": "correctness statement. The base is a total, so the rounding error is at most half a cent for the whole return, not half a cent per employee and paycheck.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "form941_shares",
+    "title": "The employer's share agrees with lines 5a and 5c of Form 941, and the FUTA tax with line 8 of Form 940",
+    "says": "twice the employer's Social Security and Medicare tax for a quarter differs from line 5a plus line 5c by at most three cents, for any wages, and line 8 of Form 940 is exactly FutaTaxYear without a credit reduction.",
+    "why": "the forms print combined rates and never the employer's half. The constants 0.124, 0.029 and 0.006 are read from the forms and the rule uses the statutes' 6.2%, 1.45% and 6% less 5.4%, so a wrong rate on either side would break the statement.",
+    "limits": "the form does not say which half gets an odd cent.",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "paychecks_drift",
+    "title": "Adding up rounded paychecks misses the settled tax by at most half a cent per paycheck, and it does miss",
+    "says": "for one employee with n paydays, FUTA added up from paychecks differs from FutaTaxYear by at most (n + 1) half-cents. It is not zero in general. With $36,000 a year paid every two weeks the paychecks add up to $42.01 of FUTA and the return says $42.00. For nine people who earn $50,000 each, the paychecks add up to $27,899.82 of employer Social Security and the four quarterly returns to $27,900.00.",
+    "why": "this is the reason why per-paycheck employer taxes are marked as estimates and may not be added up. The bound says how wrong such a sum can be, the examples that it happens with ordinary numbers.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "equal_employees",
+    "title": "n equal employees owe n times the tax only where the tax is rounded per person",
+    "says": "for n employees with taxable wages t each, the employer's tax on the return differs from n times the tax on one employee by at most n half-cents plus half a cent, for Social Security, Medicare and FUTA. It is equal whenever the tax on one employee is a whole number of cents.",
+    "why": "multiplying one employee's rounded tax by the headcount is the obvious shortcut, and the business layer took it. The next theorem shows that it is wrong.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "headcount_counterexample",
+    "title": "Nine employees do not always owe nine times the tax of one",
+    "says": "nine employees with $1,000.90 of FUTA wages each owe $54.05 on Form 940, while nine times the rounded $6.01 is $54.09. For Social Security on the same wages it is $558.50 against 9 x $62.06 = $558.54.",
+    "why": "a counterexample with ordinary numbers. The old business layer gave the larger amounts.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "futaRate",
+    "shown": "6 percent",
+    "cite": "IRC 3301",
+    "source": "federal/usc/sections/s3301.txt",
+    "quote": "equal to 6 percent of the total wages"
+   },
+   {
+    "name": "futaCreditRate",
+    "shown": "5.4 percent",
+    "cite": "IRC 3302(b)",
+    "source": "federal/usc/sections/s3302.txt",
+    "quote": "or to a rate of 5.4 percent, whichever rate is lower"
+   }
+  ]
+ },
+ "YearSocialSecurityWithheld": {
+  "theorems": [
+   {
+    "name": "withheld_year",
+    "title": "What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate",
+    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at most n half-cents.",
+    "why": "this difference is the one Form 941 line 7 calls \"fractions of cents\". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the yearly product it can be.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "ssWageBase",
+    "shown": "$184,500",
+    "cite": "Social Security Act 230; 90 FR (Nov. 2025), SSA notice for 2026",
+    "source": "federal/pubs/fr-2025-19763-ssa-2026.raw.txt",
+    "quote": "The OASDI contribution and benefit base is $184,500 for remuneration paid in 2026 and self-employment income earned in tax years beginning in 2026."
+   },
+   {
+    "name": "ssRateEmployee",
+    "shown": "6.2 percent",
+    "cite": "IRC 3101(a)",
+    "source": "federal/usc/sections/s3101.txt",
+    "quote": "on the income of every individual a tax equal to 6.2 percent of the wages"
+   }
+  ]
+ },
+ "YearMedicareWithheld": {
+  "theorems": [
+   {
+    "name": "withheld_year",
+    "title": "What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate",
+    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at most n half-cents.",
+    "why": "this difference is the one Form 941 line 7 calls \"fractions of cents\". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the yearly product it can be.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   },
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   },
+   {
+    "name": "restaurant_year",
+    "title": "The restaurant of the examples: nine employees, one year",
+    "says": "eight employees at $39,000 and one at $72,000, paid every two weeks, with a Florida rate of 2.7%: the employer owes $23,808.00 of Social Security, $5,568.00 of Medicare, $378.00 of FUTA and $1,701.00 of Florida reemployment tax; $23,807.94 of Social Security and $5,567.90 of Medicare were withheld from the paychecks.",
+    "why": "a complete case that can be checked by hand: 6.2% and 1.45% of $384,000, and 0.6% and 2.7% of nine times $7,000. The amounts withheld differ by a few cents, which is what line 7 of Form 941 is for. The old code gave the rounded paychecks also as the employer's share, and FUTA of $378.01 in its first version.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "medicareRateEmployee",
+    "shown": "1.45 percent",
+    "cite": "IRC 3101(b)(1)",
+    "source": "federal/usc/sections/s3101.txt",
+    "quote": "on the income of every individual a tax equal to 1.45 percent of the wages"
+   }
+  ]
+ },
+ "YearAdditionalMedicareWithheld": {
+  "theorems": [
+   {
+    "name": "withheld_year",
+    "title": "What is withheld in a year is the paychecks added up, within half a cent per paycheck of the yearly rate",
+    "says": "for n paydays, the Social Security, Medicare and Additional Medicare Tax withheld in the year differ from 6.2% of min(pay, $184,500), 1.45% of the pay and 0.9% of the pay above $200,000 by at most n half-cents.",
+    "why": "this difference is the one Form 941 line 7 calls \"fractions of cents\". It is real money that was withheld, so the sum of paychecks is the right answer here, and the bound says how far from the yearly product it can be.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "additionalMedicareWithholdFrom",
+    "shown": "$200,000",
+    "cite": "IRC 3102(f)(1)",
+    "source": "federal/usc/sections/s3102.txt",
+    "quote": "shall only apply to the extent to which the taxpayer receives wages from the employer in excess of $200,000"
+   },
+   {
+    "name": "additionalMedicareRate",
+    "shown": "0.9 percent",
+    "cite": "IRC 3101(b)(2)",
+    "source": "federal/usc/sections/s3101.txt",
+    "quote": "a tax equal to 0.9 percent of wages which are received with respect to employment"
+   }
+  ]
+ },
+ "YearIncomeTaxWithheld": {
+  "theorems": [
+   {
+    "name": "payroll_year_settles",
+    "title": "A year of payroll for one group: withholding is per employee, the employer's taxes are per return",
+    "says": "for n employees with yearly pay a on p paydays, the Social Security, Medicare and income tax withheld are n times one employee's paychecks added up. The employer's taxes are computed on n times one employee's taxable wages: four quarters for Social Security and Florida, one year for FUTA.",
+    "why": "this is the correction of the old code, which multiplied one employee's rounded employer taxes by n. `headcount_counterexample` shows the difference.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Cases.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "line1gMfj",
+    "shown": "$12,900",
+    "cite": "IRS Pub. 15-T (2026), Worksheet 1A, line 1g",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "enter -0-. If the box is not checked, enter $12,900 if the taxpayer"
+   },
+   {
+    "name": "line1gOther",
+    "shown": "$8,600",
+    "cite": "IRS Pub. 15-T (2026), Worksheet 1A, line 1g",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "is married filing jointly or $8,600 otherwise"
+   },
+   {
+    "name": "boxMfjFrom7",
+    "shown": "$400,450",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$400,450 $103,291.75 37% $400,450"
+   },
+   {
+    "name": "boxMfjBase7",
+    "shown": "$103,291.75",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$400,450 $103,291.75 37% $400,450"
+   },
+   {
+    "name": "boxMfjRate7",
+    "shown": "37%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$400,450 $103,291.75 37% $400,450"
+   },
+   {
+    "name": "boxMfjFrom6",
+    "shown": "$272,325",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$272,325 $400,450 $58,448.00 35% $272,325"
+   },
+   {
+    "name": "boxMfjBase6",
+    "shown": "$58,448.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$272,325 $400,450 $58,448.00 35% $272,325"
+   },
+   {
+    "name": "boxMfjRate6",
+    "shown": "35%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$272,325 $400,450 $58,448.00 35% $272,325"
+   },
+   {
+    "name": "boxMfjFrom5",
+    "shown": "$217,875",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$217,875 $272,325 $41,024.00 32% $217,875"
+   },
+   {
+    "name": "boxMfjBase5",
+    "shown": "$41,024.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$217,875 $272,325 $41,024.00 32% $217,875"
+   },
+   {
+    "name": "boxMfjRate5",
+    "shown": "32%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$217,875 $272,325 $41,024.00 32% $217,875"
+   },
+   {
+    "name": "boxMfjFrom4",
+    "shown": "$121,800",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$121,800 $217,875 $17,966.00 24% $121,800"
+   },
+   {
+    "name": "boxMfjBase4",
+    "shown": "$17,966.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$121,800 $217,875 $17,966.00 24% $121,800"
+   },
+   {
+    "name": "boxMfjRate4",
+    "shown": "24%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$121,800 $217,875 $17,966.00 24% $121,800"
+   },
+   {
+    "name": "boxMfjFrom3",
+    "shown": "$66,500",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$66,500 $121,800 $5,800.00 22% $66,500"
+   },
+   {
+    "name": "boxMfjBase3",
+    "shown": "$5,800.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$66,500 $121,800 $5,800.00 22% $66,500"
+   },
+   {
+    "name": "boxMfjRate3",
+    "shown": "22%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$66,500 $121,800 $5,800.00 22% $66,500"
+   },
+   {
+    "name": "boxMfjFrom2",
+    "shown": "$28,500",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$28,500 $66,500 $1,240.00 12% $28,500"
+   },
+   {
+    "name": "boxMfjBase2",
+    "shown": "$1,240.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$28,500 $66,500 $1,240.00 12% $28,500"
+   },
+   {
+    "name": "boxMfjRate2",
+    "shown": "12%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$28,500 $66,500 $1,240.00 12% $28,500"
+   },
+   {
+    "name": "boxMfjFrom1",
+    "shown": "$16,100",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$16,100 $28,500 $0.00 10% $16,100"
+   },
+   {
+    "name": "boxMfjBase1",
+    "shown": "$0.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$16,100 $28,500 $0.00 10% $16,100"
+   },
+   {
+    "name": "boxMfjRate1",
+    "shown": "10%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$16,100 $28,500 $0.00 10% $16,100"
+   },
+   {
+    "name": "boxHohFrom7",
+    "shown": "$332,375",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$332,375 $95,585.50 37% $332,375"
+   },
+   {
+    "name": "boxHohBase7",
+    "shown": "$95,585.50",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$332,375 $95,585.50 37% $332,375"
+   },
+   {
+    "name": "boxHohRate7",
+    "shown": "37%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$332,375 $95,585.50 37% $332,375"
+   },
+   {
+    "name": "boxHohFrom6",
+    "shown": "$140,175",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$140,175 $332,375 $28,315.50 35% $140,175"
+   },
+   {
+    "name": "boxHohBase6",
+    "shown": "$28,315.50",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$140,175 $332,375 $28,315.50 35% $140,175"
+   },
+   {
+    "name": "boxHohRate6",
+    "shown": "35%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$140,175 $332,375 $28,315.50 35% $140,175"
+   },
+   {
+    "name": "boxHohFrom5",
+    "shown": "$112,950",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$112,950 $140,175 $19,603.50 32% $112,950"
+   },
+   {
+    "name": "boxHohBase5",
+    "shown": "$19,603.50",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$112,950 $140,175 $19,603.50 32% $112,950"
+   },
+   {
+    "name": "boxHohRate5",
+    "shown": "32%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$112,950 $140,175 $19,603.50 32% $112,950"
+   },
+   {
+    "name": "boxHohFrom4",
+    "shown": "$64,925",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$64,925 $112,950 $8,077.50 24% $64,925"
+   },
+   {
+    "name": "boxHohBase4",
+    "shown": "$8,077.50",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$64,925 $112,950 $8,077.50 24% $64,925"
+   },
+   {
+    "name": "boxHohRate4",
+    "shown": "24%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$64,925 $112,950 $8,077.50 24% $64,925"
+   },
+   {
+    "name": "boxHohFrom3",
+    "shown": "$45,800",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$45,800 $64,925 $3,870.00 22% $45,800"
+   },
+   {
+    "name": "boxHohBase3",
+    "shown": "$3,870.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$45,800 $64,925 $3,870.00 22% $45,800"
+   },
+   {
+    "name": "boxHohRate3",
+    "shown": "22%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$45,800 $64,925 $3,870.00 22% $45,800"
+   },
+   {
+    "name": "boxHohFrom2",
+    "shown": "$20,925",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$20,925 $45,800 $885.00 12% $20,925"
+   },
+   {
+    "name": "boxHohBase2",
+    "shown": "$885.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$20,925 $45,800 $885.00 12% $20,925"
+   },
+   {
+    "name": "boxHohRate2",
+    "shown": "12%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$20,925 $45,800 $885.00 12% $20,925"
+   },
+   {
+    "name": "boxHohFrom1",
+    "shown": "$12,075",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$12,075 $20,925 $0.00 10% $12,075"
+   },
+   {
+    "name": "boxHohBase1",
+    "shown": "$0.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$12,075 $20,925 $0.00 10% $12,075"
+   },
+   {
+    "name": "boxHohRate1",
+    "shown": "10%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$12,075 $20,925 $0.00 10% $12,075"
+   },
+   {
+    "name": "boxSingleFrom7",
+    "shown": "$328,350",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$328,350 $96,489.63 37% $328,350"
+   },
+   {
+    "name": "boxSingleBase7",
+    "shown": "$96,489.63",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$328,350 $96,489.63 37% $328,350"
+   },
+   {
+    "name": "boxSingleRate7",
+    "shown": "37%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$328,350 $96,489.63 37% $328,350"
+   },
+   {
+    "name": "boxSingleFrom6",
+    "shown": "$136,163",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$136,163 $328,350 $29,224.00 35% $136,163"
+   },
+   {
+    "name": "boxSingleBase6",
+    "shown": "$29,224.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$136,163 $328,350 $29,224.00 35% $136,163"
+   },
+   {
+    "name": "boxSingleRate6",
+    "shown": "35%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$136,163 $328,350 $29,224.00 35% $136,163"
+   },
+   {
+    "name": "boxSingleFrom5",
+    "shown": "$108,938",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$108,938 $136,163 $20,512.00 32% $108,938"
+   },
+   {
+    "name": "boxSingleBase5",
+    "shown": "$20,512.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$108,938 $136,163 $20,512.00 32% $108,938"
+   },
+   {
+    "name": "boxSingleRate5",
+    "shown": "32%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$108,938 $136,163 $20,512.00 32% $108,938"
+   },
+   {
+    "name": "boxSingleFrom4",
+    "shown": "$60,900",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$60,900 $108,938 $8,983.00 24% $60,900"
+   },
+   {
+    "name": "boxSingleBase4",
+    "shown": "$8,983.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$60,900 $108,938 $8,983.00 24% $60,900"
+   },
+   {
+    "name": "boxSingleRate4",
+    "shown": "24%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$60,900 $108,938 $8,983.00 24% $60,900"
+   },
+   {
+    "name": "boxSingleFrom3",
+    "shown": "$33,250",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$33,250 $60,900 $2,900.00 22% $33,250"
+   },
+   {
+    "name": "boxSingleBase3",
+    "shown": "$2,900.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$33,250 $60,900 $2,900.00 22% $33,250"
+   },
+   {
+    "name": "boxSingleRate3",
+    "shown": "22%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$33,250 $60,900 $2,900.00 22% $33,250"
+   },
+   {
+    "name": "boxSingleFrom2",
+    "shown": "$14,250",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$14,250 $33,250 $620.00 12% $14,250"
+   },
+   {
+    "name": "boxSingleBase2",
+    "shown": "$620.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$14,250 $33,250 $620.00 12% $14,250"
+   },
+   {
+    "name": "boxSingleRate2",
+    "shown": "12%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$14,250 $33,250 $620.00 12% $14,250"
+   },
+   {
+    "name": "boxSingleFrom1",
+    "shown": "$8,050",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$8,050 $14,250 $0.00 10% $8,050"
+   },
+   {
+    "name": "boxSingleBase1",
+    "shown": "$0.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$8,050 $14,250 $0.00 10% $8,050"
+   },
+   {
+    "name": "boxSingleRate1",
+    "shown": "10%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Step 2 Checkbox, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$8,050 $14,250 $0.00 10% $8,050"
+   },
+   {
+    "name": "stdMfjFrom7",
+    "shown": "$788,000",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$788,000 $206,583.50 37% $788,000"
+   },
+   {
+    "name": "stdMfjBase7",
+    "shown": "$206,583.50",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$788,000 $206,583.50 37% $788,000"
+   },
+   {
+    "name": "stdMfjRate7",
+    "shown": "37%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$788,000 $206,583.50 37% $788,000"
+   },
+   {
+    "name": "stdMfjFrom6",
+    "shown": "$531,750",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$531,750 $788,000 $116,896.00 35% $531,750"
+   },
+   {
+    "name": "stdMfjBase6",
+    "shown": "$116,896.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$531,750 $788,000 $116,896.00 35% $531,750"
+   },
+   {
+    "name": "stdMfjRate6",
+    "shown": "35%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$531,750 $788,000 $116,896.00 35% $531,750"
+   },
+   {
+    "name": "stdMfjFrom5",
+    "shown": "$422,850",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$422,850 $531,750 $82,048.00 32% $422,850"
+   },
+   {
+    "name": "stdMfjBase5",
+    "shown": "$82,048.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$422,850 $531,750 $82,048.00 32% $422,850"
+   },
+   {
+    "name": "stdMfjRate5",
+    "shown": "32%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$422,850 $531,750 $82,048.00 32% $422,850"
+   },
+   {
+    "name": "stdMfjFrom4",
+    "shown": "$230,700",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$230,700 $422,850 $35,932.00 24% $230,700"
+   },
+   {
+    "name": "stdMfjBase4",
+    "shown": "$35,932.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$230,700 $422,850 $35,932.00 24% $230,700"
+   },
+   {
+    "name": "stdMfjRate4",
+    "shown": "24%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$230,700 $422,850 $35,932.00 24% $230,700"
+   },
+   {
+    "name": "stdMfjFrom3",
+    "shown": "$120,100",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$120,100 $230,700 $11,600.00 22% $120,100"
+   },
+   {
+    "name": "stdMfjBase3",
+    "shown": "$11,600.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$120,100 $230,700 $11,600.00 22% $120,100"
+   },
+   {
+    "name": "stdMfjRate3",
+    "shown": "22%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$120,100 $230,700 $11,600.00 22% $120,100"
+   },
+   {
+    "name": "stdMfjFrom2",
+    "shown": "$44,100",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$44,100 $120,100 $2,480.00 12% $44,100"
+   },
+   {
+    "name": "stdMfjBase2",
+    "shown": "$2,480.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$44,100 $120,100 $2,480.00 12% $44,100"
+   },
+   {
+    "name": "stdMfjRate2",
+    "shown": "12%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$44,100 $120,100 $2,480.00 12% $44,100"
+   },
+   {
+    "name": "stdMfjFrom1",
+    "shown": "$19,300",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$19,300 $44,100 $0.00 10% $19,300"
+   },
+   {
+    "name": "stdMfjBase1",
+    "shown": "$0.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$19,300 $44,100 $0.00 10% $19,300"
+   },
+   {
+    "name": "stdMfjRate1",
+    "shown": "10%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Married Filing Jointly",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$19,300 $44,100 $0.00 10% $19,300"
+   },
+   {
+    "name": "stdHohFrom7",
+    "shown": "$656,150",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$656,150 $191,171.00 37% $656,150"
+   },
+   {
+    "name": "stdHohBase7",
+    "shown": "$191,171.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$656,150 $191,171.00 37% $656,150"
+   },
+   {
+    "name": "stdHohRate7",
+    "shown": "37%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$656,150 $191,171.00 37% $656,150"
+   },
+   {
+    "name": "stdHohFrom6",
+    "shown": "$271,750",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$271,750 $656,150 $56,631.00 35% $271,750"
+   },
+   {
+    "name": "stdHohBase6",
+    "shown": "$56,631.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$271,750 $656,150 $56,631.00 35% $271,750"
+   },
+   {
+    "name": "stdHohRate6",
+    "shown": "35%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$271,750 $656,150 $56,631.00 35% $271,750"
+   },
+   {
+    "name": "stdHohFrom5",
+    "shown": "$217,300",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$217,300 $271,750 $39,207.00 32% $217,300"
+   },
+   {
+    "name": "stdHohBase5",
+    "shown": "$39,207.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$217,300 $271,750 $39,207.00 32% $217,300"
+   },
+   {
+    "name": "stdHohRate5",
+    "shown": "32%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$217,300 $271,750 $39,207.00 32% $217,300"
+   },
+   {
+    "name": "stdHohFrom4",
+    "shown": "$121,250",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$121,250 $217,300 $16,155.00 24% $121,250"
+   },
+   {
+    "name": "stdHohBase4",
+    "shown": "$16,155.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$121,250 $217,300 $16,155.00 24% $121,250"
+   },
+   {
+    "name": "stdHohRate4",
+    "shown": "24%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$121,250 $217,300 $16,155.00 24% $121,250"
+   },
+   {
+    "name": "stdHohFrom3",
+    "shown": "$83,000",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$83,000 $121,250 $7,740.00 22% $83,000"
+   },
+   {
+    "name": "stdHohBase3",
+    "shown": "$7,740.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$83,000 $121,250 $7,740.00 22% $83,000"
+   },
+   {
+    "name": "stdHohRate3",
+    "shown": "22%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$83,000 $121,250 $7,740.00 22% $83,000"
+   },
+   {
+    "name": "stdHohFrom2",
+    "shown": "$33,250",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$33,250 $83,000 $1,770.00 12% $33,250"
+   },
+   {
+    "name": "stdHohBase2",
+    "shown": "$1,770.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$33,250 $83,000 $1,770.00 12% $33,250"
+   },
+   {
+    "name": "stdHohRate2",
+    "shown": "12%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$33,250 $83,000 $1,770.00 12% $33,250"
+   },
+   {
+    "name": "stdHohFrom1",
+    "shown": "$15,550",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$15,550 $33,250 $0.00 10% $15,550"
+   },
+   {
+    "name": "stdHohBase1",
+    "shown": "$0.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$15,550 $33,250 $0.00 10% $15,550"
+   },
+   {
+    "name": "stdHohRate1",
+    "shown": "10%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Head of Household",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$15,550 $33,250 $0.00 10% $15,550"
+   },
+   {
+    "name": "stdSingleFrom7",
+    "shown": "$648,100",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$648,100 $192,979.25 37% $648,100"
+   },
+   {
+    "name": "stdSingleBase7",
+    "shown": "$192,979.25",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$648,100 $192,979.25 37% $648,100"
+   },
+   {
+    "name": "stdSingleRate7",
+    "shown": "37%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$648,100 $192,979.25 37% $648,100"
+   },
+   {
+    "name": "stdSingleFrom6",
+    "shown": "$263,725",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$263,725 $648,100 $58,448.00 35% $263,725"
+   },
+   {
+    "name": "stdSingleBase6",
+    "shown": "$58,448.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$263,725 $648,100 $58,448.00 35% $263,725"
+   },
+   {
+    "name": "stdSingleRate6",
+    "shown": "35%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$263,725 $648,100 $58,448.00 35% $263,725"
+   },
+   {
+    "name": "stdSingleFrom5",
+    "shown": "$209,275",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$209,275 $263,725 $41,024.00 32% $209,275"
+   },
+   {
+    "name": "stdSingleBase5",
+    "shown": "$41,024.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$209,275 $263,725 $41,024.00 32% $209,275"
+   },
+   {
+    "name": "stdSingleRate5",
+    "shown": "32%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$209,275 $263,725 $41,024.00 32% $209,275"
+   },
+   {
+    "name": "stdSingleFrom4",
+    "shown": "$113,200",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$113,200 $209,275 $17,966.00 24% $113,200"
+   },
+   {
+    "name": "stdSingleBase4",
+    "shown": "$17,966.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$113,200 $209,275 $17,966.00 24% $113,200"
+   },
+   {
+    "name": "stdSingleRate4",
+    "shown": "24%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$113,200 $209,275 $17,966.00 24% $113,200"
+   },
+   {
+    "name": "stdSingleFrom3",
+    "shown": "$57,900",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$57,900 $113,200 $5,800.00 22% $57,900"
+   },
+   {
+    "name": "stdSingleBase3",
+    "shown": "$5,800.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$57,900 $113,200 $5,800.00 22% $57,900"
+   },
+   {
+    "name": "stdSingleRate3",
+    "shown": "22%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$57,900 $113,200 $5,800.00 22% $57,900"
+   },
+   {
+    "name": "stdSingleFrom2",
+    "shown": "$19,900",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$19,900 $57,900 $1,240.00 12% $19,900"
+   },
+   {
+    "name": "stdSingleBase2",
+    "shown": "$1,240.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$19,900 $57,900 $1,240.00 12% $19,900"
+   },
+   {
+    "name": "stdSingleRate2",
+    "shown": "12%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$19,900 $57,900 $1,240.00 12% $19,900"
+   },
+   {
+    "name": "stdSingleFrom1",
+    "shown": "$7,500",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$7,500 $19,900 $0.00 10% $7,500"
+   },
+   {
+    "name": "stdSingleBase1",
+    "shown": "$0.00",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$7,500 $19,900 $0.00 10% $7,500"
+   },
+   {
+    "name": "stdSingleRate1",
+    "shown": "10%",
+    "cite": "IRS Pub. 15-T (2026), sec. 1, Standard, Single or Married Filing Separately",
+    "source": "federal/pubs/p15t-2026.txt",
+    "quote": "$7,500 $19,900 $0.00 10% $7,500"
+   }
+  ]
+ },
+ "AcaPaymentNoCoverageYear": {
+  "theorems": [
+   {
+    "name": "acaYear_correct",
+    "title": "The yearly payment for not offering health coverage starts at 50 employees and is twelve monthly payments",
+    "says": "with n full-time employees in every month, nothing is due below 50; from 50 on it is twelve times the monthly payment, each month rounded to the cent.",
+    "why": "the size test looks at last year and the payment at each month of this year. This states the simple case where both are the same.",
+    "limits": "",
+    "file": "proofs/TaxKernel/Business/Payroll.lean"
+   }
+  ],
+  "constants": [
+   {
+    "name": "acaLargeEmployerSize",
+    "shown": "50",
+    "cite": "IRC 4980H(c)(2)(A)",
+    "source": "federal/usc/sections/s4980H.txt",
+    "quote": "employed an average of at least 50 full-time employees on business days during the preceding calendar year"
+   },
+   {
+    "name": "acaHoursPerFte",
+    "shown": "120",
+    "cite": "IRC 4980H(c)(2)(E)",
+    "source": "federal/usc/sections/s4980H.txt",
+    "quote": "the aggregate number of hours of service of employees who are not full-time employees for the month by 120"
+   },
+   {
+    "name": "acaFreeEmployees",
+    "shown": "30",
+    "cite": "IRC 4980H(c)(2)(D)(i)",
+    "source": "federal/usc/sections/s4980H.txt",
+    "quote": "full-time employees during any month shall be reduced by 30 solely for purposes of calculating"
+   },
+   {
+    "name": "acaPaymentA",
+    "shown": "$3,340",
+    "cite": "Rev. Proc. 2025-26, sec. 2; IRC 4980H(c)(1)",
+    "source": "federal/pubs/rp-25-26.txt",
+    "quote": "the adjusted $2,000 amount under § 4980H(c)(1) is $3,340"
    }
   ]
  }

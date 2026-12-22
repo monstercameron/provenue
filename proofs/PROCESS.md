@@ -1,0 +1,62 @@
+# How a rule becomes trustworthy: the process, version 2
+
+Written 2026-12-22 after the project owner's second critique and three outside reviews. It replaces the idea "prove it, then it is right".
+
+**No proof reaches the law, because the law is English.** What we can do is make each link between the English and the program explicit, use the strongest check available for that link, and show the reader which checks a rule has passed.
+
+## What went wrong under version 1
+
+| Error | Theorems were valid? | Who found it | Which step would have stopped it |
+|---|---|---|---|
+| Self-employment tax started one cent of profit too early ($433.13) | yes, one even stated the wrong edge | two ordinary programs | an independent specification (step 3) |
+| 17 of 1,323 planted faults not noticed | yes, but they allowed more than one answer | fault planting | a theorem that fixes the answer (step 4) |
+| Wrong city, wrong period in the portal | no theorem there | a person looking at the page | proved rules for places and periods (step 6) |
+| Minimum tax input that did not say which line of the form it means | yes | a second specification | agreed facts (step 2) |
+| 20 of 40 random rules leave out a condition | yes | an outside reader of the law | the blind list of facts (step 1) |
+
+The last line is the important one. The second specifications of twenty hard rules ([bench/hard20](../bench/hard20/README.md)) found no wrong calculation and no missing condition, although the reviewer then found missing conditions in half of another sample. The reason: we had given the second author **our list of inputs**. Whoever
+gets our inputs inherits our blind spots. So the second author must start earlier.
+
+## The steps
+
+1. **Blind list of facts.** A second author gets the name of the tax and the citation, nothing else of ours. They list from the law: every fact that changes the amount, every condition for the rule to apply, every exception, who pays, the period, effective and end dates, and every step of rounding, each with the
+   words of the law. The list is compared with our inputs and conditions. Every difference is settled by the text and recorded.
+2. **Agreed interface.** What a user can state becomes an **input**. What decides whether the rule applies at all becomes a **condition**: a yes-or-no statement with its passage, which the portal asks before it shows an amount. Nothing that matters may live only in a description.
+3. **Second specification.** The second author writes the rule in plain Lean (`proofs/Spec/`), clause by clause in the order of the law, each clause with its words. They see the interface and the law, not our rule, our theorems or our notes. A rule
+   with a threshold or a rounding step gets two second authors from two providers. Files in `Spec/` cannot import ours; the build checks this.
+4. **One theorem that fixes the answer.** For every accepted input, our rule equals a function that does not mention our rule or our constants. If the function is the second specification, this is an *agreement*; if it is our own restatement of the law, the rule is only *fixed*. If Lean finds a counterexample, the counterexample
+   says which passage to read. Whoever was wrong corrects their side, and the case is logged. The two
+   **lists of doubtful points** are compared as well: a choice that only one author names is a difference even when all amounts agree, because two authors can make the same mistake.
+5. **Official answers held back.** Tables and worked examples of the authorities are collected by somebody else and are not shown to the authors of the rule or of the specification before both are finished.
+6. **The same for the way to the rule.** Which city, which period, which rounding: these choices are rules too and go through steps 1 to 4.
+7. **Ambiguities.** Where the law is silent or allows two readings, `proofs/AMBIGUITIES.md` names the choice, the alternative, an input at which they differ, and who approved it. "Approved by: nobody yet" is a valid and visible entry.
+8. **Professional review.** A tax professional judges cases in plain English, most of them at thresholds ([research/professional-review](../research/professional-review/README.md)). **This has not happened.** Agents cannot replace it.
+
+## First test: the $400 rule
+
+Five authors wrote the self-employment tax from the law alone. Compared in Lean with our old rule, four of the five specifications expose the error at $433.13. The fifth, a small model, makes **the same error as we did** and would have confirmed the wrong rule; only its list of doubtful points shows that a choice was
+made. The current rule is proved equal to two of the specifications for every input. The task was written after the error was known, so this is a check that the process can work and not a measurement ([the trial](../research/process/se400/README.md)).
+
+## What a rule may claim
+
+Each rule shows which of these it has. They are separate facts, not a ladder, and no number of the others replaces the last one.
+
+| Mark | Meaning | Checked by |
+|---|---|---|
+| **Go matches the rule** | The printed Go computes the Lean rule for every accepted input. True for all rules. Trusted: Lean, the model of Go integers, the printer, the Go compiler. | `make verify` |
+| **Answer fixed** | A theorem allows exactly one answer for every accepted input, stated without our rule or constants | `make verify` |
+| **Independently specified** | That answer comes from a specification by a second author who saw only the law | `make verify` and the log of the author's session |
+| **Checked against official results** | Published tables or examples, not known to the authors, agree | `make compare` |
+| **Professionally reviewed** | A named qualification, a date, the cases judged | a person |
+
+"Proved" alone is never shown as "correct".
+
+## How much a sample tells
+
+If *n* randomly chosen rules are reviewed and no error is found, the error rate of all rules is, with 95% confidence, below 1 − 0.05^(1/n): about 14% for 20 rules and 5% for 59. Our one random sample found 20 problems in 40 rules, so until the repairs are done and a **new** sample is drawn, the honest estimate for unchecked rules is about one half.
+
+## Known limits of the process
+
+- Two authors can share a misreading, above all two AI models. We use different providers and record which. It is still weaker than two people with different training.
+- The second author reads the documents in `law/`. A missing document is missing for both. Step 1 therefore asks the author to name passages that the archive does not contain.
+- A condition in the portal is only as good as the user's answer.

@@ -1,12 +1,13 @@
-.PHONY: proofs generate lawcheck notes test compare portal verify
+.PHONY: proofs generate lawcheck notes test compare portal demo site verify
 LAKE = cd proofs && lake
 proofs:            ## check every proof
 	$(LAKE) build
 generate: proofs   ## print the Go kernel from the proved rules
 	$(LAKE) exe emit ../kernel
 	gofmt -w kernel/*_gen.go
-lawcheck:          ## compare every constant with the archived law
+lawcheck:          ## compare every constant, and every quote in the blind fact lists, with the archived law
 	python3 tools/lawcheck.py
+	python3 tools/factcheck.py
 audit: proofs      ## fail on sorry, axioms or native_decide
 	! grep -rnE '\b(sorry|native_decide|unsafe|axiom)\b' proofs/TaxKernel proofs/TaxKernel.lean
 	$(LAKE) env lean Audit.lean
@@ -25,4 +26,12 @@ portal:             ## build the browser program and the server into bin/provenu
 	rm -f web/dist/*.wasm* web/dist/*.js* web/dist/fw-manifest.json
 	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 build --config web/fw.json --profile release --out web/dist
 	go build -tags production -trimpath -o bin/provenue ./cmd/provenue
+site:               ## write the public site into site/dist, with the demo if demo/dist exists
+	go run ./site
+demo:               ## build the business demo as static files into demo/dist, for any folder of a site
+	go run ./demo/gen
+	rm -rf demo/build demo/dist
+	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 build --config demo/fw.json --profile release --out demo/build
+	go run github.com/monstercameron/GoWebFrameWerks/cmd/fw@v1.20.0 export --config demo/fw.json --target static --ssr --out demo/dist
+	go run ./demo/pack -dir demo/dist
 verify: generate audit lawcheck notes test compare portal   ## everything

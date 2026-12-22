@@ -3,7 +3,6 @@ package ui
 import (
 	"context"
 	"slices"
-	"strings"
 
 	"github.com/monstercameron/GoWebFrameWerks/h"
 	"github.com/monstercameron/GoWebFrameWerks/router"
@@ -25,25 +24,15 @@ type yearData struct {
 
 func loadYear(ctx context.Context, rc *router.Context) (yearData, error) {
 	d := yearData{}
-	d.In = tax.YearInput{Entity: tax.SoleProprietor, Place: tax.Elsewhere, Area: unchosen}
+	d.In = tax.YearInput{Entity: tax.SoleProprietor, Place: tax.Elsewhere}
 	// Without the list of areas the page still works for a business that owns no property.
 	if areas, err := api.ListAreas.Call(ctx, api.Empty{}); err == nil {
 		d.Areas = areas.Areas
 	}
 	if e, ok := findExample(rc.PeekPathValue("id")); ok {
-		in := e.in
-		in.Area = areaIndex(d.Areas, e.area)
-		d.loaded, d.Example = load(ctx, api.BusinessYear, in), e.name
+		d.loaded, d.Example = load(ctx, api.BusinessYear, e.in), e.name
 	}
 	return d, nil
-}
-
-// areaIndex finds a place by its name in the county's chart, where a code stands before the name: "0200 Miami Beach".
-func areaIndex(areas []string, name string) int64 {
-	return int64(slices.IndexFunc(areas, func(a string) bool {
-		_, rest, _ := strings.Cut(a, " ")
-		return rest == name
-	}))
 }
 
 func yearPage(ctx context.Context, rc *router.Context, data rx.Read[yearData]) h.Node {

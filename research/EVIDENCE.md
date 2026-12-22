@@ -5,10 +5,10 @@ Not all proved rules are equally well supported. A theorem always gives three th
 
 | Shape | Rules | with a theorem about this rule or at most two others | reached by outside cases | second specification from the law | none of the last two |
 |---|---:|---:|---:|---:|---:|
-| compound | 182 | 167 | 34 | 17 | 131 |
+| compound | 194 | 175 | 34 | 17 | 143 |
 | table | 91 | 58 | 14 | 3 | 74 |
-| rate | 91 | 65 | 11 | 0 | 80 |
-| **All** | 364 | 290 | 59 | 20 | 285 |
+| rate | 95 | 69 | 11 | 0 | 84 |
+| **All** | 380 | 302 | 59 | 20 | 301 |
 
 The shape is read from the printed rule by a script (`tools/evidence.py`). "Second specification" means a program written from the law by an agent of another provider that saw neither the rule nor our research (`bench/hard20/`).
 
@@ -22,7 +22,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `MedicareEmployee` | rate | 3 | 452 |  |
 | `MedicareEmployer` | rate | 1 | 449 |  |
 | `AdditionalMedicareWithheld` | compound | 4 | 1 |  |
-| `FutaTax` | compound | 5 | 225 |  |
+| `FutaTax` | compound | 6 | 225 |  |
 | `SupplementalWageWithheld` | compound | 1 | 1 |  |
 | `BackupWithholding` | rate | 1 | 0 |  |
 | `SelfEmploymentNetEarnings` | compound | 2 | 1,158 |  |
@@ -42,7 +42,7 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `QbiThreshold` | table | 3 | 8 |  |
 | `AcaAverageEmployees` | compound | 1 | 0 |  |
 | `AcaIsLargeEmployer` | compound | 1 | 0 |  |
-| `AcaPaymentNoCoverage` | rate | 1 | 0 |  |
+| `AcaPaymentNoCoverage` | rate | 2 | 0 |  |
 | `AcaPaymentInadequateCoverage` | compound | 1 | 0 |  |
 | `LateDepositPenalty` | compound | 1 | 0 |  |
 | `FloridaSalesTax` | table | 8 | 2 |  |
@@ -50,16 +50,16 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `FloridaSalesTaxCountyPart` | compound | 1 | 4 |  |
 | `FloridaCollectionAllowance` | rate | 2 | 0 |  |
 | `FloridaApportionmentFraction` | compound | 2 | 0 | agrees |
-| `FloridaCorporateIncomeTax` | compound | 3 | 1 |  |
-| `FloridaReemploymentTax` | compound | 3 | 4 |  |
+| `FloridaCorporateIncomeTax` | compound | 4 | 1 |  |
+| `FloridaReemploymentTax` | compound | 4 | 4 |  |
 | `FloridaReemploymentTaxNewEmployer` | compound | 2 | 224 |  |
 | `FloridaDeedTax` | rate | 2 | 8 |  |
 | `FloridaMortgageStampTax` | rate | 2 | 2 |  |
 | `FloridaNoteStampTax` | compound | 2 | 4 |  |
 | `FloridaIntangibleTax` | rate | 1 | 1 |  |
-| `PaycheckTaxesWithheld` | compound | 2 | 0 |  |
+| `PaycheckTaxesWithheld` | compound | 3 | 0 |  |
 | `NetPay` | compound | 1 | 0 |  |
-| `EmployerPayrollTaxes` | compound | 1 | 0 |  |
+| `EmployerPayrollTaxes` | compound | 2 | 0 |  |
 | `FederalCorporateTaxAfterFlorida` | compound | 1 | 0 |  |
 | `CorporateIncomeTaxesCombined` | compound | 2 | 0 |  |
 | `SelfEmploymentTax` | compound | 1 | 4,524 |  |
@@ -378,3 +378,19 @@ The shape is read from the printed rule by a script (`tools/evidence.py`). "Seco
 | `LocalBusinessTaxTransferFee` | compound | 2 | 0 |  |
 | `MiamiDadeSalesTaxCountyPart` | compound | 0 | 0 |  |
 | `MiamiDadeBoatTax` | compound | 1 | 0 |  |
+| `QuarterWages` | compound | 1 | 0 |  |
+| `QuarterSocialSecurityWages` | compound | 1 | 0 |  |
+| `QuarterReemploymentWages` | compound | 1 | 0 |  |
+| `YearFutaWages` | rate | 1 | 0 |  |
+| `SocialSecurityEmployerQuarter` | rate | 4 | 0 |  |
+| `MedicareEmployerQuarter` | rate | 2 | 0 |  |
+| `SocialSecurityEmployerYear` | compound | 0 | 0 |  |
+| `MedicareEmployerYear` | compound | 0 | 0 |  |
+| `FloridaReemploymentTaxQuarter` | rate | 2 | 0 |  |
+| `FloridaReemploymentTaxYear` | compound | 0 | 0 |  |
+| `FutaTaxYear` | compound | 4 | 0 |  |
+| `YearSocialSecurityWithheld` | compound | 1 | 0 |  |
+| `YearMedicareWithheld` | compound | 2 | 0 |  |
+| `YearAdditionalMedicareWithheld` | compound | 1 | 0 |  |
+| `YearIncomeTaxWithheld` | compound | 0 | 0 |  |
+| `AcaPaymentNoCoverageYear` | compound | 1 | 0 |  |

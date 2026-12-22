@@ -6306,3 +6306,341 @@ func tobaccoOccupationalTax(premises, months, size int64) int64 {
 	}
 	return halfUp(premises*yearly*months, 12)
 }
+
+// QuarterWages computes the part of a year's pay that is paid in one quarter, when the employee gets
+// the same pay on every payday.
+//
+// Law: IRC 3111(b); Instructions for Form 941 (2026), line 5c
+//
+// Arguments:
+//   - annualWages: One employee's pay for the year (cents)
+//   - periods: Pay periods in the year (26 = every two weeks) (whole number)
+//   - quarter: Quarter of the year (0 January to March, 1 April to June, 2 July to September, 3 October to December)
+func QuarterWages(annualWages, periods, quarter int64) (int64, error) {
+	if annualWages < 0 || annualWages > 10_000_000_000 {
+		return 0, &RangeError{"QuarterWages", "annualWages", annualWages, 0, 10_000_000_000}
+	}
+	if periods < 1 || periods > 366 {
+		return 0, &RangeError{"QuarterWages", "periods", periods, 1, 366}
+	}
+	if quarter < 0 || quarter > 3 {
+		return 0, &RangeError{"QuarterWages", "quarter", quarter, 0, 3}
+	}
+	return quarterWages(annualWages, periods, quarter), nil
+}
+
+func quarterWages(annualWages, periods, quarter int64) int64 {
+	return max(0, paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1))-paidBefore(annualWages, periods, paydaysBefore(periods, quarter)))
+}
+
+// QuarterSocialSecurityWages computes the part of one quarter's pay that is still below the yearly
+// Social Security wage base. This is the employee's share of line 5a of Form 941.
+//
+// Law: IRC 3121(a)(1); Instructions for Form 941 (2026), line 5a
+//
+// Arguments:
+//   - annualWages: One employee's pay for the year (cents)
+//   - periods: Pay periods in the year (26 = every two weeks) (whole number)
+//   - quarter: Quarter of the year (0 January to March, 1 April to June, 2 July to September, 3 October to December)
+func QuarterSocialSecurityWages(annualWages, periods, quarter int64) (int64, error) {
+	if annualWages < 0 || annualWages > 10_000_000_000 {
+		return 0, &RangeError{"QuarterSocialSecurityWages", "annualWages", annualWages, 0, 10_000_000_000}
+	}
+	if periods < 1 || periods > 366 {
+		return 0, &RangeError{"QuarterSocialSecurityWages", "periods", periods, 1, 366}
+	}
+	if quarter < 0 || quarter > 3 {
+		return 0, &RangeError{"QuarterSocialSecurityWages", "quarter", quarter, 0, 3}
+	}
+	return quarterSocialSecurityWages(annualWages, periods, quarter), nil
+}
+
+func quarterSocialSecurityWages(annualWages, periods, quarter int64) int64 {
+	return max(0, min(ssWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter+1)))-min(ssWageBase, paidBefore(annualWages, periods, paydaysBefore(periods, quarter))))
+}
+
+// YearFutaWages computes the first $7,000 of one employee's pay for the year, on which federal
+// unemployment tax is due. It does not matter how the pay is split over the year.
+//
+// Law: IRC 3306(b)(1); Instructions for Form 940 (2026), line 7
+//
+// Arguments:
+//   - annualWages: One employee's pay for the year (cents)
+func YearFutaWages(annualWages int64) (int64, error) {
+	if annualWages < 0 || annualWages > 10_000_000_000 {
+		return 0, &RangeError{"YearFutaWages", "annualWages", annualWages, 0, 10_000_000_000}
+	}
+	return yearFutaWages(annualWages), nil
+}
+
+func yearFutaWages(annualWages int64) int64 {
+	return min(annualWages, futaWageBase)
+}
+
+// SocialSecurityEmployerQuarter computes the employer's own 6.2% on the Social Security wages of all
+// employees for one quarter, rounded once.
+//
+// Law: IRC 3111(a); Instructions for Form 941 (2026), lines 5a and 7
+//
+// Arguments:
+//   - taxableWages: Social Security wages of all employees in the quarter (cents)
+func SocialSecurityEmployerQuarter(taxableWages int64) (int64, error) {
+	if taxableWages < 0 || taxableWages > 1_000_000_000_000_000 {
+		return 0, &RangeError{"SocialSecurityEmployerQuarter", "taxableWages", taxableWages, 0, 1_000_000_000_000_000}
+	}
+	return socialSecurityEmployerQuarter(taxableWages), nil
+}
+
+func socialSecurityEmployerQuarter(taxableWages int64) int64 {
+	return halfUp(taxableWages*ssRateEmployer, rateScale)
+}
+
+// MedicareEmployerQuarter computes the employer's own 1.45% on the wages of all employees for one
+// quarter, rounded once.
+//
+// Law: IRC 3111(b); Instructions for Form 941 (2026), lines 5c and 7
+//
+// Arguments:
+//   - wages: Medicare wages of all employees in the quarter (cents)
+func MedicareEmployerQuarter(wages int64) (int64, error) {
+	if wages < 0 || wages > 1_000_000_000_000_000 {
+		return 0, &RangeError{"MedicareEmployerQuarter", "wages", wages, 0, 1_000_000_000_000_000}
+	}
+	return medicareEmployerQuarter(wages), nil
+}
+
+func medicareEmployerQuarter(wages int64) int64 {
+	return halfUp(wages*medicareRateEmployer, rateScale)
+}
+
+// SocialSecurityEmployerYear computes the employer's own 6.2% Social Security tax on the four
+// quarterly returns of a year added up. Each return is rounded once, on the wages of all employees.
+//
+// Law: IRC 3111(a); Instructions for Form 941 (2026), lines 5a and 7
+//
+// Arguments:
+//   - quarter1: Social Security wages of all employees, January to March (cents)
+//   - quarter2: Social Security wages of all employees, April to June (cents)
+//   - quarter3: Social Security wages of all employees, July to September (cents)
+//   - quarter4: Social Security wages of all employees, October to December (cents)
+func SocialSecurityEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) (int64, error) {
+	if quarter1 < 0 || quarter1 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"SocialSecurityEmployerYear", "quarter1", quarter1, 0, 1_000_000_000_000_000}
+	}
+	if quarter2 < 0 || quarter2 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"SocialSecurityEmployerYear", "quarter2", quarter2, 0, 1_000_000_000_000_000}
+	}
+	if quarter3 < 0 || quarter3 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"SocialSecurityEmployerYear", "quarter3", quarter3, 0, 1_000_000_000_000_000}
+	}
+	if quarter4 < 0 || quarter4 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"SocialSecurityEmployerYear", "quarter4", quarter4, 0, 1_000_000_000_000_000}
+	}
+	return socialSecurityEmployerYear(quarter1, quarter2, quarter3, quarter4), nil
+}
+
+func socialSecurityEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) int64 {
+	return socialSecurityEmployerQuarter(quarter1) + socialSecurityEmployerQuarter(quarter2) + socialSecurityEmployerQuarter(quarter3) + socialSecurityEmployerQuarter(quarter4)
+}
+
+// MedicareEmployerYear computes the employer's own 1.45% Medicare tax on the four quarterly returns of
+// a year added up. Each return is rounded once, on the wages of all employees.
+//
+// Law: IRC 3111(b); Instructions for Form 941 (2026), lines 5c and 7
+//
+// Arguments:
+//   - quarter1: Medicare wages of all employees, January to March (cents)
+//   - quarter2: Medicare wages of all employees, April to June (cents)
+//   - quarter3: Medicare wages of all employees, July to September (cents)
+//   - quarter4: Medicare wages of all employees, October to December (cents)
+func MedicareEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) (int64, error) {
+	if quarter1 < 0 || quarter1 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"MedicareEmployerYear", "quarter1", quarter1, 0, 1_000_000_000_000_000}
+	}
+	if quarter2 < 0 || quarter2 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"MedicareEmployerYear", "quarter2", quarter2, 0, 1_000_000_000_000_000}
+	}
+	if quarter3 < 0 || quarter3 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"MedicareEmployerYear", "quarter3", quarter3, 0, 1_000_000_000_000_000}
+	}
+	if quarter4 < 0 || quarter4 > 1_000_000_000_000_000 {
+		return 0, &RangeError{"MedicareEmployerYear", "quarter4", quarter4, 0, 1_000_000_000_000_000}
+	}
+	return medicareEmployerYear(quarter1, quarter2, quarter3, quarter4), nil
+}
+
+func medicareEmployerYear(quarter1, quarter2, quarter3, quarter4 int64) int64 {
+	return medicareEmployerQuarter(quarter1) + medicareEmployerQuarter(quarter2) + medicareEmployerQuarter(quarter3) + medicareEmployerQuarter(quarter4)
+}
+
+// FutaTaxYear computes the federal unemployment tax on Form 940: 6% less the 5.4% credit for state
+// tax, plus any credit reduction, on the FUTA wages of all employees for the year, rounded once.
+//
+// Law: IRC 3301, 3302(a)-(c), 3306(b)(1); Instructions for Form 940 (2026), lines 7, 8 and 11
+//
+// Arguments:
+//   - futaWages: FUTA wages of all employees for the year, at most $7,000 each (cents)
+//   - creditReduction: Credit reduction rate for the state, per 100,000 of wages (0 for Florida in 2026) (per 100,000: 1% is 1000)
+func FutaTaxYear(futaWages, creditReduction int64) (int64, error) {
+	if futaWages < 0 || futaWages > 1_000_000_000_000_000 {
+		return 0, &RangeError{"FutaTaxYear", "futaWages", futaWages, 0, 1_000_000_000_000_000}
+	}
+	if creditReduction < 0 || creditReduction > 5_400 {
+		return 0, &RangeError{"FutaTaxYear", "creditReduction", creditReduction, 0, 5_400}
+	}
+	return futaTaxYear(futaWages, creditReduction), nil
+}
+
+func futaTaxYear(futaWages, creditReduction int64) int64 {
+	return halfUp(futaWages*(futaRate-(futaCreditRate-creditReduction)), rateScale)
+}
+
+// YearSocialSecurityWithheld computes the Social Security tax withheld from one employee in a year:
+// every paycheck's rounded amount added up, for equal pay on every payday.
+//
+// Law: IRC 3101(a), 3121(a)(1); 26 CFR 31.3102-1(d)
+//
+// Arguments:
+//   - annualWages: One employee's pay for the year (cents)
+//   - periods: Pay periods in the year (26 = every two weeks) (whole number)
+func YearSocialSecurityWithheld(annualWages, periods int64) (int64, error) {
+	if annualWages < 0 || annualWages > 10_000_000_000 {
+		return 0, &RangeError{"YearSocialSecurityWithheld", "annualWages", annualWages, 0, 10_000_000_000}
+	}
+	if periods < 1 || periods > 366 {
+		return 0, &RangeError{"YearSocialSecurityWithheld", "periods", periods, 1, 366}
+	}
+	return yearSocialSecurityWithheld(annualWages, periods), nil
+}
+
+func yearSocialSecurityWithheld(annualWages, periods int64) int64 {
+	var sum int64
+	for payday := range periods {
+		sum += socialSecurityEmployee(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday))
+	}
+	return sum
+}
+
+// YearMedicareWithheld computes the Medicare tax withheld from one employee in a year: every
+// paycheck's rounded amount added up, for equal pay on every payday.
+//
+// Law: IRC 3101(b)(1); 26 CFR 31.3102-1(d)
+//
+// Arguments:
+//   - annualWages: One employee's pay for the year (cents)
+//   - periods: Pay periods in the year (26 = every two weeks) (whole number)
+func YearMedicareWithheld(annualWages, periods int64) (int64, error) {
+	if annualWages < 0 || annualWages > 10_000_000_000 {
+		return 0, &RangeError{"YearMedicareWithheld", "annualWages", annualWages, 0, 10_000_000_000}
+	}
+	if periods < 1 || periods > 366 {
+		return 0, &RangeError{"YearMedicareWithheld", "periods", periods, 1, 366}
+	}
+	return yearMedicareWithheld(annualWages, periods), nil
+}
+
+func yearMedicareWithheld(annualWages, periods int64) int64 {
+	var sum int64
+	for payday := range periods {
+		sum += medicareEmployee(payOf(annualWages, periods, payday))
+	}
+	return sum
+}
+
+// YearAdditionalMedicareWithheld computes the Additional Medicare Tax withheld from one employee in a
+// year: every paycheck's rounded amount added up, for equal pay on every payday.
+//
+// Law: IRC 3101(b)(2), 3102(f)(1)
+//
+// Arguments:
+//   - annualWages: One employee's pay for the year (cents)
+//   - periods: Pay periods in the year (26 = every two weeks) (whole number)
+func YearAdditionalMedicareWithheld(annualWages, periods int64) (int64, error) {
+	if annualWages < 0 || annualWages > 10_000_000_000 {
+		return 0, &RangeError{"YearAdditionalMedicareWithheld", "annualWages", annualWages, 0, 10_000_000_000}
+	}
+	if periods < 1 || periods > 366 {
+		return 0, &RangeError{"YearAdditionalMedicareWithheld", "periods", periods, 1, 366}
+	}
+	return yearAdditionalMedicareWithheld(annualWages, periods), nil
+}
+
+func yearAdditionalMedicareWithheld(annualWages, periods int64) int64 {
+	var sum int64
+	for payday := range periods {
+		sum += additionalMedicareWithheld(payOf(annualWages, periods, payday), paidBefore(annualWages, periods, payday))
+	}
+	return sum
+}
+
+// YearIncomeTaxWithheld computes the federal income tax withheld from one employee in a year: every
+// paycheck's rounded amount added up, for equal pay on every payday.
+//
+// Law: IRC 3402(a); IRS Pub. 15-T (2026), Worksheet 1A
+//
+// Arguments:
+//   - annualWages: One employee's pay for the year (cents)
+//   - periods: Pay periods in the year (26 = every two weeks) (whole number)
+//   - status: Filing status, Form W-4 Step 1(c) (0 Single or married filing separately, 1 Married filing jointly, 2 Head of household)
+//   - box: 1 if the box in Form W-4 Step 2 is checked (0 no, 1 yes)
+//   - otherIncome: Form W-4 Step 4(a), other income, per year (cents)
+//   - deductions: Form W-4 Step 4(b), deductions, per year (cents)
+//   - credits: Form W-4 Step 3, dependents and credits, per year (cents)
+//   - extra: Form W-4 Step 4(c), extra withholding each pay period (cents)
+func YearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deductions, credits, extra int64) (int64, error) {
+	if annualWages < 0 || annualWages > 10_000_000_000 {
+		return 0, &RangeError{"YearIncomeTaxWithheld", "annualWages", annualWages, 0, 10_000_000_000}
+	}
+	if periods < 1 || periods > 366 {
+		return 0, &RangeError{"YearIncomeTaxWithheld", "periods", periods, 1, 366}
+	}
+	if status < 0 || status > 2 {
+		return 0, &RangeError{"YearIncomeTaxWithheld", "status", status, 0, 2}
+	}
+	if box < 0 || box > 1 {
+		return 0, &RangeError{"YearIncomeTaxWithheld", "box", box, 0, 1}
+	}
+	if otherIncome < 0 || otherIncome > 10_000_000_000 {
+		return 0, &RangeError{"YearIncomeTaxWithheld", "otherIncome", otherIncome, 0, 10_000_000_000}
+	}
+	if deductions < 0 || deductions > 10_000_000_000 {
+		return 0, &RangeError{"YearIncomeTaxWithheld", "deductions", deductions, 0, 10_000_000_000}
+	}
+	if credits < 0 || credits > 10_000_000_000 {
+		return 0, &RangeError{"YearIncomeTaxWithheld", "credits", credits, 0, 10_000_000_000}
+	}
+	if extra < 0 || extra > 10_000_000_000 {
+		return 0, &RangeError{"YearIncomeTaxWithheld", "extra", extra, 0, 10_000_000_000}
+	}
+	return yearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deductions, credits, extra), nil
+}
+
+func yearIncomeTaxWithheld(annualWages, periods, status, box, otherIncome, deductions, credits, extra int64) int64 {
+	var sum int64
+	for payday := range periods {
+		sum += federalIncomeTaxWithheld(payOf(annualWages, periods, payday), periods, status, box, otherIncome, deductions, credits, extra)
+	}
+	return sum
+}
+
+// AcaPaymentNoCoverageYear computes twelve monthly payments for not offering health coverage, for an
+// employer with the same number of full-time employees in every month of this year and last year; zero
+// below 50 employees.
+//
+// Law: IRC 4980H(a), (c)(1), (c)(2)(D); Rev. Proc. 2025-26
+//
+// Arguments:
+//   - fullTime: Full-time employees, the same number in every month (whole number)
+func AcaPaymentNoCoverageYear(fullTime int64) (int64, error) {
+	if fullTime < 0 || fullTime > 5_000_000 {
+		return 0, &RangeError{"AcaPaymentNoCoverageYear", "fullTime", fullTime, 0, 5_000_000}
+	}
+	return acaPaymentNoCoverageYear(fullTime), nil
+}
+
+func acaPaymentNoCoverageYear(fullTime int64) int64 {
+	if acaIsLargeEmployer(fullTime*12, 0) == 1 {
+		return acaPaymentNoCoverage(fullTime) * 12
+	}
+	return 0
+}

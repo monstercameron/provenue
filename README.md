@@ -10,6 +10,7 @@ An API and a small tax portal sit on top.
 
 The question behind it: if AI agents can now write proofs, should ordinary business software be backed by them?
 
+**[Project site](https://monstercameron.github.io/provenue/)** · **[Demo in the browser](https://monstercameron.github.io/provenue/demo/)**: run an invented company whose software asks the proved rules before it hires, buys or pays ([how it works](demo/README.md))
 
 > **Not tax advice, and not for filing.** A proof shows that code matches a written specification. It cannot show that the specification reads the
 > law the way a court or tax agency would. No tax professional has reviewed this work.
@@ -26,15 +27,17 @@ The question behind it: if AI agents can now write proofs, should ordinary busin
   wrong despite a valid proof: Lean shows that the code matches our reading of the law, not that the reading is right.
 - Twenty of the hardest rules were written again by an agent of another provider, from the law alone. No calculation of ours was wrong. One of our input labels was, in a way that could have cost a user thousands of dollars, and no theorem could notice it ([details](bench/hard20/README.md)).
 - **The weak side is the reading of the law.** An outside reviewer drew 40 rules at random from those without other evidence and worked them by hand from the statutes. For 20 of them the result is wrong in some real case, almost always because our rule or its
-  description leaves out a condition ("only if more than half the students are in the United States"). All of these rules have valid proofs. The other 19 were right, one could not be settled ([review 003](research/reviews/003-reading-of-the-law.md)). Repairs are under way; until they are done, expect the same rate in rules that nobody has checked.
-- When small faults were planted, the quick tests of the ordinary versions missed 6.7% and 7.9% of the visible ones, the proofs 1.3% ([details](bench/mutation/RESULTS.md)). These are two different samples of faults, and the proofs got much more attention than the tests, so the numbers do not compare the methods. A stronger baseline is being built.
-- The errors that reached a page were in the code that calls the rules (wrong city, wrong period), where there was no proof.
+  description leaves out a condition ("only if more than half the students are in the United States"). All of these rules have valid proofs. The other 19 were right, one could not be settled ([review 003](research/reviews/003-reading-of-the-law.md)). The 20 rules are repaired; expect the same rate in the rules that nobody has read again. For 322 of them, [blind lists of facts](research/facts/README.md) from the law are ready to be compared.
+- When small faults were planted, the quick tests of the ordinary versions missed 6.7% and 7.9% of the visible ones, the proofs 1.3%, and none of 396 new faults after the theorems were repaired. **Then an agent wrote strong tests for the ordinary versions, in about ten minutes of writing. They miss none either** ([details](bench/mutation/RESULTS.md)). On this measure proofs show no advantage over good tests.
+- The errors that reached a page were in the code that calls the rules (wrong city, wrong period), where there was no proof. **When those decisions were moved into Lean, more errors came out**: the employer's payroll taxes were rounded on each paycheck
+  and multiplied by the headcount, but the form taxes the quarter's wages of all employees. For 1,000 people at $5,000.90 a week, Medicare was $233.07 too low for the year. A request without a city silently got Miami's rates ([notes](research/notes-business-layer.md)). The writing down of each decision with its source found them, not a failed proof.
+  Which taxes apply, over which period and in which city is now decided by proved plans; the calendar of due dates is still ordinary code.
 - Proofs document some cliffs in the law and small breaks in official tables ([notes](proofs/PROOF_NOTES.md)). We noticed most of them while reading and calculating, and proved them afterwards.
 
-**The next test decides:** update both kinds of code to the law of 2027 and count what goes wrong. The [design](bench/update2027/DESIGN.md) was published before the first run. A result against proofs will be published as well.
+**The next test:** update both kinds of code to the law of 2027 and count what goes wrong. The [design](bench/update2027/DESIGN.md) was published before the first run. It is a pilot of nine pairs and names no winner. A result against proofs will be published as well.
 
-**Scope.** 363 tax rules and 1,781 legal constants, each constant with a quote that a script finds in the archived law. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
-shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,758 lie within the rounding of their source, one differs, and on 168 the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 284 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
+**Scope.** 380 tax rules and 1,807 legal constants, each constant with a quote that a script finds in the archived law. 219 of 260 researched taxes, fees and penalties have at least one rule ([list](research/COVERAGE.md)); many rules share a few simple
+shapes. Of 26,770 outside results, 13,843 are equal to the cent, 12,758 lie within the rounding of their source, one differs, and on 168 the two outside programs contradict each other ([report](bench/compare/REPORT.md)). They reach 59 of the rules. For 301 rules there is neither an outside result nor a second reading of the law by somebody else ([evidence for each rule](research/EVIDENCE.md)). This is not the first tax law in Lean ([prior work](research/prior-work.md)).
 
 ## Try it
 

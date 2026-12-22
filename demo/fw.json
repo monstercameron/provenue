@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "app": {
+    "serverPkg": "./demo/server",
+    "clientPkg": "./demo/client",
+    "outDir": "./demo/build"
+  },
+  "build": {
+    "compiler": "go",
+    "wasmOpt": "auto",
+    "compress": ["br", "gz"]
+  },
+  "security": {
+    "strictCSP": true
+  }
+}

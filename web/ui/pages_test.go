@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"reflect"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -202,11 +203,9 @@ func TestQuotations(t *testing.T) {
 // TestExamples checks that each example names a place that is in the county's chart, and that it can be computed.
 func TestExamples(t *testing.T) {
 	for _, e := range examples {
-		i := areaIndex(tax.Areas(), e.area)
-		if i < 0 {
-			t.Errorf("%s: no area %q", e.id, e.area)
+		if !slices.Contains(tax.Areas(), e.in.Area) {
+			t.Errorf("%s: no area %q", e.id, e.in.Area)
 		}
-		e.in.Area = i
 		if _, err := tax.ComputeYear(e.in); err != nil {
 			t.Errorf("%s: %v", e.id, err)
 		}
@@ -215,7 +214,7 @@ func TestExamples(t *testing.T) {
 
 // TestAreaIsAsked checks that a reader with property has to choose its place. A silent default would give the rates of the first city in the list.
 func TestAreaIsAsked(t *testing.T) {
-	f := newYearForm(tax.YearInput{Entity: tax.CCorporation, Area: unchosen}, tax.Areas())
+	f := newYearForm(tax.YearInput{Entity: tax.CCorporation}, tax.Areas())
 	if !f.valid(stepProperty) {
 		t.Error("without property no place is needed")
 	}
@@ -224,7 +223,7 @@ func TestAreaIsAsked(t *testing.T) {
 		t.Error("with property a place is needed")
 	}
 	f.area.pick.Set("2")
-	if !f.valid(stepProperty) || f.input().Area != 2 {
+	if !f.valid(stepProperty) || f.input().Area != tax.Areas()[2] {
 		t.Error("the chosen place is not used")
 	}
 }
@@ -233,7 +232,7 @@ func TestAreaIsAsked(t *testing.T) {
 func TestYearForm(t *testing.T) {
 	multi := examples[0].in
 	multi.MultiState = &tax.Factors{SalesFlorida: 1, SalesEverywhere: 200, PropertyFlorida: 3, PropertyEverywhere: 4, PayrollFlorida: 5, PayrollEverywhere: 6}
-	hotel := tax.YearInput{Entity: tax.SCorporation, Revenue: 123_45, RoomSales: 100_00, FoodSales: 50_01, Place: tax.Surfside, InHotel: true, Area: 2,
+	hotel := tax.YearInput{Entity: tax.SCorporation, Revenue: 123_45, RoomSales: 100_00, FoodSales: 50_01, Place: tax.Surfside, InHotel: true, Area: "0200 Miami Beach",
 		RealProperty: 9, OwnerStatus: 3, OwnerOtherIncome: 7, OwnerWages: 6}
 	for _, in := range []tax.YearInput{examples[0].in, examples[1].in, multi, hotel} {
 		if got := newYearForm(in, tax.Areas()).input(); !reflect.DeepEqual(got, in) {

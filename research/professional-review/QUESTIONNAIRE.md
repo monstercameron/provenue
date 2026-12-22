@@ -182,7 +182,25 @@ Law we rely on: IRC 4980H(b); Rev. Proc. 2025-26
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 9. Penalty for a late tax return
+## 9. One employee's FUTA wages for the year
+
+Our description: the first $7,000 of one employee's pay for the year, on which federal unemployment tax is due. It does not matter how the pay is split over the year.
+
+Law we rely on: IRC 3306(b)(1); Instructions for Form 940 (2026), line 7
+
+- $7,000: "equal to $7,000 with respect to employment has been paid to an individual by an employer during any calendar year" (IRC 3306(b)(1))
+
+| Input | Case a | Case b | Case c |
+|---|---:|---:|---:|
+| One employee's pay for the year | $1,250.00 | $87,654.32 | $2,400,000.00 |
+| **Your result** | | | |
+
+1. Is the description right for an ordinary business? 
+2. What would you have to ask the client that this rule does not ask? 
+3. Is a rate, threshold, order of steps or rounding wrong? 
+4. How sure are you (certain, fairly, not my field)? 
+
+## 10. Penalty for a late tax return
 
 Our description: the penalty for filing an income, payroll or excise tax return late: 5% of the unpaid tax for each month or part of a month, at most 25%, reduced by the late payment penalty for the same months. An income tax return more than 60 days late costs at least $535, or the whole tax if that is less. The late payment penalty is extra.
 
@@ -207,7 +225,7 @@ Law we rely on: IRC 6651(a)(1), (b)(1), (c)(1); Rev. Proc. 2025-32, sec. 4.52
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 10. Medicare, employer share
+## 11. Medicare, employer share
 
 Our description: the employer's own 1.45% Medicare tax on one paycheck. There is no wage limit.
 
@@ -225,7 +243,7 @@ Law we rely on: IRC 3111(b)
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 11. Inland waterways fuel tax
+## 12. Inland waterways fuel tax
 
 Our description: the federal tax on fuel used by commercial cargo vessels on the listed inland waterways: 29 cents a gallon, plus 0.1 cent if the tank fund tax was not already paid when the fuel left the terminal.
 
@@ -245,7 +263,7 @@ Law we rely on: IRC 4042(b)(1)-(3)
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 12. Tax on a health plan that shifts costs to Medicare
+## 13. Tax on a health plan that shifts costs to Medicare
 
 Our description: 25% of an employer's yearly spending on all its group health plans if one of them ignores the rules on who pays first, the plan or Medicare.
 
@@ -263,7 +281,7 @@ Law we rely on: IRC 5000(a)
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 13. Lake Belt mitigation fee
+## 14. Lake Belt mitigation fee
 
 Our description: the fee on limerock and sand mined in the Miami-Dade County Lake Belt area and sold, 5 cents a ton. Material used inside the same mine is exempt.
 
@@ -281,7 +299,7 @@ Law we rely on: s. 373.41492(2), Fla. Stat. (2026); Form DR-146
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 14. Tax on foreign insurance premiums
+## 15. Tax on foreign insurance premiums
 
 Our description: the tax on one premium paid to a foreign insurer or reinsurer for a U.S. risk: 4 cents for casualty insurance, or 1 cent for life, health, annuities and reinsurance, on each dollar or part of a dollar. Many tax treaties waive it.
 
@@ -302,7 +320,7 @@ Law we rely on: IRC 4371; 26 CFR 46.4371-3(a)
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 15. Florida cigarette tax and surcharge
+## 16. Florida cigarette tax and surcharge
 
 Our description: the Florida tax and surcharge on cigarettes, paid with stamps. For an ordinary pack of 20 it is 33.9 cents plus $1. A pack of 11 to 19 is taxed as 20, a smaller one as 10. The federal tax is separate.
 
@@ -329,7 +347,7 @@ Law we rely on: ss. 210.011 and 210.02, Fla. Stat. (2026)
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 16. Storage tank registration fees
+## 17. Storage tank registration fees
 
 Our description: state registration fees for petroleum and chemical storage tanks. Tanks of 110 gallons or less away from homes and farm tanks of 550 gallons or less owe no renewal fee. Bulk product facilities have their own fee and are not covered.
 
@@ -353,7 +371,7 @@ Law we rely on: s. 376.303(1)(b)2., Fla. Stat. (2026)
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 17. National Firearms Act occupational tax
+## 18. National Firearms Act occupational tax
 
 Our description: the yearly tax (July to June) on dealing in, making or importing National Firearms Act firearms, per place of business. A part of a year costs as much as a full year.
 
@@ -374,7 +392,7 @@ Law we rely on: IRC 5801; 27 CFR 479.31, 479.32, 479.32a
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 18. Collection processing fee on old unpaid tax
+## 19. Collection processing fee on old unpaid tax
 
 Our description: the fee added when a tax bill is still unpaid 90 days after the first notice: 10% of the tax, penalty and interest still owed, at least $10.
 
@@ -393,7 +411,7 @@ Law we rely on: s. 213.24(3), Fla. Stat. (2026)
 3. Is a rate, threshold, order of steps or rounding wrong? 
 4. How sure are you (certain, fairly, not my field)? 
 
-## 19. Slot machine revenue tax
+## 20. Slot machine revenue tax
 
 Our description: the monthly tax a licensed pari-mutuel facility in Miami-Dade or Broward pays on slot machine revenue: 34% from July 1, 2026 and 35% before.
 
@@ -406,33 +424,6 @@ Law we rely on: s. 551.106(2)(a), Fla. Stat. (2026); ch. 2026-239, s. 36, Laws o
 |---|---:|---:|---:|
 | Slot machine revenue of the facility | $1,250.00 | $87,654.32 | $2,400,000.00 |
 | When the revenue was earned | From July 1 2026 | From July 1 2026 | Before July 1 2026 |
-| **Your result** | | | |
-
-1. Is the description right for an ordinary business? 
-2. What would you have to ask the client that this rule does not ask? 
-3. Is a rate, threshold, order of steps or rounding wrong? 
-4. How sure are you (certain, fairly, not my field)? 
-
-## 20. Regular income tax withheld from gambling winnings
-
-Our description: the 24% income tax withheld from winnings of more than $5,000 after subtracting the bet. Bets other than lotteries, sweepstakes and pools count only when the winnings are at least 300 times the bet. Identical bets, placed with the same payer on the same event, count as one: add their winnings and add the bets. A prize that is not money counts at its fair market value, and winnings paid in installments count with all payments together. Backup withholding is a different rule.
-
-Law we rely on: IRC 3402(q); IRC 1(j)(2)(F); 26 CFR 31.3402(q)-1
-
-- 300: "if the amount of such proceeds is at least 300 times as large as the amount wagered." (IRC 3402(q)(3)(A))
-- $5,000: "proceeds of more than $5,000 from a wagering transaction" (IRC 3402(q)(3))
-- 24%: "Income tax is withheld at a flat 24% rate from certain kinds of gambling winnings." (IRC 3402(q)(1), 1(j)(2)(F); IRS Pub. 505 (2026))
-
-The rule does not test these facts. Its result is the tax only if all of them are true:
-
-- The winnings are not from a slot machine, keno or bingo: "The tax imposed under paragraph (1) shall not apply to winnings from a slot machine, keno, and bingo." (IRC 3402(q)(5))
-- The winner is not a foreign person whose winnings bear the 30% withholding tax: "the tax imposed under paragraph (1) shall not apply to any such payment subject to tax under section 1441(a) (relating to withholding on nonresident aliens) or tax under section 1442(a) (relating to withholding on foreign corporations)." (IRC 3402(q)(2))
-
-| Input | Case a | Case b | Case c |
-|---|---:|---:|---:|
-| Amount paid to the winner on all identical bets together, prizes at fair market value | $1,250.00 | $87,654.32 | $2,400,000.00 |
-| Amount of all these identical bets together | $87,654.32 | $2,400,000.00 | $2,400,000.00 |
-| Kind of bet | Lottery or sweepstakes or wagering pool | Lottery or sweepstakes or wagering pool | Other bet including horse and dog races and jai alai |
 | **Your result** | | | |
 
 1. Is the description right for an ordinary business? 
